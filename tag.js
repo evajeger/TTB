@@ -1,0 +1,372 @@
+const extApi = globalThis.browser ?? globalThis.chrome;
+const localArea = extApi?.storage?.local;
+
+const params = new URLSearchParams(location.search);
+const tagKey = String(params.get('tag') || '').trim().toLocaleLowerCase('uk');
+
+const titleEl = document.getElementById('title');
+const metaEl = document.getElementById('meta');
+const statusEl = document.getElementById('status');
+const rowsEl = document.getElementById('rows');
+const clearIgnoreBtn = document.getElementById('clearIgnoreBtn');
+const exportBtn = document.getElementById('exportBtn');
+const importBtn = document.getElementById('importBtn');
+const importFile = document.getElementById('importFile');
+
+const MANUAL_REASON = 'особисте рішення';
+
+titleEl.textContent = tagKey ? `Тег: ${tagKey}` : 'Усі заблоковані канали та бани';
+clearIgnoreBtn.textContent = tagKey ? 'Очистити ігнори тегу' : 'Очистити всі ігнори';
+
+const normChannel = (ch) => String(ch || '').trim().toLowerCase();
+const normTag = (t) => String(t || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk');
+const normMode = (m) => (m === 'ban' ? 'ban' : 'ignore');
+
+function normalizeTagStats(rawStats) {
+  const map = {};
+  if (!rawStats || typeof rawStats !== 'object') return map;
+  for (const [k, v] of Object.entries(rawStats)) {
+    const key = normTag(k);
+    if (!key) continue;
+    map[key] = {
+      label: String(v?.label || key).trim().replace(/\s+/g, ' ') || key,
+      count: Math.max(Number(map[key]?.count) || 0, Number(v?.count) || 0),
+      mode: normMode(v?.mode)
+    };
+  }
+  return map;
+}
+
+function setStatus(msg, isError = false) {
+  statusEl.style.color = isError ? '#ff8787' : '#69db7c';
+  statusEl.textContent = msg || '';
+}
+
+function formatDate(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleString('uk-UA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+function dedupeBanLogs(logs) {
+  const byChannel = new Map();
+  for (const entry of logs) {
+    if (entry?.action !== 'ban') continue;
+    const chKey = normChannel(entry?.channel);
+    if (!chKey) continue;
+    const ts = Number(entry?.blockedAt) || 0;
+    const prev = byChannel.get(chKey);
+    if (!prev || ts >= (Number(prev.blockedAt) || 0)) {
+      byChannel.set(chKey, {
+        channel: String(entry.channel || chKey).trim(),
+        tag: normTag(entry?.tag) || prev?.tag || '',
+        action: 'ban',
+        blockedAt: ts || Date.now(),
+        hits: 1
+      });
+    }
+  }
+  return [...byChannel.values()];
+}
+
+function normalizeEntries(logs, bannedSet) {
+  const ignoreByChannel = new Map();
+
+  for (const entry of logs) {
+    const channel = String(entry?.channel || 'невідомий канал').trim();
+    const chKey = normChannel(channel);
+    if (!chKey) continue;
+
+    const isBanned = bannedSet.has(chKey) || entry?.action === 'ban';
+    if (isBanned) continue;
+
+    const ts = Number(entry?.blockedAt) || 0;
+    const tag = normTag(entry?.tag) || tagKey;
+    const prev = ignoreByChannel.get(chKey);
+
+    if (!prev) {
+      ignoreByChannel.set(chKey, {
+        channel,
+        tag,
+        action: 'ignore',
+        blockedAt: ts,
+        hits: 1
+      });
+    } else {
+      prev.hits += 1;
+      if (ts > prev.blockedAt) prev.blockedAt = ts;
+    }
+  }
+
+  const banRows = dedupeBanLogs(logs).filter((r) => bannedSet.has(normChannel(r.channel)));
+  if (!tagKey) {
+    const loggedBans = new Set(banRows.map((r) => normChannel(r.channel)));
+    for (const ch of bannedSet) {
+      if (!loggedBans.has(ch)) {
+        banRows.push({
+          channel: ch,
+          tag: MANUAL_REASON,
+          action: 'ban',
+          blockedAt: 0,
+          hits: 1
+        });
+      }
+    }
+  }
+  return [...banRows, ...ignoreByChannel.values()].sort(
+    (a, b) => (b.action === 'ban') - (a.action === 'ban') || b.blockedAt - a.blockedAt
+  );
+}
+
+async function setChannelAction(channel, entryTag, nextAction) {
+  const target = normChannel(channel);
+  if (!target) return;
+  const action = nextAction === 'ban' ? 'ban' : 'ignore';
+
+  const res = await localArea.get(['bannedChannels', 'blockedLogs']);
+  const bans = new Set(
+    (Array.isArray(res?.bannedChannels) ? res.bannedChannels : [])
+      .map(normChannel)
+      .filter(Boolean)
+  );
+  const logs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
+  const now = Date.now();
+  const effectiveTag = normTag(entryTag) || tagKey || '';
+
+  if (action === 'ban') {
+    bans.add(target);
+    const remainingLogs = logs.filter((e) => normChannel(e?.channel) !== target);
+    const updatedBans = dedupeBanLogs([
+      { channel, tag: effectiveTag, action: 'ban', blockedAt: now },
+      ...logs.filter((e) => e?.action === 'ban')
+    ]);
+    const ignoreLogs = remainingLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
+    await localArea.set({
+      bannedChannels: [...bans],
+      blockedLogs: [...updatedBans, ...ignoreLogs]
+    });
+    setStatus(`Канал «${channel}» переведено в режим «Бан» (локально).`);
+  } else {
+    bans.delete(target);
+    const updatedLogs = logs.map((e) =>
+      normChannel(e?.channel) === target
+        ? { ...e, action: 'ignore', tag: normTag(e?.tag) || effectiveTag }
+        : e
+    );
+    const hasEntry = updatedLogs.some((e) => normChannel(e?.channel) === target);
+    if (!hasEntry) {
+      updatedLogs.unshift({ channel, tag: effectiveTag, action: 'ignore', blockedAt: now });
+    }
+    const banLogs = dedupeBanLogs(updatedLogs.filter((e) => e?.action === 'ban' && bans.has(normChannel(e?.channel))));
+    const ignoreLogs = updatedLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
+    await localArea.set({
+      bannedChannels: [...bans],
+      blockedLogs: [...banLogs, ...ignoreLogs]
+    });
+    setStatus(`Канал «${channel}» переведено в режим «Ігнор» і знято з локального бану.`);
+  }
+
+  render();
+}
+
+async function unblockChannel(channel) {
+  const target = normChannel(channel);
+  if (!target) return;
+
+  const res = await localArea.get(['bannedChannels', 'blockedLogs']);
+  const bans = Array.isArray(res?.bannedChannels) ? res.bannedChannels : [];
+  const logs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
+
+  const nextBans = bans.filter((ch) => normChannel(ch) !== target);
+  const nextLogs = logs.filter((entry) => normChannel(entry?.channel) !== target);
+
+  await localArea.set({ bannedChannels: nextBans, blockedLogs: nextLogs });
+  setStatus(`Користувача «${channel}» повністю розблоковано.`);
+  render();
+}
+
+async function render() {
+  const res = await localArea.get(['blockedLogs', 'bannedChannels']);
+  const allLogs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
+  const bannedChannels = Array.isArray(res?.bannedChannels) ? res.bannedChannels : [];
+  const bannedSet = new Set(bannedChannels.map(normChannel).filter(Boolean));
+
+  const filteredLogs = tagKey
+    ? allLogs.filter((entry) => normTag(entry?.tag) === tagKey)
+    : allLogs;
+
+  const rows = normalizeEntries(filteredLogs, bannedSet);
+  const banCount = rows.filter((r) => r.action === 'ban').length;
+  const ignoreCount = rows.filter((r) => r.action === 'ignore').length;
+
+  metaEl.textContent = `Записів: ${rows.length} (банів: ${banCount}, унікальних ігнорів: ${ignoreCount})`;
+  rowsEl.innerHTML = '';
+
+  if (!rows.length) {
+    rowsEl.innerHTML =
+      '<tr><td colspan="6" class="empty">Поки що немає зафіксованих користувачів за цим тегом.</td></tr>';
+  } else {
+    rows.forEach((entry, i) => {
+      const tr = document.createElement('tr');
+
+      const tdIdx = document.createElement('td');
+      tdIdx.textContent = String(i + 1);
+
+      const tdCh = document.createElement('td');
+      tdCh.textContent = entry.channel;
+      if (entry.action === 'ignore' && entry.hits > 1) {
+        const hits = document.createElement('span');
+        hits.style.color = '#adadb8';
+        hits.textContent = ` (×${entry.hits})`;
+        tdCh.appendChild(hits);
+      }
+
+      const tdBadge = document.createElement('td');
+      tdBadge.innerHTML =
+        entry.action === 'ban'
+          ? '<span class="badge-ban">бан</span>'
+          : '<span class="badge-ignore">ігнор</span>';
+
+      const tdTag = document.createElement('td');
+      const reason = entry.tag || (entry.action === 'ban' ? MANUAL_REASON : tagKey);
+      if (reason === MANUAL_REASON) {
+        const manualBadge = document.createElement('span');
+        manualBadge.className = 'badge-manual';
+        manualBadge.textContent = MANUAL_REASON;
+        tdTag.appendChild(manualBadge);
+      } else {
+        tdTag.textContent = reason || '—';
+      }
+
+      const tdDate = document.createElement('td');
+      tdDate.textContent = formatDate(entry.blockedAt);
+
+      const tdActions = document.createElement('td');
+      const wrap = document.createElement('div');
+      wrap.className = 'row-actions';
+
+      const select = document.createElement('select');
+      select.className = 'mode-select';
+      select.innerHTML = `
+        <option value="ignore">Ігнор</option>
+        <option value="ban">Бан</option>
+      `;
+      select.value = entry.action;
+      select.addEventListener('change', () => setChannelAction(entry.channel, entry.tag, select.value));
+
+      const unbanBtn = document.createElement('button');
+      unbanBtn.className = 'unban';
+      unbanBtn.textContent = 'Розблокувати';
+      unbanBtn.addEventListener('click', () => unblockChannel(entry.channel));
+
+      wrap.append(select, unbanBtn);
+      tdActions.appendChild(wrap);
+
+      tr.append(tdIdx, tdCh, tdBadge, tdTag, tdDate, tdActions);
+      rowsEl.appendChild(tr);
+    });
+  }
+}
+
+clearIgnoreBtn.addEventListener('click', async () => {
+  const res = await localArea.get(['blockedLogs']);
+  const allLogs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
+
+  const remaining = allLogs.filter((entry) => {
+    if (entry?.action === 'ban') return true;
+    if (!tagKey) return false;
+    return normTag(entry?.tag) !== tagKey;
+  });
+
+  await localArea.set({ blockedLogs: remaining });
+  setStatus('Історію ігнорів очищено; локальні бани збережено.');
+  render();
+});
+
+exportBtn.addEventListener('click', async () => {
+  const res = await localArea.get(['blockedTagStats', 'bannedChannels', 'blockedLogs']);
+  const backup = {
+    exportedAt: new Date().toISOString(),
+    bannedChannels: Array.isArray(res?.bannedChannels) ? res.bannedChannels : [],
+    blockedTagStats: res?.blockedTagStats || {},
+    banLogs: dedupeBanLogs(Array.isArray(res?.blockedLogs) ? res.blockedLogs : [])
+  };
+
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `twitch-tag-blocker-bans-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus('Бекап JSON експортовано.');
+});
+
+importBtn.addEventListener('click', () => importFile.click());
+
+importFile.addEventListener('change', async () => {
+  const file = importFile.files?.[0];
+  importFile.value = '';
+  if (!file) return;
+
+  try {
+    const parsed = JSON.parse(await file.text());
+    const importedBans = Array.isArray(parsed?.bannedChannels) ? parsed.bannedChannels : [];
+    const importedBanLogs = Array.isArray(parsed?.banLogs) ? parsed.banLogs : [];
+
+    const current = await localArea.get(['bannedChannels', 'blockedLogs', 'blockedTagStats']);
+    const mergedBans = new Set(
+      (Array.isArray(current?.bannedChannels) ? current.bannedChannels : [])
+        .map(normChannel)
+        .filter(Boolean)
+    );
+    for (const ch of importedBans) {
+      const clean = normChannel(ch);
+      if (clean) mergedBans.add(clean);
+    }
+
+    const currentLogs = Array.isArray(current?.blockedLogs) ? current.blockedLogs : [];
+    const mergedBanLogs = dedupeBanLogs([...importedBanLogs, ...currentLogs]);
+    const ignoreLogs = currentLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
+
+    const payload = {
+      bannedChannels: [...mergedBans],
+      blockedLogs: [...mergedBanLogs, ...ignoreLogs]
+    };
+
+    if (parsed?.blockedTagStats && typeof parsed.blockedTagStats === 'object') {
+      const mergedStats = normalizeTagStats(current?.blockedTagStats);
+      const importedStats = normalizeTagStats(parsed.blockedTagStats);
+      for (const [key, info] of Object.entries(importedStats)) {
+        const prev = mergedStats[key];
+        mergedStats[key] = {
+          label: prev?.label || info.label,
+          count: Math.max(Number(prev?.count) || 0, Number(info.count) || 0),
+          mode: prev ? prev.mode : info.mode
+        };
+      }
+      payload.blockedTagStats = mergedStats;
+      payload.blockedTags = Object.keys(mergedStats);
+    }
+
+    await localArea.set(payload);
+    setStatus(`Імпортовано банів: ${importedBans.length} (об’єднано з поточним списком).`);
+    render();
+  } catch {
+    setStatus('Некоректний JSON-файл бекапу.', true);
+  }
+});
+
+extApi?.storage?.onChanged?.addListener((changes, areaName) => {
+  if (areaName && areaName !== 'local') return;
+  if (changes.blockedLogs || changes.bannedChannels) {
+    render();
+  }
+});
+
+render();

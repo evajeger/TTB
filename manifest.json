@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Tag Blocker",
+  "version": "1.1",
+  "description": "Приховує стріми на Twitch за вказаними тегами",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["*://*.twitch.tv/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "twitch-tag-blocker@eva.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "32": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Налаштування Twitch Tag Blocker",
+    "default_icon": {
+      "16": "icons/icon.svg",
+      "32": "icons/icon.svg"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

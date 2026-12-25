@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Twitch Tag Blocker — Налаштування</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <style>
+    body {
+      max-width: 640px;
+      margin: 40px auto;
+      font-family: system-ui, sans-serif;
+      background: #18181b;
+      color: #efeff1;
+      padding: 0 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 16px; }
+    .add-row { display: flex; gap: 8px; margin-bottom: 14px; }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      background: #0e0e10;
+      color: #fff;
+      border: 1px solid #9147ff;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn-add {
+      width: 44px;
+      background: #9147ff;
+      color: #fff;
+      font-size: 20px;
+    }
+    .btn-add:hover { background: #772ce8; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    #summary { color: #adadb8; font-size: 14px; }
+    .btn-bans {
+      display: inline-block;
+      background: #2b2b33;
+      color: #ff8787;
+      border: 1px solid rgba(224, 49, 49, 0.45);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-bans:hover { background: #e03131; color: #fff; border-color: #e03131; }
+    ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #26262c;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .tag-link {
+      color: #efeff1;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .tag-link:hover { color: #bf94ff; text-decoration: underline; }
+    .count-pill {
+      font-size: 12px;
+      color: #adadb8;
+      background: #18181b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .mode-select {
+      background: #18181b;
+      color: #efeff1;
+      border: 1px solid #3a3a44;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mode-select:focus { outline: 1px solid #9147ff; }
+    .btn-remove {
+      width: 34px;
+      height: 34px;
+      background: #3a3a44;
+      color: #ff6b6b;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .btn-remove:hover { background: #e03131; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>Заблоковані теги Twitch</h1>
+  <div class="add-row">
+    <input id="tagInput" type="text" placeholder="Новий тег або ключове слово (напр. vtuber)" />
+    <button id="addBtn" class="btn-add" title="Додати">+</button>
+  </div>
+  <div class="toolbar">
+    <div id="summary"></div>
+    <a class="btn-bans" href="tag.html">Переглянути всі бани</a>
+  </div>
+  <ul id="tagList"></ul>
+  <script src="options.js"></script>
+</body>
+</html>
