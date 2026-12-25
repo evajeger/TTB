@@ -1,5 +1,6 @@
 const extApi = globalThis.browser ?? globalThis.chrome;
 const localArea = extApi?.storage?.local;
+const i18n = globalThis.TTB_I18N;
 
 const params = new URLSearchParams(location.search);
 const tagKey = String(params.get('tag') || '').trim().toLocaleLowerCase('uk');
@@ -13,10 +14,17 @@ const exportBtn = document.getElementById('exportBtn');
 const importBtn = document.getElementById('importBtn');
 const importFile = document.getElementById('importFile');
 
-const MANUAL_REASON = 'особисте рішення';
+const MANUAL_REASON = i18n.MANUAL_REASON_LEGACY;
+let currentLang = i18n.detectDefaultLang();
 
-titleEl.textContent = tagKey ? `Тег: ${tagKey}` : 'Усі заблоковані канали та бани';
-clearIgnoreBtn.textContent = tagKey ? 'Очистити ігнори тегу' : 'Очистити всі ігнори';
+const t = (key, vars) => i18n.t(currentLang, key, vars);
+
+function applyLanguage() {
+  document.title = t('tag.pageTitle');
+  i18n.applyDom(currentLang);
+  titleEl.textContent = tagKey ? t('tag.titleTag', { tag: tagKey }) : t('tag.titleAll');
+  clearIgnoreBtn.textContent = tagKey ? t('tag.clearTagIgnores') : t('tag.clearAllIgnores');
+}
 
 const normChannel = (ch) => String(ch || '').trim().toLowerCase();
 const normTag = (t) => String(t || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk');
@@ -44,7 +52,7 @@ function setStatus(msg, isError = false) {
 
 function formatDate(ts) {
   if (!ts) return '—';
-  return new Date(ts).toLocaleString('uk-UA', {
+  return new Date(ts).toLocaleString(i18n.getDateLocale(currentLang), {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -150,7 +158,7 @@ async function setChannelAction(channel, entryTag, nextAction) {
       bannedChannels: [...bans],
       blockedLogs: [...updatedBans, ...ignoreLogs]
     });
-    setStatus(`Канал «${channel}» переведено в режим «Бан» (локально).`);
+    setStatus(t('tag.statusSetBan', { channel }));
   } else {
     bans.delete(target);
     const updatedLogs = logs.map((e) =>
@@ -168,7 +176,7 @@ async function setChannelAction(channel, entryTag, nextAction) {
       bannedChannels: [...bans],
       blockedLogs: [...banLogs, ...ignoreLogs]
     });
-    setStatus(`Канал «${channel}» переведено в режим «Ігнор» і знято з локального бану.`);
+    setStatus(t('tag.statusSetIgnore', { channel }));
   }
 
   render();
@@ -186,7 +194,7 @@ async function unblockChannel(channel) {
   const nextLogs = logs.filter((entry) => normChannel(entry?.channel) !== target);
 
   await localArea.set({ bannedChannels: nextBans, blockedLogs: nextLogs });
-  setStatus(`Користувача «${channel}» повністю розблоковано.`);
+  setStatus(t('tag.statusUnblocked', { channel }));
   render();
 }
 
@@ -204,12 +212,21 @@ async function render() {
   const banCount = rows.filter((r) => r.action === 'ban').length;
   const ignoreCount = rows.filter((r) => r.action === 'ignore').length;
 
-  metaEl.textContent = `Записів: ${rows.length} (банів: ${banCount}, унікальних ігнорів: ${ignoreCount})`;
+  metaEl.textContent = t('tag.meta', {
+    total: rows.length,
+    bans: banCount,
+    ignores: ignoreCount
+  });
   rowsEl.innerHTML = '';
 
   if (!rows.length) {
-    rowsEl.innerHTML =
-      '<tr><td colspan="6" class="empty">Поки що немає зафіксованих користувачів за цим тегом.</td></tr>';
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 6;
+    td.className = 'empty';
+    td.textContent = t('tag.empty');
+    tr.appendChild(td);
+    rowsEl.appendChild(tr);
   } else {
     rows.forEach((entry, i) => {
       const tr = document.createElement('tr');
@@ -227,17 +244,17 @@ async function render() {
       }
 
       const tdBadge = document.createElement('td');
-      tdBadge.innerHTML =
-        entry.action === 'ban'
-          ? '<span class="badge-ban">бан</span>'
-          : '<span class="badge-ignore">ігнор</span>';
+      const badge = document.createElement('span');
+      badge.className = entry.action === 'ban' ? 'badge-ban' : 'badge-ignore';
+      badge.textContent = entry.action === 'ban' ? t('tag.badgeBan') : t('tag.badgeIgnore');
+      tdBadge.appendChild(badge);
 
       const tdTag = document.createElement('td');
       const reason = entry.tag || (entry.action === 'ban' ? MANUAL_REASON : tagKey);
-      if (reason === MANUAL_REASON) {
+      if (i18n.isManualReason(reason)) {
         const manualBadge = document.createElement('span');
         manualBadge.className = 'badge-manual';
-        manualBadge.textContent = MANUAL_REASON;
+        manualBadge.textContent = t('tag.manualReason');
         tdTag.appendChild(manualBadge);
       } else {
         tdTag.textContent = reason || '—';
@@ -252,16 +269,19 @@ async function render() {
 
       const select = document.createElement('select');
       select.className = 'mode-select';
-      select.innerHTML = `
-        <option value="ignore">Ігнор</option>
-        <option value="ban">Бан</option>
-      `;
+      const optIgnore = document.createElement('option');
+      optIgnore.value = 'ignore';
+      optIgnore.textContent = t('tag.optionIgnore');
+      const optBan = document.createElement('option');
+      optBan.value = 'ban';
+      optBan.textContent = t('tag.optionBan');
+      select.append(optIgnore, optBan);
       select.value = entry.action;
       select.addEventListener('change', () => setChannelAction(entry.channel, entry.tag, select.value));
 
       const unbanBtn = document.createElement('button');
       unbanBtn.className = 'unban';
-      unbanBtn.textContent = 'Розблокувати';
+      unbanBtn.textContent = t('tag.unbanBtn');
       unbanBtn.addEventListener('click', () => unblockChannel(entry.channel));
 
       wrap.append(select, unbanBtn);
@@ -284,7 +304,7 @@ clearIgnoreBtn.addEventListener('click', async () => {
   });
 
   await localArea.set({ blockedLogs: remaining });
-  setStatus('Історію ігнорів очищено; локальні бани збережено.');
+  setStatus(t('tag.statusClearedIgnores'));
   render();
 });
 
@@ -304,7 +324,7 @@ exportBtn.addEventListener('click', async () => {
   a.download = `twitch-tag-blocker-bans-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setStatus('Бекап JSON експортовано.');
+  setStatus(t('tag.statusExported'));
 });
 
 importBtn.addEventListener('click', () => importFile.click());
@@ -355,18 +375,30 @@ importFile.addEventListener('change', async () => {
     }
 
     await localArea.set(payload);
-    setStatus(`Імпортовано банів: ${importedBans.length} (об’єднано з поточним списком).`);
+    setStatus(t('tag.statusImported', { count: importedBans.length }));
     render();
   } catch {
-    setStatus('Некоректний JSON-файл бекапу.', true);
+    setStatus(t('tag.statusImportError'), true);
   }
 });
 
 extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   if (areaName && areaName !== 'local') return;
+  if (changes[i18n.STORAGE_KEY]) {
+    const next = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
+    if (next !== currentLang) {
+      currentLang = next;
+      applyLanguage();
+      render();
+    }
+  }
   if (changes.blockedLogs || changes.bannedChannels) {
     render();
   }
 });
 
-render();
+(async () => {
+  currentLang = await i18n.loadLang(localArea);
+  applyLanguage();
+  render();
+})();

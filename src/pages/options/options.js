@@ -1,15 +1,37 @@
 const extApi = globalThis.browser ?? globalThis.chrome;
 const storageArea = extApi?.storage?.local;
+const i18n = globalThis.TTB_I18N;
 
 const tagInput = document.getElementById('tagInput');
 const addBtn = document.getElementById('addBtn');
 const tagList = document.getElementById('tagList');
 const summaryEl = document.getElementById('summary');
+const langSelect = document.getElementById('langSelect');
 
 let tagMap = {};
+let currentLang = i18n.detectDefaultLang();
 
+const t = (key, vars) => i18n.t(currentLang, key, vars);
 const norm = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk');
 const normMode = (m) => (m === 'ban' ? 'ban' : 'ignore');
+
+function initLangSelect() {
+  if (!langSelect) return;
+  langSelect.innerHTML = '';
+  for (const item of i18n.getAvailableLanguages()) {
+    const opt = document.createElement('option');
+    opt.value = item.code;
+    opt.textContent = item.name;
+    langSelect.appendChild(opt);
+  }
+  langSelect.value = currentLang;
+}
+
+function applyLanguage() {
+  document.title = t('options.pageTitle');
+  i18n.applyDom(currentLang);
+  if (langSelect) langSelect.value = currentLang;
+}
 
 function normalizeTagMap(rawStats, rawTags) {
   const map = {};
@@ -65,7 +87,11 @@ function render() {
   }
 
   if (summaryEl) {
-    summaryEl.textContent = `Тегів: ${entries.length} · Заблоковано всього: ${totalBanned} · Проігноровано: ${totalIgnored}`;
+    summaryEl.textContent = t('options.summary', {
+      total: entries.length,
+      banned: totalBanned,
+      ignored: totalIgnored
+    });
   }
   tagList.innerHTML = '';
 
@@ -78,7 +104,7 @@ function render() {
 
     const link = document.createElement('a');
     link.className = 'tag-link';
-    link.href = `tag.html?tag=${encodeURIComponent(key)}`;
+    link.href = `../tags/tag.html?tag=${encodeURIComponent(key)}`;
 
     const titleSpan = document.createElement('span');
     titleSpan.textContent = `${idx + 1}. ${label}`;
@@ -91,11 +117,14 @@ function render() {
 
     const select = document.createElement('select');
     select.className = 'mode-select';
-    select.title = 'Дія для цього тегу';
-    select.innerHTML = `
-      <option value="ignore">Ігнор</option>
-      <option value="ban">Бан (локально)</option>
-    `;
+    select.title = t('options.modeTitle');
+    const optIgnore = document.createElement('option');
+    optIgnore.value = 'ignore';
+    optIgnore.textContent = t('options.modeIgnore');
+    const optBan = document.createElement('option');
+    optBan.value = 'ban';
+    optBan.textContent = t('options.modeBan');
+    select.append(optIgnore, optBan);
     select.value = mode;
     select.addEventListener('change', async () => {
       const nextMode = normMode(select.value);
@@ -112,7 +141,7 @@ function render() {
     const btn = document.createElement('button');
     btn.className = 'btn-remove';
     btn.textContent = '−';
-    btn.title = 'Видалити тег';
+    btn.title = t('options.removeTitle');
     btn.addEventListener('click', async () => {
       await updateTagStats((latest) => {
         if (!latest[key]) return false;
@@ -142,15 +171,33 @@ tagInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') handleAdd();
 });
 
+langSelect?.addEventListener('change', async () => {
+  currentLang = await i18n.saveLang(storageArea, langSelect.value);
+  applyLanguage();
+  render();
+});
+
 extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   if (areaName && areaName !== 'local') return;
+  if (changes[i18n.STORAGE_KEY]) {
+    const next = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
+    if (next !== currentLang) {
+      currentLang = next;
+      applyLanguage();
+      render();
+    }
+  }
   if (changes.blockedTagStats?.newValue) {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
   }
 });
 
-storageArea.get(['blockedTagStats', 'blockedTags']).then((res) => {
+(async () => {
+  currentLang = await i18n.loadLang(storageArea);
+  initLangSelect();
+  applyLanguage();
+  const res = await storageArea.get(['blockedTagStats', 'blockedTags']);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
   render();
-});
+})();

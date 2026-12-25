@@ -9,12 +9,13 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 
 COMMON_FILES = [
-    'background.js',
-    'content.js',
-    'options.html',
-    'options.js',
-    'tag.html',
-    'tag.js',
+    'src/shared/i18n.js',
+    'src/background/background.js',
+    'src/content/content.js',
+    'src/pages/options/options.html',
+    'src/pages/options/options.js',
+    'src/pages/tags/tag.html',
+    'src/pages/tags/tag.js',
     'icons/icon.svg',
     'icons/icon-16.png',
     'icons/icon-32.png',

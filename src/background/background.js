@@ -1,34 +1,47 @@
+if (typeof globalThis.TTB_I18N === 'undefined' && typeof importScripts === 'function') {
+  importScripts('../shared/i18n.js');
+}
+
 const extApi = globalThis.browser ?? globalThis.chrome;
 const storageArea = extApi?.storage?.local;
+const i18n = globalThis.TTB_I18N;
 
 const MENU_IGNORE_ID = 'ttb-ignore-tag';
 const MENU_BAN_ID = 'ttb-ban-tag';
 const MENU_BAN_CHANNEL_ID = 'ttb-ban-channel';
 const TWITCH_PATTERNS = ['*://*.twitch.tv/*'];
 
-function setupContextMenus() {
+async function setupContextMenus() {
   if (!extApi?.contextMenus) return;
+  const lang = await i18n.loadLang(storageArea);
   extApi.contextMenus.removeAll(() => {
     extApi.contextMenus.create({
       id: MENU_IGNORE_ID,
-      title: 'Ігнорувати тег',
+      title: i18n.t(lang, 'contextMenu.ignoreTag'),
       contexts: ['selection', 'link', 'page'],
       documentUrlPatterns: TWITCH_PATTERNS
     });
     extApi.contextMenus.create({
       id: MENU_BAN_ID,
-      title: 'Заблокувати тег',
+      title: i18n.t(lang, 'contextMenu.banTag'),
       contexts: ['selection', 'link', 'page'],
       documentUrlPatterns: TWITCH_PATTERNS
     });
     extApi.contextMenus.create({
       id: MENU_BAN_CHANNEL_ID,
-      title: 'Забанити канал',
+      title: i18n.t(lang, 'contextMenu.banChannel'),
       contexts: ['selection', 'link', 'page'],
       documentUrlPatterns: TWITCH_PATTERNS
     });
   });
 }
+
+extApi?.storage?.onChanged?.addListener((changes, areaName) => {
+  if (areaName && areaName !== 'local') return;
+  if (changes[i18n.STORAGE_KEY]) {
+    setupContextMenus();
+  }
+});
 
 extApi.runtime.onInstalled?.addListener(() => {
   setupContextMenus();
@@ -66,7 +79,7 @@ extApi.contextMenus?.onClicked?.addListener(async (info, tab) => {
 
 extApi.action.onClicked.addListener(() => {
   extApi.tabs.create({
-    url: extApi.runtime.getURL('options.html')
+    url: extApi.runtime.getURL('src/pages/options/options.html')
   });
 });
 

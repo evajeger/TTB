@@ -1,5 +1,9 @@
 const extApi = globalThis.browser ?? globalThis.chrome;
 const localArea = extApi?.storage?.local;
+const i18n = globalThis.TTB_I18N;
+
+let currentLang = i18n.detectDefaultLang();
+const t = (key, vars) => i18n.t(currentLang, key, vars);
 
 let tagMap = {};
 let bannedChannels = new Set();
@@ -380,7 +384,7 @@ async function applyTagRuleFromContext(rawTag, mode) {
   const key = normalizeTagKey(rawTag?.key || label);
 
   if (!key) {
-    showToast('Тег не знайдено — натисніть ПКМ по тегу або виділіть текст.', true);
+    showToast(t('toast.tagNotFound'), true);
     return;
   }
 
@@ -398,15 +402,15 @@ async function applyTagRuleFromContext(rawTag, mode) {
   });
 
   if (!saved) {
-    showToast('Не вдалося зберегти тег у налаштуваннях.', true);
+    showToast(t('toast.tagSaveFailed'), true);
     return;
   }
 
   tagMap = stats;
   filterStreams();
 
-  const actionLabel = cleanMode === 'ban' ? 'заблоковано (локальний бан)' : 'додано до ігнору';
-  showToast(`Тег «${stats[key].label}» ${actionLabel}.`);
+  const actionLabel = cleanMode === 'ban' ? t('toast.tagActionBan') : t('toast.tagActionIgnore');
+  showToast(t('toast.tagSaved', { label: stats[key].label, action: actionLabel }));
 }
 
 async function applyChannelBanFromContext(rawChannel) {
@@ -414,7 +418,7 @@ async function applyChannelBanFromContext(rawChannel) {
   const key = normalizeChannel(display);
 
   if (!key) {
-    showToast('Канал не знайдено — натисніть ПКМ по картці стріму або посиланню на канал.', true);
+    showToast(t('toast.channelNotFound'), true);
     return;
   }
 
@@ -425,7 +429,7 @@ async function applyChannelBanFromContext(rawChannel) {
   const combinedLogs = [
     {
       channel: display,
-      tag: 'особисте рішення',
+      tag: i18n.MANUAL_REASON_LEGACY,
       action: 'ban',
       blockedAt: Date.now()
     },
@@ -440,7 +444,7 @@ async function applyChannelBanFromContext(rawChannel) {
   });
 
   if (!saved) {
-    showToast('Не вдалося зберегти бан каналу.', true);
+    showToast(t('toast.channelSaveFailed'), true);
     return;
   }
 
@@ -450,8 +454,8 @@ async function applyChannelBanFromContext(rawChannel) {
 
   showToast(
     alreadyBanned
-      ? `Канал «${display}» уже в локальному бані.`
-      : `Канал «${display}» забанено локально.`
+      ? t('toast.channelAlreadyBanned', { channel: display })
+      : t('toast.channelBanned', { channel: display })
   );
 }
 
@@ -592,6 +596,7 @@ function filterStreams() {
 }
 
 async function loadInitial() {
+  currentLang = await i18n.loadLang(localArea);
   const { stats, bans } = await readStorageLocal();
   tagMap = stats;
   bannedChannels = bans;
@@ -661,6 +666,9 @@ if (document.body) {
 
 extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (areaName && areaName !== 'local') return;
+  if (changes[i18n.STORAGE_KEY]) {
+    currentLang = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
+  }
   if (!changes.blockedTagStats && !changes.bannedChannels && !changes.blockedTags) return;
   const { stats, bans } = await readStorageLocal();
 

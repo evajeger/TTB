@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Заблоковані канали за тегом</title>
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../../icons/icon.svg">
   <style>
     body {
       max-width: 880px;
@@ -87,12 +87,12 @@
   </style>
 </head>
 <body>
-  <a class="back" href="options.html">← Назад до списку тегів</a>
+  <a class="back" href="../options/options.html" data-i18n="tag.back">← Назад до списку тегів</a>
   <div class="top">
     <h1 id="title">Тег</h1>
     <div class="actions">
-      <button id="exportBtn" class="secondary">Експорт JSON</button>
-      <button id="importBtn" class="secondary">Імпорт JSON</button>
+      <button id="exportBtn" class="secondary" data-i18n="tag.exportBtn">Експорт JSON</button>
+      <button id="importBtn" class="secondary" data-i18n="tag.importBtn">Імпорт JSON</button>
       <input id="importFile" type="file" accept="application/json,.json" hidden />
       <button id="clearIgnoreBtn" class="clear">Очистити ігнори тегу</button>
     </div>
@@ -104,16 +104,17 @@
     <thead>
       <tr>
         <th>#</th>
-        <th>Користувач / канал</th>
-        <th>Тип</th>
-        <th>Тег / причина</th>
-        <th>Дата</th>
-        <th>Дії</th>
+        <th data-i18n="tag.colChannel">Користувач / канал</th>
+        <th data-i18n="tag.colType">Тип</th>
+        <th data-i18n="tag.colReason">Тег / причина</th>
+        <th data-i18n="tag.colDate">Дата</th>
+        <th data-i18n="tag.colActions">Дії</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
 
+  <script src="../../shared/i18n.js"></script>
   <script src="tag.js"></script>
 </body>
 </html>

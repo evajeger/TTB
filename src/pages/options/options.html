@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Twitch Tag Blocker — Налаштування</title>
-  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../../icons/icon.svg">
   <style>
     body {
       max-width: 640px;
@@ -13,7 +13,22 @@
       color: #efeff1;
       padding: 0 16px;
     }
-    h1 { font-size: 22px; margin-bottom: 16px; }
+    h1 { font-size: 22px; margin: 0; }
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .lang-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #adadb8;
+    }
     .add-row { display: flex; gap: 8px; margin-bottom: 14px; }
     input {
       flex: 1;
@@ -112,16 +127,23 @@
   </style>
 </head>
 <body>
-  <h1>Заблоковані теги Twitch</h1>
+  <div class="header-row">
+    <h1 data-i18n="options.heading">Заблоковані теги Twitch</h1>
+    <label class="lang-wrap">
+      <span data-i18n="options.langLabel">Мова</span>
+      <select id="langSelect" class="mode-select"></select>
+    </label>
+  </div>
   <div class="add-row">
-    <input id="tagInput" type="text" placeholder="Новий тег або ключове слово (напр. vtuber)" />
-    <button id="addBtn" class="btn-add" title="Додати">+</button>
+    <input id="tagInput" type="text" data-i18n-placeholder="options.tagPlaceholder" placeholder="Новий тег або ключове слово (напр. vtuber)" />
+    <button id="addBtn" class="btn-add" data-i18n-title="options.addTitle" title="Додати">+</button>
   </div>
   <div class="toolbar">
     <div id="summary"></div>
-    <a class="btn-bans" href="tag.html">Переглянути всі бани</a>
+    <a class="btn-bans" href="../tags/tag.html" data-i18n="options.viewAllBans">Переглянути всі бани</a>
   </div>
   <ul id="tagList"></ul>
+  <script src="../../shared/i18n.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

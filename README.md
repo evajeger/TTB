@@ -13,9 +13,17 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
   - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.
   - *Ban channel* — right-click a stream card or channel link to ban the channel locally.
 - **Management & backup pages:**
-  - Click the **TTB** toolbar icon to open settings, manage tags, switch modes, and view counts.
+  - Click the **TTB** toolbar icon to open settings, switch language (**Українська / English**), manage tags, switch modes, and view counts.
   - View all banned channels and ignore logs, unban or change channel modes, and **Export / Import JSON** backups.
   - Ignore logs are automatically cleared on browser startup while local bans are kept.
+
+## Localization
+
+Built-in support for **19 languages** — the default matches your browser language and can be switched anytime in the settings page:
+
+`Українська (uk)` · `English (en)` · `Deutsch (de)` · `Polski (pl)` · `Lietuvių (lt)` · `Latviešu (lv)` · `Eesti (et)` · `Norsk (nb)` · `Svenska (sv)` · `Suomi (fi)` · `Nederlands (nl)` · `Français (fr)` · `Slovenčina (sk)` · `Čeština (cs)` · `Magyar (hu)` · `Română (ro / Moldova)` · `Български (bg)` · `Српски (sr)` · `Español (es)`
+
+To add a new language, add a new locale object to `MESSAGES` inside `src/shared/i18n.js`; it will automatically appear in the language dropdown.
 
 ## Install from GitHub
 
@@ -39,8 +47,8 @@ Chrome MV3 uses `manifest.chrome.json` as its manifest, so build the Chrome pack
    ```bash
    python3 build.py
    ```
-   This creates `dist/ttb-chrome-v1.1.zip` and `dist/ttb-firefox-v1.1.zip`.
-2. Extract `dist/ttb-chrome-v1.1.zip` into a folder.
+   This creates `dist/ttb-chrome-v1.2.zip` and `dist/ttb-firefox-v1.2.zip`.
+2. Extract `dist/ttb-chrome-v1.2.zip` into a folder.
 3. Open `chrome://extensions` and enable **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted folder.
 
@@ -51,6 +59,24 @@ Chrome MV3 uses `manifest.chrome.json` as its manifest, so build the Chrome pack
 3. Choose **Ignore** or **Ban (local)** for each tag in settings, or right-click directly on Twitch.
 4. Use **Export JSON** / **Import JSON** on the bans page to back up or move your lists.
 
+## Project Structure
+
+```text
+TTB/
+├── manifest.json              # Firefox MV3 manifest
+├── manifest.chrome.json       # Chrome MV3 manifest
+├── build.py                   # Builds store ZIPs into dist/
+├── icons/                     # SVG and PNG icons
+└── src/
+    ├── background/            # Background script / service worker & context menus
+    ├── content/               # Twitch DOM filtering & toast notifications
+    ├── pages/
+    │   ├── options/           # Settings & language switcher page
+    │   └── tags/              # Banned channels & JSON backup page
+    └── shared/
+        └── i18n.js            # Localization module (uk / en)
+```
+
 ## Development
 
 To generate store-ready ZIP packages for both Firefox Add-ons and Chrome Web Store:
@@ -60,5 +86,5 @@ python3 build.py
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.1.zip`
-- `dist/ttb-chrome-v1.1.zip`
+- `dist/ttb-firefox-v1.2.zip`
+- `dist/ttb-chrome-v1.2.zip`
