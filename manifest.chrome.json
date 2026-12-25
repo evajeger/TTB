@@ -3,6 +3,7 @@
   "name": "Twitch Tag Blocker",
   "version": "1.1",
   "description": "Приховує стріми на Twitch за вказаними тегами",
+  "homepage_url": "https://github.com/evajeger/TTB",
   "permissions": ["storage", "contextMenus"],
   "host_permissions": ["*://*.twitch.tv/*"],
   "background": {
