@@ -47,8 +47,8 @@ Chrome MV3 uses `manifest.chrome.json` as its manifest, so build the Chrome pack
    ```bash
    python3 build.py
    ```
-   This creates `dist/ttb-chrome-v1.2.zip` and `dist/ttb-firefox-v1.2.zip`.
-2. Extract `dist/ttb-chrome-v1.2.zip` into a folder.
+   This creates `dist/ttb-chrome-v1.3.zip` and `dist/ttb-firefox-v1.3.zip`.
+2. Extract `dist/ttb-chrome-v1.3.zip` into a folder.
 3. Open `chrome://extensions` and enable **Developer mode** (top right).
 4. Click **Load unpacked** and select the extracted folder.
 
@@ -86,5 +86,5 @@ python3 build.py
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.2.zip`
-- `dist/ttb-chrome-v1.2.zip`
+- `dist/ttb-firefox-v1.3.zip`
+- `dist/ttb-chrome-v1.3.zip`

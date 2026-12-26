@@ -191,6 +191,8 @@
     .btn-bell .slash { display: none; }
     .btn-bell.muted { color: #adadb8; }
     .btn-bell.muted .slash { display: block; }
+    .notify-sep { height: 1px; background: #3a3a44; margin: 4px 0; }
+    .notify-help { color: #adadb8; font-size: 12px; line-height: 1.4; }
     @media (min-width: 1000px) {
       body { position: relative; }
       .notify-btn { display: none; }
@@ -225,6 +227,10 @@
           <label class="check"><input id="notifyIgnore" type="checkbox" /> <span data-i18n="options.notifyIgnore">Приховані за тегом</span></label>
           <label class="check"><input id="notifyBan" type="checkbox" /> <span data-i18n="options.notifyBan">Заблоковані за тегом (бан)</span></label>
           <label class="check"><input id="notifyBannedChannel" type="checkbox" /> <span data-i18n="options.notifyBannedChannel">Канали з банів</span></label>
+          <div class="notify-sep"></div>
+          <div class="notify-title" data-i18n="options.autoNotTitle">Рекомендації</div>
+          <label class="check"><input id="autoNotInterested" type="checkbox" /> <span data-i18n="options.autoNotLabel">Автоматично натискати «Нецікаво»</span></label>
+          <div class="notify-help" data-i18n="options.autoNotHelp">Коли розширення ховає стрім із заблокованим тегом, воно натискає на Twitch «Нецікаво». Twitch тоді замінює картку новим стрімом, а не залишає порожнє місце. За замовчуванням вимкнено: розширення тоді тільки приховує стріми.</div>
         </div>
       </div>
       <label class="lang-wrap">

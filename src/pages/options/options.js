@@ -11,6 +11,7 @@ const notifyEnabled = document.getElementById('notifyEnabled');
 const notifyIgnore = document.getElementById('notifyIgnore');
 const notifyBan = document.getElementById('notifyBan');
 const notifyBannedChannel = document.getElementById('notifyBannedChannel');
+const autoNotInterested = document.getElementById('autoNotInterested');
 const notifyToggle = document.getElementById('notifyToggle');
 const notifyBox = document.getElementById('notifyBox');
 const notifyWrap = document.querySelector('.notify-wrap');
@@ -73,6 +74,7 @@ notifyEnabled?.addEventListener('change', () => saveNotify({ enabled: notifyEnab
 notifyIgnore?.addEventListener('change', () => saveNotify({ ignore: notifyIgnore.checked }));
 notifyBan?.addEventListener('change', () => saveNotify({ ban: notifyBan.checked }));
 notifyBannedChannel?.addEventListener('change', () => saveNotify({ bannedChannel: notifyBannedChannel.checked }));
+autoNotInterested?.addEventListener('change', () => storageArea.set({ autoNotInterested: autoNotInterested.checked }));
 
 function initLangSelect() {
   if (!langSelect) return;
@@ -264,6 +266,9 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
     notifySettings = normalizeNotify(changes.notifySettings.newValue);
     renderNotifyControls();
   }
+  if (changes.autoNotInterested && autoNotInterested) {
+    autoNotInterested.checked = changes.autoNotInterested.newValue === true;
+  }
   if (changes.blockedTagStats?.newValue) {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
@@ -274,9 +279,10 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   currentLang = await i18n.loadLang(storageArea);
   initLangSelect();
   applyLanguage();
-  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings']);
+  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings', 'autoNotInterested']);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
   notifySettings = normalizeNotify(res?.notifySettings);
+  if (autoNotInterested) autoNotInterested.checked = res?.autoNotInterested === true;
   renderNotifyControls();
   render();
 })();

@@ -10,6 +10,7 @@ let bannedChannels = new Set();
 
 const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, bannedChannel: true, mutedTags: [] };
 let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
+let autoNotInterestedEnabled = false;
 
 function normalizeNotifySettings(raw) {
   return {
@@ -530,7 +531,7 @@ function getScrollParent(el) {
 }
 
 async function markNotInterested(card) {
-  if (!isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
+  if (!autoNotInterestedEnabled || !isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
 
   const trigger = findMoreButton(card);
   if (!trigger) return;
@@ -591,6 +592,7 @@ function enqueueNotInterested(card) {
 }
 
 function queueNotInterested(card) {
+  if (!autoNotInterestedEnabled) return;
   if (card.dataset.ttbNotInterested) return;
   card.dataset.ttbNotInterested = '1';
   if (!notInterestedReady) {
@@ -599,6 +601,15 @@ function queueNotInterested(card) {
     return;
   }
   enqueueNotInterested(card);
+}
+
+// Коли перемикач увімкнули, картки, які вже приховано раніше, теж треба обробити:
+// інакше вони так і лишаться порожніми слотами, бо Twitch їх не замінить.
+function catchUpNotInterested() {
+  document.querySelectorAll('[data-ttb-hidden="1"]').forEach((wrapper) => {
+    const card = wrapper._ttbCard;
+    if (card && card.isConnected && card.dataset.tagBlockedKey) queueNotInterested(card);
+  });
 }
 
 // Старт черги після повного завантаження сторінки і невеликої паузи, щоб Twitch встиг стабілізуватися.
@@ -887,6 +898,8 @@ async function loadInitial() {
   bannedChannels = bans;
   const notifyRes = await areaGet(localArea, ['notifySettings']);
   notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
+  const autoRes = await areaGet(localArea, ['autoNotInterested']);
+  autoNotInterestedEnabled = autoRes?.autoNotInterested === true;
   filterStreams();
 }
 
@@ -958,6 +971,10 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   }
   if (changes.notifySettings) {
     notifySettings = normalizeNotifySettings(changes.notifySettings.newValue);
+  }
+  if (changes.autoNotInterested) {
+    autoNotInterestedEnabled = changes.autoNotInterested.newValue === true;
+    if (autoNotInterestedEnabled) catchUpNotInterested();
   }
   if (!changes.blockedTagStats && !changes.bannedChannels && !changes.blockedTags) return;
   const { stats, bans } = await readStorageLocal();

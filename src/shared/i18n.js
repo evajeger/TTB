@@ -39,6 +39,9 @@
         notifyBannedChannel: 'Канали з банів',
         notifyTagTitle: 'Сповіщати про цей тег',
         notifyTagOff: 'Не сповіщати про цей тег',
+        autoNotTitle: 'Рекомендації',
+        autoNotLabel: 'Автоматично натискати «Нецікаво»',
+        autoNotHelp: 'Коли розширення ховає стрім із заблокованим тегом, воно натискає на Twitch «Нецікаво». Twitch тоді замінює картку новим стрімом, а не залишає порожнє місце. За замовчуванням вимкнено: розширення тоді тільки приховує стріми.',
         removeTitle: 'Видалити тег'
       },
       tag: {
@@ -121,6 +124,9 @@
         notifyBannedChannel: 'Banned channels',
         notifyTagTitle: 'Notify about this tag',
         notifyTagOff: 'Do not notify about this tag',
+        autoNotTitle: 'Recommendations',
+        autoNotLabel: 'Automatically click “Not interested”',
+        autoNotHelp: 'When the extension hides a stream with a blocked tag, it clicks “Not interested” on Twitch. Twitch then replaces the card with a new stream instead of leaving an empty space. Off by default: the extension then only hides streams.',
         removeTitle: 'Remove tag'
       },
       tag: {
@@ -203,6 +209,9 @@
         notifyBannedChannel: 'Gesperrte Kanäle',
         notifyTagTitle: 'Über diesen Tag benachrichtigen',
         notifyTagOff: 'Über diesen Tag nicht benachrichtigen',
+        autoNotTitle: 'Empfehlungen',
+        autoNotLabel: 'Automatisch „Nicht interessiert“ klicken',
+        autoNotHelp: 'Wenn die Erweiterung einen Stream mit einem blockierten Tag ausblendet, klickt sie auf Twitch „Nicht interessiert“. Twitch ersetzt die Karte dann durch einen neuen Stream, statt eine leere Stelle zu lassen. Standardmäßig deaktiviert: Die Erweiterung blendet Streams dann nur aus.',
         removeTitle: 'Tag entfernen'
       },
       tag: {
@@ -285,6 +294,9 @@
         notifyBannedChannel: 'Zablokowane kanały',
         notifyTagTitle: 'Powiadamiaj o tym tagu',
         notifyTagOff: 'Nie powiadamiaj o tym tagu',
+        autoNotTitle: 'Rekomendacje',
+        autoNotLabel: 'Automatycznie klikaj „Nie interesuje mnie”',
+        autoNotHelp: 'Gdy rozszerzenie ukrywa stream z zablokowanym tagiem, klika na Twitchu „Nie interesuje mnie”. Twitch zastępuje wtedy kartę nowym streamem zamiast zostawiać puste miejsce. Domyślnie wyłączone: rozszerzenie tylko ukrywa streamy.',
         removeTitle: 'Usuń tag'
       },
       tag: {
@@ -367,6 +379,9 @@
         notifyBannedChannel: 'Kanalai iš blokavimų',
         notifyTagTitle: 'Pranešti apie šią žymą',
         notifyTagOff: 'Nepranešti apie šią žymą',
+        autoNotTitle: 'Rekomendacijos',
+        autoNotLabel: 'Automatiškai spausti „Nedomina”',
+        autoNotHelp: 'Kai plėtinys paslepia transliaciją su užblokuota žyma, Twitch’e paspaudžiamas „Nedomina“. Tada Twitch kortelę pakeičia nauja transliacija, o ne palieka tuščią vietą. Pagal numatytuosius nustatymus išjungta: plėtinys tik slepia transliacijas.',
         removeTitle: 'Pašalinti žymę'
       },
       tag: {
@@ -449,6 +464,9 @@
         notifyBannedChannel: 'Kanāli no bloķējumiem',
         notifyTagTitle: 'Paziņot par šo tagu',
         notifyTagOff: 'Nepaziņot par šo tagu',
+        autoNotTitle: 'Ieteikumi',
+        autoNotLabel: 'Automātiski nospiest „Nav interesanti”',
+        autoNotHelp: 'Kad paplašinājums paslēpj straumi ar bloķētu tagu, Twitch tiek nospiests „Nav interesanti”. Tad Twitch kartīti aizstāj ar jaunu straumi, nevis atstāj tukšu vietu. Noklusējumā izslēgts: paplašinājums tikai paslēpj straumes.',
         removeTitle: 'Noņemt birku'
       },
       tag: {
@@ -531,6 +549,9 @@
         notifyBannedChannel: 'Blokeeritud kanalid',
         notifyTagTitle: 'Teavita selle sildi kohta',
         notifyTagOff: 'Ära teavita selle sildi kohta',
+        autoNotTitle: 'Soovitused',
+        autoNotLabel: 'Klõpsa automaatselt „Ei huvita”',
+        autoNotHelp: 'Kui laiendus peidab blokeeritud sildiga voo, klõpsab see Twitchis „Ei huvita”. Twitch asendab kaardi siis uue vooga, selle asemel et jätta tühi koht. Vaikimisi välja lülitatud: laiendus peidab ainult voogusid.',
         removeTitle: 'Eemalda silt'
       },
       tag: {
@@ -613,6 +634,9 @@
         notifyBannedChannel: 'Blokkerte kanaler',
         notifyTagTitle: 'Varsle om denne taggen',
         notifyTagOff: 'Ikke varsle om denne taggen',
+        autoNotTitle: 'Anbefalinger',
+        autoNotLabel: 'Klikk automatisk på «Ikke interessert»',
+        autoNotHelp: 'Når utvidelsen skjuler en strøm med en blokkert tagg, klikker den på «Ikke interessert» på Twitch. Twitch erstatter da kortet med en ny strøm i stedet for å la det stå en tom plass. Av som standard: utvidelsen skjuler bare strømmer.',
         removeTitle: 'Fjern tagg'
       },
       tag: {
@@ -695,6 +719,9 @@
         notifyBannedChannel: 'Blockerade kanaler',
         notifyTagTitle: 'Avisera om denna tagg',
         notifyTagOff: 'Avisera inte om denna tagg',
+        autoNotTitle: 'Rekommendationer',
+        autoNotLabel: 'Klicka automatiskt på ”Inte intresserad”',
+        autoNotHelp: 'När tillägget döljer en stream med en blockerad tagg klickar det på ”Inte intresserad” på Twitch. Twitch ersätter då kortet med en ny stream i stället för att lämna en tom plats. Avstängt som standard: tillägget döljer bara streamar.',
         removeTitle: 'Ta bort tagg'
       },
       tag: {
@@ -777,6 +804,9 @@
         notifyBannedChannel: 'Estetyt kanavat',
         notifyTagTitle: 'Ilmoita tästä tagista',
         notifyTagOff: 'Älä ilmoita tästä tagista',
+        autoNotTitle: 'Suositukset',
+        autoNotLabel: 'Napsauta automaattisesti ”Ei kiinnosta”',
+        autoNotHelp: 'Kun laajennus piilottaa striimin estetyllä tagilla, se napsauttaa Twitchissä ”Ei kiinnosta”. Twitch korvaa kortin silloin uudella striimillä tyhjän paikan sijaan. Oletuksena pois päältä: laajennus vain piilottaa striimit.',
         removeTitle: 'Poista tunniste'
       },
       tag: {
@@ -859,6 +889,9 @@
         notifyBannedChannel: 'Geblokkeerde kanalen',
         notifyTagTitle: 'Melden voor deze tag',
         notifyTagOff: 'Niet melden voor deze tag',
+        autoNotTitle: 'Aanbevelingen',
+        autoNotLabel: 'Automatisch op “Niet interessant” klikken',
+        autoNotHelp: 'Wanneer de extensie een stream met een geblokkeerde tag verbergt, klikt ze op Twitch op “Niet interessant”. Twitch vervangt de kaart dan door een nieuwe stream in plaats van een lege plek te laten. Standaard uit: de extensie verbergt streams dan alleen.',
         removeTitle: 'Tag verwijderen'
       },
       tag: {
@@ -941,6 +974,9 @@
         notifyBannedChannel: 'Chaînes bloquées',
         notifyTagTitle: 'Notifier pour ce tag',
         notifyTagOff: 'Ne pas notifier pour ce tag',
+        autoNotTitle: 'Recommandations',
+        autoNotLabel: 'Cliquer automatiquement sur « Pas intéressé »',
+        autoNotHelp: 'Lorsque l’extension masque un stream avec un tag bloqué, elle clique sur « Pas intéressé » sur Twitch. Twitch remplace alors la carte par un nouveau stream au lieu de laisser un espace vide. Désactivé par défaut : l’extension se contente alors de masquer les streams.',
         removeTitle: 'Supprimer le tag'
       },
       tag: {
@@ -1023,6 +1059,9 @@
         notifyBannedChannel: 'Zablokované kanály',
         notifyTagTitle: 'Upozorniť na túto značku',
         notifyTagOff: 'Neupozorňovať na túto značku',
+        autoNotTitle: 'Odporúčania',
+        autoNotLabel: 'Automaticky klikať na „Nezaujíma ma“',
+        autoNotHelp: 'Keď rozšírenie skryje stream so zablokovanou značkou, na Twitchi klikne na „Nezaujíma ma“. Twitch potom kartu nahradí novým streamom namiesto prázdneho miesta. Štandardne vypnuté: rozšírenie len skrýva streamy.',
         removeTitle: 'Odstrániť značku'
       },
       tag: {
@@ -1105,6 +1144,9 @@
         notifyBannedChannel: 'Zablokované kanály',
         notifyTagTitle: 'Upozorňovat na tento štítek',
         notifyTagOff: 'Neupozorňovat na tento štítek',
+        autoNotTitle: 'Doporučení',
+        autoNotLabel: 'Automaticky klikat na „Nezajímá mě“',
+        autoNotHelp: 'Když rozšíření skryje stream se zablokovaným štítkem, na Twitchi klikne na „Nezajímá mě“. Twitch pak kartu nahradí novým streamem místo prázdného místa. Ve výchozím nastavení vypnuto: rozšíření jen skrývá streamy.',
         removeTitle: 'Odebrat štítek'
       },
       tag: {
@@ -1187,6 +1229,9 @@
         notifyBannedChannel: 'Letiltott csatornák',
         notifyTagTitle: 'Értesítés ehhez a címkéhez',
         notifyTagOff: 'Nincs értesítés ehhez a címkéhez',
+        autoNotTitle: 'Ajánlások',
+        autoNotLabel: 'Automatikus kattintás a „Nem érdekel” gombra',
+        autoNotHelp: 'Ha a bővítmény egy letiltott címkéjű streamet elrejt, a Twitchen rákattint a „Nem érdekel” gombra. A Twitch ekkor új streammel helyettesíti a kártyát üres hely helyett. Alapértelmezetten kikapcsolva: a bővítmény csak elrejti a streameket.',
         removeTitle: 'Címke eltávolítása'
       },
       tag: {
@@ -1269,6 +1314,9 @@
         notifyBannedChannel: 'Canale blocate',
         notifyTagTitle: 'Notifică pentru această etichetă',
         notifyTagOff: 'Nu notifica pentru această etichetă',
+        autoNotTitle: 'Recomandări',
+        autoNotLabel: 'Apasă automat pe „Nu mă interesează”',
+        autoNotHelp: 'Când extensia ascunde un stream cu o etichetă blocată, apasă pe Twitch „Nu mă interesează”. Twitch înlocuiește atunci cardul cu un stream nou, în loc să lase un spațiu gol. Implicit dezactivat: extensia doar ascunde stream-urile.',
         removeTitle: 'Elimină eticheta'
       },
       tag: {
@@ -1351,6 +1399,9 @@
         notifyBannedChannel: 'Блокирани канали',
         notifyTagTitle: 'Известявай за този етикет',
         notifyTagOff: 'Без известия за този етикет',
+        autoNotTitle: 'Препоръки',
+        autoNotLabel: 'Автоматично натискане на „Не ме интересува“',
+        autoNotHelp: 'Когато разширението скрие стрийм с блокиран етикет, натиска в Twitch „Не ме интересува“. Twitch тогава заменя картата с нов стрийм, вместо да остави празно място. По подразбиране е изключено: разширението само скрива стриймовете.',
         removeTitle: 'Премахни етикет'
       },
       tag: {
@@ -1433,6 +1484,9 @@
         notifyBannedChannel: 'Blokirani kanali',
         notifyTagTitle: 'Obaveštavaj o ovoj oznaci',
         notifyTagOff: 'Ne obaveštavaj o ovoj oznaci',
+        autoNotTitle: 'Preporuke',
+        autoNotLabel: 'Automatski klikni na „Nije mi zanimljivo”',
+        autoNotHelp: 'Kada proširenje sakrije strim sa blokiranom oznakom, na Twitchu klikne „Nije mi zanimljivo”. Twitch tada karticu zamenjuje novim strimom umesto da ostavi prazno mesto. Podrazumevano isključeno: proširenje samo sakriva strimove.',
         removeTitle: 'Уклони ознаку'
       },
       tag: {
@@ -1515,6 +1569,9 @@
         notifyBannedChannel: 'Canales bloqueados',
         notifyTagTitle: 'Notificar sobre esta etiqueta',
         notifyTagOff: 'No notificar sobre esta etiqueta',
+        autoNotTitle: 'Recomendaciones',
+        autoNotLabel: 'Hacer clic automáticamente en «No me interesa»',
+        autoNotHelp: 'Cuando la extensión oculta un directo con una etiqueta bloqueada, hace clic en «No me interesa» en Twitch. Twitch entonces sustituye la tarjeta por un directo nuevo en lugar de dejar un hueco vacío. Desactivado por defecto: la extensión solo oculta directos.',
         removeTitle: 'Eliminar etiqueta'
       },
       tag: {
