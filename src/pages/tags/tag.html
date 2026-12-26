@@ -84,6 +84,16 @@
       border: 1px solid rgba(255, 192, 120, 0.4);
     }
     .empty { color: #adadb8; padding: 16px; }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+    .toolbar input[type="search"] {
+      flex: 1 1 260px;
+      background: #18181b;
+      color: #efeff1;
+      border: 1px solid #3a3a44;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
@@ -99,6 +109,14 @@
   </div>
   <div id="meta" class="note"></div>
   <div id="status" class="status"></div>
+  <div class="toolbar">
+    <input id="searchInput" type="search" autocomplete="off" data-i18n-placeholder="tag.searchPlaceholder" placeholder="Пошук користувача / каналу…" />
+    <select id="typeSelect" class="mode-select" data-i18n-title="tag.typeFilterLabel" title="Тип">
+      <option value="all" data-i18n="tag.typeAll">Усі</option>
+      <option value="ban" data-i18n="tag.typeBans">Бани</option>
+      <option value="ignore" data-i18n="tag.typeIgnores">Ігнор</option>
+    </select>
+  </div>
 
   <table>
     <thead>

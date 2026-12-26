@@ -13,9 +13,14 @@ const clearIgnoreBtn = document.getElementById('clearIgnoreBtn');
 const exportBtn = document.getElementById('exportBtn');
 const importBtn = document.getElementById('importBtn');
 const importFile = document.getElementById('importFile');
+const searchInput = document.getElementById('searchInput');
+const typeSelect = document.getElementById('typeSelect');
 
 const MANUAL_REASON = i18n.MANUAL_REASON_LEGACY;
 let currentLang = i18n.detectDefaultLang();
+let allRows = [];
+let searchQuery = '';
+let typeMode = 'all';
 
 const t = (key, vars) => i18n.t(currentLang, key, vars);
 
@@ -208,15 +213,29 @@ async function render() {
     ? allLogs.filter((entry) => normTag(entry?.tag) === tagKey)
     : allLogs;
 
-  const rows = normalizeEntries(filteredLogs, bannedSet);
-  const banCount = rows.filter((r) => r.action === 'ban').length;
-  const ignoreCount = rows.filter((r) => r.action === 'ignore').length;
+  allRows = normalizeEntries(filteredLogs, bannedSet);
+  renderRows();
+}
+
+function renderRows() {
+  const query = normChannel(searchQuery);
+  const banCount = allRows.filter((r) => r.action === 'ban').length;
+  const ignoreCount = allRows.filter((r) => r.action === 'ignore').length;
+  const rows = allRows.filter(
+    (r) =>
+      (typeMode === 'all' || r.action === typeMode) &&
+      (!query || normChannel(r.channel).includes(query))
+  );
+  const filtering = query !== '' || typeMode !== 'all';
 
   metaEl.textContent = t('tag.meta', {
-    total: rows.length,
+    total: allRows.length,
     bans: banCount,
     ignores: ignoreCount
   });
+  if (filtering) {
+    metaEl.textContent += ' · ' + t('tag.metaFiltered', { found: rows.length, total: allRows.length });
+  }
   rowsEl.innerHTML = '';
 
   if (!rows.length) {
@@ -224,7 +243,11 @@ async function render() {
     const td = document.createElement('td');
     td.colSpan = 6;
     td.className = 'empty';
-    td.textContent = t('tag.empty');
+    td.textContent = query
+      ? t('tag.noSearchResults', { query: searchQuery.trim() })
+      : filtering
+        ? t('tag.noTypeResults')
+        : t('tag.empty');
     tr.appendChild(td);
     rowsEl.appendChild(tr);
   } else {
@@ -380,6 +403,24 @@ importFile.addEventListener('change', async () => {
   } catch {
     setStatus(t('tag.statusImportError'), true);
   }
+});
+
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  renderRows();
+});
+
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && searchInput.value) {
+    searchInput.value = '';
+    searchQuery = '';
+    renderRows();
+  }
+});
+
+typeSelect.addEventListener('change', () => {
+  typeMode = typeSelect.value;
+  renderRows();
 });
 
 extApi?.storage?.onChanged?.addListener((changes, areaName) => {
