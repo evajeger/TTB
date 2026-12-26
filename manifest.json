@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Twitch Tag Blocker",
   "version": "1.2",
-  "description": "Приховує стріми на Twitch за вказаними тегами",
+  "description": "Hides Twitch streams matching your blocked tags or locally banned channels",
   "homepage_url": "https://github.com/evajeger/TTB",
   "permissions": ["storage", "contextMenus"],
   "host_permissions": ["*://*.twitch.tv/*"],
@@ -29,7 +29,7 @@
     "128": "icons/icon.svg"
   },
   "action": {
-    "default_title": "Налаштування Twitch Tag Blocker",
+    "default_title": "Twitch Tag Blocker settings",
     "default_icon": {
       "16": "icons/icon.svg",
       "32": "icons/icon.svg"

@@ -469,15 +469,23 @@ function getCardContainer(card) {
 
 function hideCard(card) {
   const gridItem = getCardContainer(card);
-  if (gridItem && gridItem.style.display !== 'none') {
-    gridItem.style.display = 'none';
+  if (gridItem && gridItem.dataset.ttbHidden !== '1') {
+    // Не прибираємо елемент з верстки (display: none), інакше решта карток
+    // розтягується на звільнене місце. Ховаємо visibility і переносимо в кінець ряду.
+    gridItem.dataset.ttbHidden = '1';
+    gridItem.style.order = '9999';
+    gridItem.style.visibility = 'hidden';
+    gridItem.style.pointerEvents = 'none';
   }
 }
 
 function showCard(card) {
   const gridItem = getCardContainer(card);
-  if (gridItem && gridItem.style.display === 'none') {
-    gridItem.style.display = '';
+  if (gridItem && gridItem.dataset.ttbHidden === '1') {
+    delete gridItem.dataset.ttbHidden;
+    gridItem.style.order = '';
+    gridItem.style.visibility = '';
+    gridItem.style.pointerEvents = '';
   }
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
