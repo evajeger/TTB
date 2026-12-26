@@ -4,6 +4,8 @@ A lightweight browser extension (Manifest V3) for Firefox and Chrome that hides 
 
 Everything runs **100% locally** using `storage.local` — no accounts, no tracking, and no data is sent anywhere.
 
+**Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee).**
+
 ## How It Works
 
 - **Tag rules (`Ignore` or `Local Ban`):**
@@ -24,33 +26,6 @@ Built-in support for **19 languages** — the default matches your browser langu
 `Українська (uk)` · `English (en)` · `Deutsch (de)` · `Polski (pl)` · `Lietuvių (lt)` · `Latviešu (lv)` · `Eesti (et)` · `Norsk (nb)` · `Svenska (sv)` · `Suomi (fi)` · `Nederlands (nl)` · `Français (fr)` · `Slovenčina (sk)` · `Čeština (cs)` · `Magyar (hu)` · `Română (ro / Moldova)` · `Български (bg)` · `Српски (sr)` · `Español (es)`
 
 To add a new language, add a new locale object to `MESSAGES` inside `src/shared/i18n.js`; it will automatically appear in the language dropdown.
-
-## Install from GitHub
-
-1. Download this repository:
-   - Click **Code → Download ZIP** and extract it, or clone it:
-     ```bash
-     git clone https://github.com/evajeger/TTB.git
-     ```
-
-### Firefox
-1. Open `about:debugging#/runtime/this-firefox` in the address bar.
-2. Click **Load Temporary Add-on…**.
-3. Select `manifest.json` inside the downloaded `TTB` folder.
-
-> Note: Temporary add-ons are removed when Firefox restarts.
-
-### Chrome / Edge / Brave (Chromium)
-Chrome MV3 uses `manifest.chrome.json` as its manifest, so build the Chrome package first:
-
-1. Run the build script (requires Python 3):
-   ```bash
-   python3 build.py
-   ```
-   This creates `dist/ttb-chrome-v1.3.zip` and `dist/ttb-firefox-v1.3.zip`.
-2. Extract `dist/ttb-chrome-v1.3.zip` into a folder.
-3. Open `chrome://extensions` and enable **Developer mode** (top right).
-4. Click **Load unpacked** and select the extracted folder.
 
 ## Usage
 
