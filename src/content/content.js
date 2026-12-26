@@ -8,6 +8,24 @@ const t = (key, vars) => i18n.t(currentLang, key, vars);
 let tagMap = {};
 let bannedChannels = new Set();
 
+const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, bannedChannel: true, mutedTags: [] };
+let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
+
+function normalizeNotifySettings(raw) {
+  return {
+    enabled: raw?.enabled !== false,
+    ignore: raw?.ignore !== false,
+    ban: raw?.ban !== false,
+    bannedChannel: raw?.bannedChannel !== false,
+    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(normalizeTagKey).filter(Boolean) : []
+  };
+}
+
+function shouldNotify(type, tagKey) {
+  if (!notifySettings.enabled || !notifySettings[type]) return false;
+  return !(tagKey && notifySettings.mutedTags.includes(tagKey));
+}
+
 let pendingIncrements = {};
 let pendingLogs = [];
 let pendingBans = new Set();
@@ -467,15 +485,146 @@ function getCardContainer(card) {
   );
 }
 
+// Кнопка «⋮» на картці рекомендації. За HTML з вашого повідомлення у неї є aria-expanded,
+// але немає aria-haspopup, тому попередній селектор нічого не знаходив і клік не спрацьовував.
+const MORE_BUTTON_SELECTORS = [
+  'button[aria-label="Показати більше параметрів для цього каналу"]',
+  'button[aria-label*="параметр"]',
+  'button[aria-label*="More options"]',
+  'button[aria-expanded][aria-label*="канал"]'
+];
+
+function findMoreButton(card) {
+  for (const sel of MORE_BUTTON_SELECTORS) {
+    const btn = card.querySelector(sel);
+    if (btn) return btn;
+  }
+  return null;
+}
+const NOT_INTERESTED_LABELS = ['нецікаво', 'не цікаво', 'not interested'];
+let notInterestedQueue = Promise.resolve();
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function isRecommendationPage() {
+  return location.pathname === '/' || location.pathname.startsWith('/directory');
+}
+
+function findNotInterestedButton() {
+  for (const btn of document.querySelectorAll('button')) {
+    const label = btn.textContent.trim().toLowerCase();
+    if (NOT_INTERESTED_LABELS.includes(label)) return btn;
+  }
+  return null;
+}
+
+// Найближчий контейнер із власним прокручуванням (якщо сторінка прокручується не через window).
+function getScrollParent(el) {
+  let node = el.parentElement;
+  while (node && node !== document.body) {
+    const style = getComputedStyle(node);
+    if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight) return node;
+    node = node.parentElement;
+  }
+  return null;
+}
+
+async function markNotInterested(card) {
+  if (!isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
+
+  const trigger = findMoreButton(card);
+  if (!trigger) return;
+
+  // Меню і фокус можуть прокрутити сторінку до себе, тому запам'ятовуємо позицію і повертаємо її.
+  const scroller = getScrollParent(card);
+  const saved = { x: window.scrollX, y: window.scrollY, top: scroller ? scroller.scrollTop : 0 };
+  const restore = () => {
+    window.scrollTo(saved.x, saved.y);
+    if (scroller) scroller.scrollTop = saved.top;
+  };
+
+  try {
+    trigger.click();
+
+    for (let i = 0; i < 10; i++) {
+      await sleep(150);
+      const item = findNotInterestedButton();
+      if (item) {
+        item.click();
+        return;
+      }
+    }
+
+    // Меню не відкрилося або пункту немає: закриваємо, щоб не лишити його відкритим.
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  } finally {
+    keepPositionFor(restore, 1000);
+  }
+}
+
+// Час останнього скролу користувачем: тоді ми не втручаємось у позицію.
+let lastUserScrollAt = 0;
+['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((ev) =>
+  window.addEventListener(ev, () => { lastUserScrollAt = performance.now(); }, { passive: true })
+);
+
+// Тримаємо позицію, поки Twitch перемальовує картки після кліку, але не чіпаємо скрол користувача.
+function keepPositionFor(restore, ms) {
+  const start = performance.now();
+  const step = () => {
+    if (lastUserScrollAt > start) return;
+    restore();
+    if (performance.now() - start < ms) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// Черга по одній картці за раз, щоб не клікати меню паралельно.
+let notInterestedReady = false;
+const deferredCards = [];
+
+function enqueueNotInterested(card) {
+  notInterestedQueue = notInterestedQueue
+    .then(() => markNotInterested(card))
+    .catch(() => {})
+    .then(() => sleep(500));
+}
+
+function queueNotInterested(card) {
+  if (card.dataset.ttbNotInterested) return;
+  card.dataset.ttbNotInterested = '1';
+  if (!notInterestedReady) {
+    // Поки сторінка вантажиться, Twitch ще не підвантажив рекомендації: чекаємо.
+    deferredCards.push(card);
+    return;
+  }
+  enqueueNotInterested(card);
+}
+
+// Старт черги після повного завантаження сторінки і невеликої паузи, щоб Twitch встиг стабілізуватися.
+function waitForPageReady() {
+  const start = () =>
+    setTimeout(() => {
+      notInterestedReady = true;
+      for (const card of deferredCards.splice(0)) enqueueNotInterested(card);
+    }, 3000);
+
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+
 function hideCard(card) {
   const gridItem = getCardContainer(card);
   if (gridItem && gridItem.dataset.ttbHidden !== '1') {
     // Не прибираємо елемент з верстки (display: none), інакше решта карток
-    // розтягується на звільнене місце. Ховаємо visibility і переносимо в кінець ряду.
+    // розтягується на звільнене місце. Ховаємо visibility на місці: висота карток не змінюється.
     gridItem.dataset.ttbHidden = '1';
-    gridItem.style.order = '9999';
+    // Запам'ятовуємо, що саме приховано: Twitch може перевикористати цей вузол для іншого стріму.
+    gridItem._ttbCard = card;
+    gridItem._ttbChannel = normalizeChannel(extractChannelName(card));
     gridItem.style.visibility = 'hidden';
     gridItem.style.pointerEvents = 'none';
+    queueNotInterested(card);
   }
 }
 
@@ -489,6 +638,35 @@ function showCard(card) {
   }
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
+}
+
+function unhideWrapper(wrapper) {
+  delete wrapper.dataset.ttbHidden;
+  wrapper.style.order = '';
+  wrapper.style.visibility = '';
+  wrapper.style.pointerEvents = '';
+  wrapper._ttbCard = null;
+  wrapper._ttbChannel = null;
+}
+
+// Звіряє приховані контейнери з тим, що зараз у DOM. Якщо картка замінена або канал змінився,
+// контейнер показується, а старі мітки знімаються. Фільтр далі перевіряє нову картку заново.
+function syncHiddenWrappers() {
+  document.querySelectorAll('[data-ttb-hidden="1"]').forEach((wrapper) => {
+    const card = wrapper._ttbCard;
+    const stillSameCard = card && card.isConnected && wrapper.contains(card);
+    const currentChannel = stillSameCard ? normalizeChannel(extractChannelName(card)) : '';
+    const channelChanged = currentChannel && currentChannel !== wrapper._ttbChannel;
+
+    if (stillSameCard && !channelChanged) return;
+
+    if (card) {
+      delete card.dataset.tagBlockedKey;
+      delete card.dataset.tagBlockedAction;
+      delete card.dataset.ttbNotInterested;
+    }
+    unhideWrapper(wrapper);
+  });
 }
 
 function reconcileHiddenCards() {
@@ -510,6 +688,90 @@ function reconcileHiddenCards() {
   });
 }
 
+// Черга автоматичних сповіщень: показуємо по одному з паузою, щоб не засмічувати екран.
+const AUTO_TOAST_INTERVAL_MS = 2500;
+const AUTO_TOAST_LIFETIME_MS = 4000;
+const AUTO_TOAST_MAX_VISIBLE = 3;
+const AUTO_TOAST_MAX_QUEUE = 10;
+const autoToastQueue = [];
+let autoToastOverflow = 0;
+let autoToastTicker = null;
+
+function showStackedToast(message) {
+  let stack = document.getElementById('ttb-toast-stack');
+  if (!stack) {
+    stack = document.createElement('div');
+    stack.id = 'ttb-toast-stack';
+    stack.style.cssText = [
+      'position: fixed',
+      'bottom: 20px',
+      'right: 20px',
+      'z-index: 2147483647',
+      'display: flex',
+      'flex-direction: column',
+      'align-items: flex-end',
+      'gap: 8px',
+      'pointer-events: none'
+    ].join(';');
+    (document.body || document.documentElement).appendChild(stack);
+  }
+
+  const el = document.createElement('div');
+  el.textContent = message;
+  el.style.cssText = [
+    'background: #1f1f23',
+    'color: #efeff1',
+    'border: 1px solid #9147ff',
+    'border-radius: 8px',
+    'padding: 10px 14px',
+    'font-family: system-ui, sans-serif',
+    'font-size: 13px',
+    'font-weight: 500',
+    'max-width: 360px',
+    'box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45)',
+    'transition: opacity 0.4s'
+  ].join(';');
+  stack.appendChild(el);
+
+  while (stack.children.length > AUTO_TOAST_MAX_VISIBLE) stack.firstElementChild.remove();
+
+  setTimeout(() => {
+    el.style.opacity = '0';
+    setTimeout(() => el.remove(), 400);
+  }, AUTO_TOAST_LIFETIME_MS);
+}
+
+function tickAutoToasts() {
+  if (autoToastQueue.length) {
+    const item = autoToastQueue.shift();
+    showStackedToast(item.count > 1 ? `${item.text} ×${item.count}` : item.text);
+  } else if (autoToastOverflow > 0) {
+    showStackedToast(t('toast.autoMore', { count: autoToastOverflow }));
+    autoToastOverflow = 0;
+  } else {
+    clearInterval(autoToastTicker);
+    autoToastTicker = null;
+  }
+}
+
+function notifyAutoBlock(type, tagKey, message) {
+  if (!shouldNotify(type, tagKey)) return;
+  const last = autoToastQueue[autoToastQueue.length - 1];
+  if (last && last.text === message) {
+    last.count += 1;
+    return;
+  }
+  if (autoToastQueue.length >= AUTO_TOAST_MAX_QUEUE) {
+    autoToastOverflow += 1;
+    return;
+  }
+  autoToastQueue.push({ text: message, count: 1 });
+  if (!autoToastTicker) {
+    tickAutoToasts();
+    autoToastTicker = setInterval(tickAutoToasts, AUTO_TOAST_INTERVAL_MS);
+  }
+}
+
 function applyIgnoreAction(card, channel, matchedKey) {
   hideCard(card);
   card.dataset.tagBlockedKey = matchedKey;
@@ -522,6 +784,14 @@ function applyIgnoreAction(card, channel, matchedKey) {
     action: 'ignore',
     blockedAt: Date.now()
   });
+  notifyAutoBlock(
+    'ignore',
+    matchedKey,
+    t('toast.autoIgnored', {
+      channel: channel || 'невідомий канал',
+      tag: tagMap[matchedKey]?.label || matchedKey
+    })
+  );
 }
 
 function applyLocalBanAction(card, channel, matchedKey) {
@@ -551,10 +821,19 @@ function applyLocalBanAction(card, channel, matchedKey) {
       action: 'ban',
       blockedAt: Date.now()
     });
+    notifyAutoBlock(
+      'ban',
+      matchedKey,
+      t('toast.autoBanned', {
+        channel: channel || 'невідомий канал',
+        tag: tagMap[matchedKey]?.label || matchedKey
+      })
+    );
   }
 }
 
 function filterStreams() {
+  syncHiddenWrappers();
   const keys = Object.keys(tagMap);
   if (keys.length === 0 && bannedChannels.size === 0) return;
 
@@ -572,6 +851,7 @@ function filterStreams() {
       card.dataset.tagBlockedKey = '__banned_channel__';
       card.dataset.tagBlockedAction = 'ban';
       newlyHidden += 1;
+      notifyAutoBlock('bannedChannel', null, t('toast.autoBannedChannel', { channel }));
       continue;
     }
 
@@ -598,9 +878,6 @@ function filterStreams() {
     scheduleFlush();
   }
 
-  if (newlyHidden > 0) {
-    console.debug(`[TwitchTagBlocker] Приховано карток: ${newlyHidden}`);
-  }
 }
 
 async function loadInitial() {
@@ -608,11 +885,13 @@ async function loadInitial() {
   const { stats, bans } = await readStorageLocal();
   tagMap = stats;
   bannedChannels = bans;
-  console.debug('[TwitchTagBlocker] Завантажено тегів:', Object.keys(tagMap), 'банів:', bannedChannels.size);
+  const notifyRes = await areaGet(localArea, ['notifySettings']);
+  notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
   filterStreams();
 }
 
 loadInitial();
+waitForPageReady();
 
 document.addEventListener(
   'contextmenu',
@@ -676,6 +955,9 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (areaName && areaName !== 'local') return;
   if (changes[i18n.STORAGE_KEY]) {
     currentLang = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
+  }
+  if (changes.notifySettings) {
+    notifySettings = normalizeNotifySettings(changes.notifySettings.newValue);
   }
   if (!changes.blockedTagStats && !changes.bannedChannels && !changes.blockedTags) return;
   const { stats, bans } = await readStorageLocal();

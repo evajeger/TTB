@@ -7,6 +7,26 @@ const addBtn = document.getElementById('addBtn');
 const tagList = document.getElementById('tagList');
 const summaryEl = document.getElementById('summary');
 const langSelect = document.getElementById('langSelect');
+const notifyEnabled = document.getElementById('notifyEnabled');
+const notifyIgnore = document.getElementById('notifyIgnore');
+const notifyBan = document.getElementById('notifyBan');
+const notifyBannedChannel = document.getElementById('notifyBannedChannel');
+const notifyToggle = document.getElementById('notifyToggle');
+const notifyBox = document.getElementById('notifyBox');
+const notifyWrap = document.querySelector('.notify-wrap');
+
+notifyToggle?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = notifyBox.classList.toggle('open');
+  notifyToggle.setAttribute('aria-expanded', String(open));
+});
+
+document.addEventListener('click', (e) => {
+  if (notifyBox?.classList.contains('open') && !notifyWrap.contains(e.target)) {
+    notifyBox.classList.remove('open');
+    notifyToggle.setAttribute('aria-expanded', 'false');
+  }
+});
 
 let tagMap = {};
 let currentLang = i18n.detectDefaultLang();
@@ -14,6 +34,45 @@ let currentLang = i18n.detectDefaultLang();
 const t = (key, vars) => i18n.t(currentLang, key, vars);
 const norm = (s) => String(s || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk');
 const normMode = (m) => (m === 'ban' ? 'ban' : 'ignore');
+
+function normalizeNotify(raw) {
+  return {
+    enabled: raw?.enabled !== false,
+    ignore: raw?.ignore !== false,
+    ban: raw?.ban !== false,
+    bannedChannel: raw?.bannedChannel !== false,
+    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(norm).filter(Boolean) : []
+  };
+}
+
+let notifySettings = normalizeNotify(null);
+
+const BELL_ICON_SVG =
+  '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+  '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>' +
+  '<path d="M13.7 21a2 2 0 0 1-3.4 0"></path>' +
+  '<line class="slash" x1="3" y1="3" x2="21" y2="21"></line>' +
+  '</svg>';
+
+async function saveNotify(patch) {
+  notifySettings = { ...notifySettings, ...patch };
+  await storageArea.set({ notifySettings });
+  renderNotifyControls();
+  render();
+}
+
+function renderNotifyControls() {
+  if (!notifyEnabled) return;
+  notifyEnabled.checked = notifySettings.enabled;
+  notifyIgnore.checked = notifySettings.ignore;
+  notifyBan.checked = notifySettings.ban;
+  notifyBannedChannel.checked = notifySettings.bannedChannel;
+}
+
+notifyEnabled?.addEventListener('change', () => saveNotify({ enabled: notifyEnabled.checked }));
+notifyIgnore?.addEventListener('change', () => saveNotify({ ignore: notifyIgnore.checked }));
+notifyBan?.addEventListener('change', () => saveNotify({ ban: notifyBan.checked }));
+notifyBannedChannel?.addEventListener('change', () => saveNotify({ bannedChannel: notifyBannedChannel.checked }));
 
 function initLangSelect() {
   if (!langSelect) return;
@@ -149,7 +208,21 @@ function render() {
       });
     });
 
-    li.append(link, select, btn);
+    const muted = notifySettings.mutedTags.includes(key);
+    const bellBtn = document.createElement('button');
+    bellBtn.className = muted ? 'btn-bell muted' : 'btn-bell';
+    bellBtn.innerHTML = BELL_ICON_SVG;
+    bellBtn.title = t(muted ? 'options.notifyTagOff' : 'options.notifyTagTitle');
+    bellBtn.setAttribute('aria-label', bellBtn.title);
+    bellBtn.setAttribute('aria-pressed', String(!muted));
+    bellBtn.addEventListener('click', () => {
+      const next = new Set(notifySettings.mutedTags);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      saveNotify({ mutedTags: [...next] });
+    });
+
+    li.append(link, select, bellBtn, btn);
     tagList.appendChild(li);
   });
 }
@@ -187,6 +260,10 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
       render();
     }
   }
+  if (changes.notifySettings) {
+    notifySettings = normalizeNotify(changes.notifySettings.newValue);
+    renderNotifyControls();
+  }
   if (changes.blockedTagStats?.newValue) {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
@@ -197,7 +274,9 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   currentLang = await i18n.loadLang(storageArea);
   initLangSelect();
   applyLanguage();
-  const res = await storageArea.get(['blockedTagStats', 'blockedTags']);
+  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings']);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
+  notifySettings = normalizeNotify(res?.notifySettings);
+  renderNotifyControls();
   render();
 })();
