@@ -136,69 +136,44 @@ function normalizeEntries(logs, bannedSet) {
   );
 }
 
+// Запис через фоновий скрипт: операції виконуються по одній, тож зміни з різних вкладок не затираються.
+function txCall(name, args) {
+  return new Promise((resolve) => {
+    try {
+      const reply = extApi.runtime.sendMessage({ type: 'TTB_TX', name, args });
+      Promise.resolve(reply).then(
+        (res) => resolve(res?.ok ? { ok: true, result: res.result } : { ok: false }),
+        () => resolve({ ok: false })
+      );
+    } catch {
+      resolve({ ok: false });
+    }
+  });
+}
+
 async function setChannelAction(channel, entryTag, nextAction) {
   const target = normChannel(channel);
   if (!target) return;
   const action = nextAction === 'ban' ? 'ban' : 'ignore';
-
-  const res = await localArea.get(['bannedChannels', 'blockedLogs']);
-  const bans = new Set(
-    (Array.isArray(res?.bannedChannels) ? res.bannedChannels : [])
-      .map(normChannel)
-      .filter(Boolean)
-  );
-  const logs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
-  const now = Date.now();
   const effectiveTag = normTag(entryTag) || tagKey || '';
 
-  if (action === 'ban') {
-    bans.add(target);
-    const remainingLogs = logs.filter((e) => normChannel(e?.channel) !== target);
-    const updatedBans = dedupeBanLogs([
-      { channel, tag: effectiveTag, action: 'ban', blockedAt: now },
-      ...logs.filter((e) => e?.action === 'ban')
-    ]);
-    const ignoreLogs = remainingLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
-    await localArea.set({
-      bannedChannels: [...bans],
-      blockedLogs: [...updatedBans, ...ignoreLogs]
-    });
-    setStatus(t('tag.statusSetBan', { channel }));
-  } else {
-    bans.delete(target);
-    const updatedLogs = logs.map((e) =>
-      normChannel(e?.channel) === target
-        ? { ...e, action: 'ignore', tag: normTag(e?.tag) || effectiveTag }
-        : e
-    );
-    const hasEntry = updatedLogs.some((e) => normChannel(e?.channel) === target);
-    if (!hasEntry) {
-      updatedLogs.unshift({ channel, tag: effectiveTag, action: 'ignore', blockedAt: now });
-    }
-    const banLogs = dedupeBanLogs(updatedLogs.filter((e) => e?.action === 'ban' && bans.has(normChannel(e?.channel))));
-    const ignoreLogs = updatedLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
-    await localArea.set({
-      bannedChannels: [...bans],
-      blockedLogs: [...banLogs, ...ignoreLogs]
-    });
-    setStatus(t('tag.statusSetIgnore', { channel }));
+  const res = await txCall('setChannelMode', { channel, entryTag: effectiveTag, mode: action });
+  if (!res.ok) {
+    setStatus(t('toast.channelSaveFailed'), true);
+    return;
   }
-
+  setStatus(t(action === 'ban' ? 'tag.statusSetBan' : 'tag.statusSetIgnore', { channel }));
   render();
 }
 
 async function unblockChannel(channel) {
   const target = normChannel(channel);
   if (!target) return;
-
-  const res = await localArea.get(['bannedChannels', 'blockedLogs']);
-  const bans = Array.isArray(res?.bannedChannels) ? res.bannedChannels : [];
-  const logs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
-
-  const nextBans = bans.filter((ch) => normChannel(ch) !== target);
-  const nextLogs = logs.filter((entry) => normChannel(entry?.channel) !== target);
-
-  await localArea.set({ bannedChannels: nextBans, blockedLogs: nextLogs });
+  const res = await txCall('unbanChannel', { channel });
+  if (!res.ok) {
+    setStatus(t('toast.channelSaveFailed'), true);
+    return;
+  }
   setStatus(t('tag.statusUnblocked', { channel }));
   render();
 }
@@ -236,7 +211,7 @@ function renderRows() {
   if (filtering) {
     metaEl.textContent += ' · ' + t('tag.metaFiltered', { found: rows.length, total: allRows.length });
   }
-  rowsEl.innerHTML = '';
+  rowsEl.replaceChildren();
 
   if (!rows.length) {
     const tr = document.createElement('tr');
@@ -317,16 +292,8 @@ function renderRows() {
 }
 
 clearIgnoreBtn.addEventListener('click', async () => {
-  const res = await localArea.get(['blockedLogs']);
-  const allLogs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
-
-  const remaining = allLogs.filter((entry) => {
-    if (entry?.action === 'ban') return true;
-    if (!tagKey) return false;
-    return normTag(entry?.tag) !== tagKey;
-  });
-
-  await localArea.set({ blockedLogs: remaining });
+  const res = await txCall('clearIgnores', { tagKey });
+  if (!res.ok) return;
   setStatus(t('tag.statusClearedIgnores'));
   render();
 });
@@ -359,46 +326,9 @@ importFile.addEventListener('change', async () => {
 
   try {
     const parsed = JSON.parse(await file.text());
-    const importedBans = Array.isArray(parsed?.bannedChannels) ? parsed.bannedChannels : [];
-    const importedBanLogs = Array.isArray(parsed?.banLogs) ? parsed.banLogs : [];
-
-    const current = await localArea.get(['bannedChannels', 'blockedLogs', 'blockedTagStats']);
-    const mergedBans = new Set(
-      (Array.isArray(current?.bannedChannels) ? current.bannedChannels : [])
-        .map(normChannel)
-        .filter(Boolean)
-    );
-    for (const ch of importedBans) {
-      const clean = normChannel(ch);
-      if (clean) mergedBans.add(clean);
-    }
-
-    const currentLogs = Array.isArray(current?.blockedLogs) ? current.blockedLogs : [];
-    const mergedBanLogs = dedupeBanLogs([...importedBanLogs, ...currentLogs]);
-    const ignoreLogs = currentLogs.filter((e) => e?.action !== 'ban').slice(0, 200);
-
-    const payload = {
-      bannedChannels: [...mergedBans],
-      blockedLogs: [...mergedBanLogs, ...ignoreLogs]
-    };
-
-    if (parsed?.blockedTagStats && typeof parsed.blockedTagStats === 'object') {
-      const mergedStats = normalizeTagStats(current?.blockedTagStats);
-      const importedStats = normalizeTagStats(parsed.blockedTagStats);
-      for (const [key, info] of Object.entries(importedStats)) {
-        const prev = mergedStats[key];
-        mergedStats[key] = {
-          label: prev?.label || info.label,
-          count: Math.max(Number(prev?.count) || 0, Number(info.count) || 0),
-          mode: prev ? prev.mode : info.mode
-        };
-      }
-      payload.blockedTagStats = mergedStats;
-      payload.blockedTags = Object.keys(mergedStats);
-    }
-
-    await localArea.set(payload);
-    setStatus(t('tag.statusImported', { count: importedBans.length }));
+    const res = await txCall('importBackup', { parsed });
+    if (!res.ok) throw new Error('import failed');
+    setStatus(t('tag.statusImported', { count: res.result }));
     render();
   } catch {
     setStatus(t('tag.statusImportError'), true);

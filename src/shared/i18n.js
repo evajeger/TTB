@@ -42,6 +42,9 @@
         autoNotTitle: 'Рекомендації',
         autoNotLabel: 'Автоматично натискати «Нецікаво»',
         autoNotHelp: 'Коли розширення ховає стрім із заблокованим тегом, воно натискає на Twitch «Нецікаво». Twitch тоді замінює картку новим стрімом, а не залишає порожнє місце. За замовчуванням вимкнено: розширення тоді тільки приховує стріми.',
+        partialOn: 'Частковий збіг увімкнено: тег шукається всередині слів',
+        partialOff: 'Лише точний збіг. Натисніть, щоб шукати і всередині слів',
+        partialShort: 'Короткий тег: часткові збіги можуть спрацьовувати часто',
         removeTitle: 'Видалити тег'
       },
       tag: {
@@ -127,6 +130,9 @@
         autoNotTitle: 'Recommendations',
         autoNotLabel: 'Automatically click “Not interested”',
         autoNotHelp: 'When the extension hides a stream with a blocked tag, it clicks “Not interested” on Twitch. Twitch then replaces the card with a new stream instead of leaving an empty space. Off by default: the extension then only hides streams.',
+        partialOn: 'Partial match on: the tag is found inside words',
+        partialOff: 'Exact match only. Click to also match inside words',
+        partialShort: 'Short tag: partial matches may trigger often',
         removeTitle: 'Remove tag'
       },
       tag: {
@@ -212,6 +218,9 @@
         autoNotTitle: 'Empfehlungen',
         autoNotLabel: 'Automatisch „Nicht interessiert“ klicken',
         autoNotHelp: 'Wenn die Erweiterung einen Stream mit einem blockierten Tag ausblendet, klickt sie auf Twitch „Nicht interessiert“. Twitch ersetzt die Karte dann durch einen neuen Stream, statt eine leere Stelle zu lassen. Standardmäßig deaktiviert: Die Erweiterung blendet Streams dann nur aus.',
+        partialOn: 'Teiltreffer an: Tag wird innerhalb von Wörtern gefunden',
+        partialOff: 'Nur exakter Treffer. Klicken, um auch innerhalb von Wörtern zu suchen',
+        partialShort: 'Kurzer Tag: Teiltreffer können oft auslösen',
         removeTitle: 'Tag entfernen'
       },
       tag: {
@@ -297,6 +306,9 @@
         autoNotTitle: 'Rekomendacje',
         autoNotLabel: 'Automatycznie klikaj „Nie interesuje mnie”',
         autoNotHelp: 'Gdy rozszerzenie ukrywa stream z zablokowanym tagiem, klika na Twitchu „Nie interesuje mnie”. Twitch zastępuje wtedy kartę nowym streamem zamiast zostawiać puste miejsce. Domyślnie wyłączone: rozszerzenie tylko ukrywa streamy.',
+        partialOn: 'Dopasowanie częściowe włączone: tag szukany wewnątrz słów',
+        partialOff: 'Tylko dokładne dopasowanie. Kliknij, aby szukać także wewnątrz słów',
+        partialShort: 'Krótki tag: dopasowania częściowe mogą często się uruchamiać',
         removeTitle: 'Usuń tag'
       },
       tag: {
@@ -382,6 +394,9 @@
         autoNotTitle: 'Rekomendacijos',
         autoNotLabel: 'Automatiškai spausti „Nedomina”',
         autoNotHelp: 'Kai plėtinys paslepia transliaciją su užblokuota žyma, Twitch’e paspaudžiamas „Nedomina“. Tada Twitch kortelę pakeičia nauja transliacija, o ne palieka tuščią vietą. Pagal numatytuosius nustatymus išjungta: plėtinys tik slepia transliacijas.',
+        partialOn: 'Dalinis atitikimas įjungtas: žyma ieškoma žodžių viduje',
+        partialOff: 'Tik tikslus atitikimas. Spustelėkite, kad ieškotų ir žodžių viduje',
+        partialShort: 'Trumpa žyma: dalinis atitikimas gali dažnai suveikti',
         removeTitle: 'Pašalinti žymę'
       },
       tag: {
@@ -467,6 +482,9 @@
         autoNotTitle: 'Ieteikumi',
         autoNotLabel: 'Automātiski nospiest „Nav interesanti”',
         autoNotHelp: 'Kad paplašinājums paslēpj straumi ar bloķētu tagu, Twitch tiek nospiests „Nav interesanti”. Tad Twitch kartīti aizstāj ar jaunu straumi, nevis atstāj tukšu vietu. Noklusējumā izslēgts: paplašinājums tikai paslēpj straumes.',
+        partialOn: 'Daļēja atbilstība ieslēgta: tags meklēts vārdu iekšpusē',
+        partialOff: 'Tikai precīza atbilstība. Noklikšķiniet, lai meklētu arī vārdu iekšpusē',
+        partialShort: 'Īss tags: daļējas atbilstības var bieži aktivizēties',
         removeTitle: 'Noņemt birku'
       },
       tag: {
@@ -552,6 +570,9 @@
         autoNotTitle: 'Soovitused',
         autoNotLabel: 'Klõpsa automaatselt „Ei huvita”',
         autoNotHelp: 'Kui laiendus peidab blokeeritud sildiga voo, klõpsab see Twitchis „Ei huvita”. Twitch asendab kaardi siis uue vooga, selle asemel et jätta tühi koht. Vaikimisi välja lülitatud: laiendus peidab ainult voogusid.',
+        partialOn: 'Osaline vaste sisse lülitatud: silt otsitakse sõnade seest',
+        partialOff: 'Ainult täpne vaste. Klõpsa, et otsida ka sõnade seest',
+        partialShort: 'Lühike silt: osalised vasted võivad sageli käivituda',
         removeTitle: 'Eemalda silt'
       },
       tag: {
@@ -637,6 +658,9 @@
         autoNotTitle: 'Anbefalinger',
         autoNotLabel: 'Klikk automatisk på «Ikke interessert»',
         autoNotHelp: 'Når utvidelsen skjuler en strøm med en blokkert tagg, klikker den på «Ikke interessert» på Twitch. Twitch erstatter da kortet med en ny strøm i stedet for å la det stå en tom plass. Av som standard: utvidelsen skjuler bare strømmer.',
+        partialOn: 'Delvis treff på: taggen finnes inne i ord',
+        partialOff: 'Kun eksakt treff. Klikk for å søke også inne i ord',
+        partialShort: 'Kort tagg: delvise treff kan utløses ofte',
         removeTitle: 'Fjern tagg'
       },
       tag: {
@@ -722,6 +746,9 @@
         autoNotTitle: 'Rekommendationer',
         autoNotLabel: 'Klicka automatiskt på ”Inte intresserad”',
         autoNotHelp: 'När tillägget döljer en stream med en blockerad tagg klickar det på ”Inte intresserad” på Twitch. Twitch ersätter då kortet med en ny stream i stället för att lämna en tom plats. Avstängt som standard: tillägget döljer bara streamar.',
+        partialOn: 'Delmatchning på: taggen hittas inuti ord',
+        partialOff: 'Endast exakt matchning. Klicka för att matcha även inuti ord',
+        partialShort: 'Kort tagg: delmatchningar kan utlösas ofta',
         removeTitle: 'Ta bort tagg'
       },
       tag: {
@@ -807,6 +834,9 @@
         autoNotTitle: 'Suositukset',
         autoNotLabel: 'Napsauta automaattisesti ”Ei kiinnosta”',
         autoNotHelp: 'Kun laajennus piilottaa striimin estetyllä tagilla, se napsauttaa Twitchissä ”Ei kiinnosta”. Twitch korvaa kortin silloin uudella striimillä tyhjän paikan sijaan. Oletuksena pois päältä: laajennus vain piilottaa striimit.',
+        partialOn: 'Osittainen osuma päällä: tagi haetaan sanojen sisältä',
+        partialOff: 'Vain tarkka osuma. Napsauta, jos haluat hakea myös sanojen sisältä',
+        partialShort: 'Lyhyt tagi: osittaiset osumat voivat laueta usein',
         removeTitle: 'Poista tunniste'
       },
       tag: {
@@ -892,6 +922,9 @@
         autoNotTitle: 'Aanbevelingen',
         autoNotLabel: 'Automatisch op “Niet interessant” klikken',
         autoNotHelp: 'Wanneer de extensie een stream met een geblokkeerde tag verbergt, klikt ze op Twitch op “Niet interessant”. Twitch vervangt de kaart dan door een nieuwe stream in plaats van een lege plek te laten. Standaard uit: de extensie verbergt streams dan alleen.',
+        partialOn: 'Gedeeltelijke overeenkomst aan: tag wordt binnen woorden gezocht',
+        partialOff: 'Alleen exacte overeenkomst. Klik om ook binnen woorden te zoeken',
+        partialShort: 'Korte tag: gedeeltelijke overeenkomsten kunnen vaak optreden',
         removeTitle: 'Tag verwijderen'
       },
       tag: {
@@ -977,6 +1010,9 @@
         autoNotTitle: 'Recommandations',
         autoNotLabel: 'Cliquer automatiquement sur « Pas intéressé »',
         autoNotHelp: 'Lorsque l’extension masque un stream avec un tag bloqué, elle clique sur « Pas intéressé » sur Twitch. Twitch remplace alors la carte par un nouveau stream au lieu de laisser un espace vide. Désactivé par défaut : l’extension se contente alors de masquer les streams.',
+        partialOn: 'Correspondance partielle activée : le tag est recherché dans les mots',
+        partialOff: 'Correspondance exacte uniquement. Cliquez pour chercher aussi dans les mots',
+        partialShort: 'Tag court : les correspondances partielles peuvent se déclencher souvent',
         removeTitle: 'Supprimer le tag'
       },
       tag: {
@@ -1062,6 +1098,9 @@
         autoNotTitle: 'Odporúčania',
         autoNotLabel: 'Automaticky klikať na „Nezaujíma ma“',
         autoNotHelp: 'Keď rozšírenie skryje stream so zablokovanou značkou, na Twitchi klikne na „Nezaujíma ma“. Twitch potom kartu nahradí novým streamom namiesto prázdneho miesta. Štandardne vypnuté: rozšírenie len skrýva streamy.',
+        partialOn: 'Čiastočná zhoda zapnutá: značka sa hľadá vo vnútri slov',
+        partialOff: 'Iba presná zhoda. Kliknutím hľadať aj vo vnútri slov',
+        partialShort: 'Krátka značka: čiastočné zhody môžu často spúšťať',
         removeTitle: 'Odstrániť značku'
       },
       tag: {
@@ -1147,6 +1186,9 @@
         autoNotTitle: 'Doporučení',
         autoNotLabel: 'Automaticky klikat na „Nezajímá mě“',
         autoNotHelp: 'Když rozšíření skryje stream se zablokovaným štítkem, na Twitchi klikne na „Nezajímá mě“. Twitch pak kartu nahradí novým streamem místo prázdného místa. Ve výchozím nastavení vypnuto: rozšíření jen skrývá streamy.',
+        partialOn: 'Částečná shoda zapnuta: štítek se hledá uvnitř slov',
+        partialOff: 'Pouze přesná shoda. Kliknutím hledat i uvnitř slov',
+        partialShort: 'Krátký štítek: částečné shody mohou často spouštět',
         removeTitle: 'Odebrat štítek'
       },
       tag: {
@@ -1232,6 +1274,9 @@
         autoNotTitle: 'Ajánlások',
         autoNotLabel: 'Automatikus kattintás a „Nem érdekel” gombra',
         autoNotHelp: 'Ha a bővítmény egy letiltott címkéjű streamet elrejt, a Twitchen rákattint a „Nem érdekel” gombra. A Twitch ekkor új streammel helyettesíti a kártyát üres hely helyett. Alapértelmezetten kikapcsolva: a bővítmény csak elrejti a streameket.',
+        partialOn: 'Részleges egyezés bekapcsolva: a címke szavak belsejében is keresve van',
+        partialOff: 'Csak pontos egyezés. Kattintás: keresés szavak belsejében is',
+        partialShort: 'Rövid címke: a részleges egyezések gyakran aktiválhatók',
         removeTitle: 'Címke eltávolítása'
       },
       tag: {
@@ -1317,6 +1362,9 @@
         autoNotTitle: 'Recomandări',
         autoNotLabel: 'Apasă automat pe „Nu mă interesează”',
         autoNotHelp: 'Când extensia ascunde un stream cu o etichetă blocată, apasă pe Twitch „Nu mă interesează”. Twitch înlocuiește atunci cardul cu un stream nou, în loc să lase un spațiu gol. Implicit dezactivat: extensia doar ascunde stream-urile.',
+        partialOn: 'Potrivire parțială activată: eticheta este căutată în interiorul cuvintelor',
+        partialOff: 'Doar potrivire exactă. Apasă pentru a căuta și în interiorul cuvintelor',
+        partialShort: 'Etichetă scurtă: potrivirile parțiale pot apărea des',
         removeTitle: 'Elimină eticheta'
       },
       tag: {
@@ -1402,6 +1450,9 @@
         autoNotTitle: 'Препоръки',
         autoNotLabel: 'Автоматично натискане на „Не ме интересува“',
         autoNotHelp: 'Когато разширението скрие стрийм с блокиран етикет, натиска в Twitch „Не ме интересува“. Twitch тогава заменя картата с нов стрийм, вместо да остави празно място. По подразбиране е изключено: разширението само скрива стриймовете.',
+        partialOn: 'Частично съвпадение включено: етикетът се търси вътре в думи',
+        partialOff: 'Само точно съвпадение. Натиснете, за да търсите и вътре в думи',
+        partialShort: 'Кратък етикет: частичните съвпадения може често да се задействат',
         removeTitle: 'Премахни етикет'
       },
       tag: {
@@ -1487,6 +1538,9 @@
         autoNotTitle: 'Preporuke',
         autoNotLabel: 'Automatski klikni na „Nije mi zanimljivo”',
         autoNotHelp: 'Kada proširenje sakrije strim sa blokiranom oznakom, na Twitchu klikne „Nije mi zanimljivo”. Twitch tada karticu zamenjuje novim strimom umesto da ostavi prazno mesto. Podrazumevano isključeno: proširenje samo sakriva strimove.',
+        partialOn: 'Delimično poklapanje uključeno: oznaka se traži unutar reči',
+        partialOff: 'Samo tačno poklapanje. Kliknite da tražite i unutar reči',
+        partialShort: 'Kratka oznaka: delimična poklapanja mogu često da se aktiviraju',
         removeTitle: 'Уклони ознаку'
       },
       tag: {
@@ -1572,6 +1626,9 @@
         autoNotTitle: 'Recomendaciones',
         autoNotLabel: 'Hacer clic automáticamente en «No me interesa»',
         autoNotHelp: 'Cuando la extensión oculta un directo con una etiqueta bloqueada, hace clic en «No me interesa» en Twitch. Twitch entonces sustituye la tarjeta por un directo nuevo en lugar de dejar un hueco vacío. Desactivado por defecto: la extensión solo oculta directos.',
+        partialOn: 'Coincidencia parcial activada: la etiqueta se busca dentro de palabras',
+        partialOff: 'Solo coincidencia exacta. Haz clic para buscar también dentro de palabras',
+        partialShort: 'Etiqueta corta: las coincidencias parciales pueden activarse con frecuencia',
         removeTitle: 'Eliminar etiqueta'
       },
       tag: {

@@ -48,12 +48,33 @@ function normalizeNotify(raw) {
 
 let notifySettings = normalizeNotify(null);
 
-const BELL_ICON_SVG =
-  '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-  '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>' +
-  '<path d="M13.7 21a2 2 0 0 1-3.4 0"></path>' +
-  '<line class="slash" x1="3" y1="3" x2="21" y2="21"></line>' +
-  '</svg>';
+// Теги з увімкненим частковим збігом.
+let partialTags = [];
+
+async function savePartial(next) {
+  partialTags = next;
+  await storageArea.set({ partialTags: next });
+  render();
+}
+
+// Іконка дзвіночка будується через DOM, без innerHTML (Firefox вимагає уникати HTML-рядків).
+function buildBellIcon() {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const shapes = [
+    ['path', { d: 'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9' }],
+    ['path', { d: 'M13.7 21a2 2 0 0 1-3.4 0' }],
+    ['line', { class: 'slash', x1: '3', y1: '3', x2: '21', y2: '21' }]
+  ];
+  for (const [tag, attrs] of shapes) {
+    const el = document.createElementNS(NS, tag);
+    for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, value);
+    svg.appendChild(el);
+  }
+  return svg;
+}
 
 async function saveNotify(patch) {
   notifySettings = { ...notifySettings, ...patch };
@@ -78,7 +99,7 @@ autoNotInterested?.addEventListener('change', () => storageArea.set({ autoNotInt
 
 function initLangSelect() {
   if (!langSelect) return;
-  langSelect.innerHTML = '';
+  langSelect.replaceChildren();
   for (const item of i18n.getAvailableLanguages()) {
     const opt = document.createElement('option');
     opt.value = item.code;
@@ -118,16 +139,25 @@ function normalizeTagMap(rawStats, rawTags) {
   return map;
 }
 
-async function updateTagStats(mutator) {
-  const res = await storageArea.get(['blockedTagStats', 'blockedTags']);
-  const latest = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
-  const changed = mutator(latest);
-  tagMap = latest;
-  if (changed !== false) {
-    await storageArea.set({
-      blockedTagStats: tagMap,
-      blockedTags: Object.keys(tagMap)
-    });
+// Запис через фоновий скрипт: зміни не затираються, якщо інша вкладка пише одночасно.
+function txCall(name, args) {
+  return new Promise((resolve) => {
+    try {
+      const reply = extApi.runtime.sendMessage({ type: 'TTB_TX', name, args });
+      Promise.resolve(reply).then(
+        (res) => resolve(res?.ok ? { ok: true, result: res.result } : { ok: false }),
+        () => resolve({ ok: false })
+      );
+    } catch {
+      resolve({ ok: false });
+    }
+  });
+}
+
+async function updateTagStats(name, args) {
+  const res = await txCall(name, args);
+  if (res.ok && res.result) {
+    tagMap = normalizeTagMap(res.result, null);
   }
   render();
 }
@@ -154,7 +184,7 @@ function render() {
       ignored: totalIgnored
     });
   }
-  tagList.innerHTML = '';
+  tagList.replaceChildren();
 
   entries.forEach(([key, info], idx) => {
     const count = Number(info?.count) || 0;
@@ -189,14 +219,7 @@ function render() {
     select.value = mode;
     select.addEventListener('change', async () => {
       const nextMode = normMode(select.value);
-      await updateTagStats((latest) => {
-        if (!latest[key]) return false;
-        latest[key] = {
-          ...latest[key],
-          label: latest[key].label || label,
-          mode: nextMode
-        };
-      });
+      await updateTagStats('setTagMode', { key, label, mode: nextMode, onlyExisting: true });
     });
 
     const btn = document.createElement('button');
@@ -204,16 +227,19 @@ function render() {
     btn.textContent = '−';
     btn.title = t('options.removeTitle');
     btn.addEventListener('click', async () => {
-      await updateTagStats((latest) => {
-        if (!latest[key]) return false;
-        delete latest[key];
-      });
+      await updateTagStats('removeTag', { key });
+      if (notifySettings.mutedTags.includes(key)) {
+        await saveNotify({ mutedTags: notifySettings.mutedTags.filter((k) => k !== key) });
+      }
+      if (partialTags.includes(key)) {
+        await savePartial(partialTags.filter((k) => k !== key));
+      }
     });
 
     const muted = notifySettings.mutedTags.includes(key);
     const bellBtn = document.createElement('button');
     bellBtn.className = muted ? 'btn-bell muted' : 'btn-bell';
-    bellBtn.innerHTML = BELL_ICON_SVG;
+    bellBtn.replaceChildren(buildBellIcon());
     bellBtn.title = t(muted ? 'options.notifyTagOff' : 'options.notifyTagTitle');
     bellBtn.setAttribute('aria-label', bellBtn.title);
     bellBtn.setAttribute('aria-pressed', String(!muted));
@@ -224,7 +250,28 @@ function render() {
       saveNotify({ mutedTags: [...next] });
     });
 
-    li.append(link, select, bellBtn, btn);
+    const partialOn = partialTags.includes(key);
+    const partialBtn = document.createElement('button');
+    partialBtn.className = partialOn ? 'btn-partial on' : 'btn-partial';
+    partialBtn.textContent = '~';
+    partialBtn.title = t(partialOn ? 'options.partialOn' : 'options.partialOff');
+    partialBtn.setAttribute('aria-pressed', String(partialOn));
+    partialBtn.addEventListener('click', () => {
+      const next = new Set(partialTags);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      savePartial([...next]);
+    });
+
+    const parts = [link, select, bellBtn, partialBtn, btn];
+    if (partialOn && key.length < 4) {
+      const warn = document.createElement('span');
+      warn.className = 'partial-warn';
+      warn.textContent = '⚠ ' + t('options.partialShort');
+      parts.push(warn);
+      li.classList.add('has-warn');
+    }
+    li.append(...parts);
     tagList.appendChild(li);
   });
 }
@@ -233,10 +280,7 @@ async function handleAdd() {
   const raw = String(tagInput.value || '').trim().replace(/\s+/g, ' ');
   const key = norm(raw);
   if (!key) return;
-  await updateTagStats((latest) => {
-    if (latest[key]) return false;
-    latest[key] = { label: raw || key, count: 0, mode: 'ignore' };
-  });
+  await updateTagStats('addTag', { label: raw });
   tagInput.value = '';
   tagInput.focus();
 }
@@ -269,6 +313,12 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   if (changes.autoNotInterested && autoNotInterested) {
     autoNotInterested.checked = changes.autoNotInterested.newValue === true;
   }
+  if (changes.partialTags) {
+    partialTags = Array.isArray(changes.partialTags.newValue)
+      ? changes.partialTags.newValue.map(norm).filter(Boolean)
+      : [];
+    render();
+  }
   if (changes.blockedTagStats?.newValue) {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
@@ -282,7 +332,16 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings', 'autoNotInterested']);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
   notifySettings = normalizeNotify(res?.notifySettings);
+  // Прибираємо з налаштувань сповіщень теги, яких уже немає (їх могли видалити в іншій вкладці).
+  const knownTags = new Set(Object.keys(tagMap));
+  const prunedMuted = notifySettings.mutedTags.filter((k) => knownTags.has(k));
+  if (prunedMuted.length !== notifySettings.mutedTags.length) {
+    notifySettings = { ...notifySettings, mutedTags: prunedMuted };
+    await storageArea.set({ notifySettings });
+  }
   if (autoNotInterested) autoNotInterested.checked = res?.autoNotInterested === true;
+  const partialRes = await storageArea.get(['partialTags']);
+  partialTags = Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(norm).filter(Boolean) : [];
   renderNotifyControls();
   render();
 })();

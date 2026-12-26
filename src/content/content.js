@@ -12,6 +12,33 @@ const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, banned
 let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
 let autoNotInterestedEnabled = false;
 
+// Теги з увімкненим частковим збігом (ключі нормалізовані так само, як теги на картках).
+let partialTagSet = new Set();
+
+// Ключ правила, що підходить до картки: спочатку точний збіг, потім частковий.
+function findMatchingTagKey(cardTags) {
+  for (const cardTag of cardTags) {
+    if (tagMap[cardTag]) return cardTag;
+  }
+  for (const cardTag of cardTags) {
+    for (const key of partialTagSet) {
+      if (tagMap[key] && cardTag.includes(key)) return key;
+    }
+  }
+  return null;
+}
+
+// Після зміни режиму часткового збігу знімаємо приховування з карток, які більше не підходять.
+function refreshAfterPartialChange() {
+  document.querySelectorAll('[data-tag-blocked-key]').forEach((card) => {
+    if (card.dataset.tagBlockedKey === '__banned_channel__') return;
+    const cleanChannel = normalizeChannel(extractChannelName(card));
+    if (cleanChannel && bannedChannels.has(cleanChannel)) return;
+    if (!findMatchingTagKey(extractTagTexts(card))) showCard(card);
+  });
+  filterStreams();
+}
+
 function normalizeNotifySettings(raw) {
   return {
     enabled: raw?.enabled !== false,
@@ -64,6 +91,21 @@ function areaGet(area, keys) {
       }
     } catch {
       resolve({});
+    }
+  });
+}
+
+// Запис у сховище через фоновий скрипт (серіалізовано, див. background.js).
+function txCall(name, args) {
+  return new Promise((resolve) => {
+    try {
+      const reply = extApi.runtime.sendMessage({ type: 'TTB_TX', name, args });
+      Promise.resolve(reply).then(
+        (res) => resolve(res?.ok ? { ok: true, result: res.result } : { ok: false }),
+        () => resolve({ ok: false })
+      );
+    } catch {
+      resolve({ ok: false });
     }
   });
 }
@@ -188,44 +230,12 @@ function scheduleFlush() {
 
     isFlushing = true;
     try {
-      const { stats: currentStats, logs: currentLogs, bans: currentBans } =
-        await readStorageLocal();
-
-      for (const [key, addCount] of Object.entries(increments)) {
-        const entry = currentStats[key];
-        if (!entry) continue;
-        currentStats[key] = {
-          label: entry.label || key,
-          count: (Number(entry.count) || 0) + addCount,
-          mode: normalizeMode(entry.mode)
-        };
-      }
-
-      for (const ch of newBans) {
-        const clean = normalizeChannel(ch);
-        if (clean) currentBans.add(clean);
-      }
-
-      const combinedLogs = [...newLogs.reverse(), ...currentLogs];
-      const banLogs = dedupeBanLogs(combinedLogs);
-      const ignoreLogs = combinedLogs
-        .filter((entry) => entry?.action !== 'ban')
-        .slice(0, 200);
-
-      const nextLogs = [...banLogs, ...ignoreLogs];
-      const payload = {
-        blockedTagStats: currentStats,
-        blockedTags: Object.keys(currentStats),
-        blockedLogs: nextLogs,
-        bannedChannels: [...currentBans]
-      };
-
-      const saved = await areaSet(localArea, payload);
-      if (!saved) {
+      const res = await txCall('applyDeltas', { increments, logs: newLogs, bans: newBans });
+      if (!res.ok) {
         for (const [key, addCount] of Object.entries(increments)) {
           pendingIncrements[key] = (pendingIncrements[key] || 0) + addCount;
         }
-        pendingLogs.push(...newLogs.reverse());
+        pendingLogs.unshift(...newLogs);
         for (const ch of newBans) pendingBans.add(ch);
         console.warn('[TwitchTagBlocker] Не вдалося записати дані в storage.local');
       }
@@ -407,23 +417,12 @@ async function applyTagRuleFromContext(rawTag, mode) {
     return;
   }
 
-  const { stats } = await readStorageLocal();
-  const prev = stats[key];
-  stats[key] = {
-    label: prev?.label || label || key,
-    count: Number(prev?.count) || 0,
-    mode: cleanMode
-  };
-
-  const saved = await areaSet(localArea, {
-    blockedTagStats: stats,
-    blockedTags: Object.keys(stats)
-  });
-
-  if (!saved) {
+  const res = await txCall('setTagMode', { key, label, mode: cleanMode });
+  if (!res.ok) {
     showToast(t('toast.tagSaveFailed'), true);
     return;
   }
+  const stats = res.result;
 
   tagMap = stats;
   filterStreams();
@@ -441,33 +440,13 @@ async function applyChannelBanFromContext(rawChannel) {
     return;
   }
 
-  const { logs, bans } = await readStorageLocal();
-  const alreadyBanned = bans.has(key);
-  bans.add(key);
-
-  const combinedLogs = [
-    {
-      channel: display,
-      tag: i18n.MANUAL_REASON_LEGACY,
-      action: 'ban',
-      blockedAt: Date.now()
-    },
-    ...logs
-  ];
-  const banLogs = dedupeBanLogs(combinedLogs);
-  const ignoreLogs = combinedLogs.filter((entry) => entry?.action !== 'ban').slice(0, 200);
-
-  const saved = await areaSet(localArea, {
-    bannedChannels: [...bans],
-    blockedLogs: [...banLogs, ...ignoreLogs]
-  });
-
-  if (!saved) {
+  const res = await txCall('banChannel', { display });
+  if (!res.ok) {
     showToast(t('toast.channelSaveFailed'), true);
     return;
   }
-
-  bannedChannels = bans;
+  const alreadyBanned = res.result?.alreadyBanned === true;
+  bannedChannels.add(key);
   seenSessionBlocks.add(`ban::${key}`);
   filterStreams();
 
@@ -486,24 +465,24 @@ function getCardContainer(card) {
   );
 }
 
-// Кнопка «⋮» на картці рекомендації. За HTML з вашого повідомлення у неї є aria-expanded,
-// але немає aria-haspopup, тому попередній селектор нічого не знаходив і клік не спрацьовував.
-const MORE_BUTTON_SELECTORS = [
-  'button[aria-label="Показати більше параметрів для цього каналу"]',
-  'button[aria-label*="параметр"]',
-  'button[aria-label*="More options"]',
-  'button[aria-expanded][aria-label*="канал"]'
-];
-
-function findMoreButton(card) {
-  for (const sel of MORE_BUTTON_SELECTORS) {
-    const btn = card.querySelector(sel);
-    if (btn) return btn;
-  }
-  return null;
+// Режим налагодження: ставимо true, щоб бачити в консолі, на якому кроці зупинився авто-клік.
+const TTB_DEBUG = false;
+function debugLog(...args) {
+  if (TTB_DEBUG) console.debug('[TwitchTagBlocker]', ...args);
 }
-const NOT_INTERESTED_LABELS = ['нецікаво', 'не цікаво', 'not interested'];
+
+// Кнопка «⋮» не залежить від мови: це кнопка з aria-expanded у блоці feedback-card.
+function findMoreButton(card) {
+  return (
+    card.querySelector('.feedback-card button[aria-expanded]') ||
+    card.querySelector('.feedback-card button') ||
+    null
+  );
+}
 let notInterestedQueue = Promise.resolve();
+// Скільки карток уже чекають у черзі. Понад ліміт не ставимо: інакше після «увімкнення» відкриються сотні меню.
+let notInterestedPending = 0;
+const NOT_INTERESTED_MAX_PENDING = 40;
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -511,12 +490,28 @@ function isRecommendationPage() {
   return location.pathname === '/' || location.pathname.startsWith('/directory');
 }
 
-function findNotInterestedButton() {
-  for (const btn of document.querySelectorAll('button')) {
-    const label = btn.textContent.trim().toLowerCase();
-    if (NOT_INTERESTED_LABELS.includes(label)) return btn;
+// Пункт меню «Поскаржитись» має стабільний data-a-target, незалежно від мови.
+function findReportButtons() {
+  return [...document.querySelectorAll('[data-a-target="report-button-report-button"]')];
+}
+
+// «Нецікаво» — перша кнопка того самого меню, що й «Поскаржитись», розташована перед роздільником.
+// Порядок пунктів не залежить від мови інтерфейсу.
+function findNotInterestedInOpenMenu() {
+  const reports = findReportButtons();
+  if (reports.length !== 1) return null;
+  const report = reports[0];
+
+  let root = report.parentElement;
+  while (root && !(root.querySelector('[role="separator"]') && root.querySelectorAll('button').length > 1)) {
+    root = root.parentElement;
   }
-  return null;
+  if (!root) return null;
+
+  const separator = root.querySelector('[role="separator"]');
+  const first = [...root.querySelectorAll('button')].find((b) => b !== report && !report.contains(b));
+  if (!first || !(first.compareDocumentPosition(separator) & Node.DOCUMENT_POSITION_FOLLOWING)) return null;
+  return first;
 }
 
 // Найближчий контейнер із власним прокручуванням (якщо сторінка прокручується не через window).
@@ -534,32 +529,63 @@ async function markNotInterested(card) {
   if (!autoNotInterestedEnabled || !isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
 
   const trigger = findMoreButton(card);
-  if (!trigger) return;
+  if (!trigger) {
+    debugLog('Кнопку «⋮» не знайдено на картці');
+    return;
+  }
+  // Якщо вже відкрито чуже меню, не чіпаємо його: не знаємо, чия це картка.
+  if (findReportButtons().length) return;
 
   // Меню і фокус можуть прокрутити сторінку до себе, тому запам'ятовуємо позицію і повертаємо її.
   const scroller = getScrollParent(card);
   const saved = { x: window.scrollX, y: window.scrollY, top: scroller ? scroller.scrollTop : 0 };
+  const savedHref = location.href;
   const restore = () => {
+    // Якщо сторінка перейшла на інший маршрут або сайт сам суттєво змістив позицію, не повертаємо її.
+    if (location.href !== savedHref) return;
+    const moved = Math.abs(window.scrollY - saved.y) + (scroller ? Math.abs(scroller.scrollTop - saved.top) : 0);
+    if (moved > 200) return;
     window.scrollTo(saved.x, saved.y);
     if (scroller) scroller.scrollTop = saved.top;
   };
 
+  const since = performance.now();
+  let interrupted = false;
   try {
     trigger.click();
 
     for (let i = 0; i < 10; i++) {
       await sleep(150);
-      const item = findNotInterestedButton();
+      // Користувач сам щось робить: не втручаємось, а картку спробуємо пізніше.
+      if (lastUserScrollAt > since) {
+        interrupted = true;
+        break;
+      }
+      // Наше меню не відкрилося: нічого натискати.
+      if (trigger.getAttribute('aria-expanded') !== 'true') {
+        debugLog('Меню «⋮» не відкрилося');
+        break;
+      }
+      // Відкрите має бути рівно одне меню. Якщо їх кілька, не знаємо, яке наше.
+      if (findReportButtons().length > 1) {
+        debugLog('Відкрито кілька меню, пропускаємо');
+        break;
+      }
+      const item = findNotInterestedInOpenMenu();
       if (item) {
         item.click();
-        return;
+        return 'done';
       }
     }
+    debugLog('Пункт «Нецікаво» не знайдено в меню');
 
-    // Меню не відкрилося або пункту немає: закриваємо, щоб не лишити його відкритим.
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    // Наше меню лишилося відкритим: закриваємо його тим самим кліком по кнопці.
+    if (trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
+      trigger.click();
+    }
+    return interrupted ? 'interrupted' : 'skipped';
   } finally {
-    keepPositionFor(restore, 1000);
+    keepPositionFor(restore, since, 1000);
   }
 }
 
@@ -570,12 +596,12 @@ let lastUserScrollAt = 0;
 );
 
 // Тримаємо позицію, поки Twitch перемальовує картки після кліку, але не чіпаємо скрол користувача.
-function keepPositionFor(restore, ms) {
-  const start = performance.now();
+// Як тільки користувач сам прокрутив або натиснув щось після початку операції, позицію не повертаємо.
+function keepPositionFor(restore, since, ms) {
   const step = () => {
-    if (lastUserScrollAt > start) return;
+    if (lastUserScrollAt > since) return;
     restore();
-    if (performance.now() - start < ms) requestAnimationFrame(step);
+    if (performance.now() - since < ms) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
 }
@@ -585,10 +611,23 @@ let notInterestedReady = false;
 const deferredCards = [];
 
 function enqueueNotInterested(card) {
+  notInterestedPending += 1;
   notInterestedQueue = notInterestedQueue
     .then(() => markNotInterested(card))
+    .then((result) => {
+      // Якщо користувач заважав, спробуємо картку ще кілька разів, коли він перестане взаємодіяти.
+      const tries = Number(card.dataset.ttbNiTries) || 0;
+      if (result === 'interrupted' && tries < 3) {
+        card.dataset.ttbNiTries = String(tries + 1);
+        delete card.dataset.ttbNotInterested;
+        setTimeout(() => queueNotInterested(card), 2500);
+      }
+    })
     .catch(() => {})
-    .then(() => sleep(500));
+    .then(() => {
+      notInterestedPending -= 1;
+      return sleep(1200);
+    });
 }
 
 function queueNotInterested(card) {
@@ -598,6 +637,11 @@ function queueNotInterested(card) {
   if (!notInterestedReady) {
     // Поки сторінка вантажиться, Twitch ще не підвантажив рекомендації: чекаємо.
     deferredCards.push(card);
+    return;
+  }
+  if (notInterestedPending >= NOT_INTERESTED_MAX_PENDING) {
+    debugLog('Черга «Нецікаво» заповнена, картку пропущено');
+    delete card.dataset.ttbNotInterested;
     return;
   }
   enqueueNotInterested(card);
@@ -693,7 +737,7 @@ function reconcileHiddenCards() {
     }
 
     const cardTags = extractTagTexts(card);
-    if (cardTags.some((t) => tagMap[t])) return;
+    if (findMatchingTagKey(cardTags)) return;
 
     showCard(card);
   });
@@ -866,16 +910,7 @@ function filterStreams() {
       continue;
     }
 
-    const cardTags = extractTagTexts(card);
-    let matchedKey = null;
-
-    for (const tagText of cardTags) {
-      if (tagMap[tagText]) {
-        matchedKey = tagText;
-        break;
-      }
-    }
-
+    const matchedKey = findMatchingTagKey(extractTagTexts(card));
     if (!matchedKey) continue;
 
     const mode = normalizeMode(tagMap[matchedKey]?.mode);
@@ -900,6 +935,10 @@ async function loadInitial() {
   notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
   const autoRes = await areaGet(localArea, ['autoNotInterested']);
   autoNotInterestedEnabled = autoRes?.autoNotInterested === true;
+  const partialRes = await areaGet(localArea, ['partialTags']);
+  partialTagSet = new Set(
+    Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(normalizeTagKey).filter(Boolean) : []
+  );
   filterStreams();
 }
 
@@ -975,6 +1014,12 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (changes.autoNotInterested) {
     autoNotInterestedEnabled = changes.autoNotInterested.newValue === true;
     if (autoNotInterestedEnabled) catchUpNotInterested();
+  }
+  if (changes.partialTags) {
+    partialTagSet = new Set(
+      Array.isArray(changes.partialTags.newValue) ? changes.partialTags.newValue.map(normalizeTagKey).filter(Boolean) : []
+    );
+    refreshAfterPartialChange();
   }
   if (!changes.blockedTagStats && !changes.bannedChannels && !changes.blockedTags) return;
   const { stats, bans } = await readStorageLocal();

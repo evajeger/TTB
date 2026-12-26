@@ -11,6 +11,9 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 - **Tag rules (`Ignore` or `Local Ban`):**
   - **Ignore** — hides matching stream cards from the current view and logs the hit.
   - **Ban (local)** — hides the stream card and adds the channel to your local ban list so it stays hidden even on streams without that tag.
+  - **Partial match (optional, per tag)** — with the `~` button on the settings page, a tag also matches when it appears inside a longer word (for example `спілкування` also matches `спілкуванняТут`). Off by default; short tags (3 characters or fewer) show a warning.
+- **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tags with the bell icon.
+- **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings.
 - **Right-click context menu on Twitch:**
   - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.
   - *Ban channel* — right-click a stream card or channel link to ban the channel locally.
@@ -61,5 +64,5 @@ python3 build.py
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.3.zip`
-- `dist/ttb-chrome-v1.3.zip`
+- `dist/ttb-firefox-v1.4.zip`
+- `dist/ttb-chrome-v1.4.zip`

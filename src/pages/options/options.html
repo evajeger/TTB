@@ -193,6 +193,23 @@
     .btn-bell.muted .slash { display: block; }
     .notify-sep { height: 1px; background: #3a3a44; margin: 4px 0; }
     .notify-help { color: #adadb8; font-size: 12px; line-height: 1.4; }
+    .btn-partial {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      background: #3a3a44;
+      color: #bf94ff;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-partial:hover { background: #464652; }
+    .btn-partial.on { background: #9147ff; color: #fff; }
+    li.has-warn { flex-wrap: wrap; }
+    .partial-warn { flex-basis: 100%; font-size: 12px; color: #ffc078; }
     @media (min-width: 1000px) {
       body { position: relative; }
       .notify-btn { display: none; }
