@@ -1,5 +1,7 @@
 # Twitch Tag Blocker (TTB)
 
+![Twitch Tag Blocker: hide Twitch streams by tag, locally](assets/promo-440x280.png)
+
 A lightweight browser extension (Manifest V3) for Firefox and Chrome that hides Twitch streams matching your blocked tags or locally banned channels.
 
 Everything runs **100% locally** using `storage.local` — no accounts, no tracking, and no data is sent anywhere.
@@ -50,6 +52,7 @@ TTB/
 ├── manifest.chrome.json       # Chrome MV3 manifest
 ├── build.py                   # Builds store ZIPs into dist/
 ├── icons/                     # SVG and PNG icons
+├── assets/                    # README images (promo banner)
 └── src/
     ├── background/            # Background script / service worker & context menus
     ├── content/               # Twitch DOM filtering & toast notifications
