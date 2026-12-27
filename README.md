@@ -6,6 +6,8 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 
 **Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee).**
 
+**Available on the [Mozilla add-ons](https://addons.mozilla.org/en-US/firefox/addon/twitch-tag-blocker).**
+
 ## How It Works
 
 - **Tag rules (`Ignore` or `Local Ban`):**
