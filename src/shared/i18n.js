@@ -27,6 +27,8 @@
         hiddenNoticeHelp: 'Автоматичне натискання «Нецікаво» для цього типу вимкнене, тому Twitch не замінює прихований стрім новою рекомендацією. Щоб отримувати нові рекомендації, увімкніть автоматичне натискання та відповідний тип («ігнор» або «бан») у налаштуваннях.',
         hiddenNoticeHelpActive: 'Автоматичне натискання «Нецікаво» для цього типу увімкнене — розширення просить Twitch замінити картку новою рекомендацією. Якщо хочете переглянути цей стрім, натисніть кнопку нижче.',
         restoreStream: 'Показати стрім',
+        categoryPageNotice: 'На сторінках категорій Twitch через особливості верстки розширення лише приховує заблоковані стріми й не натискає «Нецікаво», тому Twitch не замінює їх новими рекомендаціями. Дякуємо за розуміння.',
+        closeNotice: 'Закрити',
         unknownChannel: 'невідомий канал'
       },
       options: {
@@ -132,6 +134,8 @@
         hiddenNoticeHelp: 'Automatically clicking “Not interested” is disabled for this type, so Twitch will not replace the hidden stream with a new recommendation. To get new recommendations, enable automatic clicking and the matching type (“ignore” or “ban”) in settings.',
         hiddenNoticeHelpActive: 'Automatically clicking “Not interested” is enabled for this type, so the extension is asking Twitch to replace the card with a new recommendation. Click the button below if you want to view this stream.',
         restoreStream: 'Show stream',
+        categoryPageNotice: 'On Twitch category pages, the extension only hides blocked streams instead of clicking “Not interested”, due to Twitch’s page layout. Twitch will not replace them with new recommendations. Thanks for understanding.',
+        closeNotice: 'Close',
         unknownChannel: 'unknown channel'
       },
       options: {
@@ -237,6 +241,8 @@
         hiddenNoticeHelp: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ deaktiviert, daher ersetzt Twitch den ausgeblendeten Stream nicht durch eine neue Empfehlung. Um neue Empfehlungen zu erhalten, aktivieren Sie in den Einstellungen das automatische Klicken und den entsprechenden Typ („Ignorieren“ oder „Sperren“).',
         hiddenNoticeHelpActive: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ aktiviert – die Erweiterung bittet Twitch, die Karte durch eine neue Empfehlung zu ersetzen. Wenn Sie diesen Stream ansehen möchten, klicken Sie auf die Schaltfläche unten.',
         restoreStream: 'Stream anzeigen',
+        categoryPageNotice: 'Auf Twitch-Kategorieseiten blendet die Erweiterung aufgrund des Seitenlayouts blockierte Streams nur aus und klickt nicht auf „Nicht interessiert“. Twitch ersetzt sie daher nicht durch neue Empfehlungen. Vielen Dank für Ihr Verständnis.',
+        closeNotice: 'Schließen',
         unknownChannel: 'unbekannter Kanal'
       },
       options: {
@@ -342,6 +348,8 @@
         hiddenNoticeHelp: 'Automatyczne klikanie „Nie interesuje mnie” jest wyłączone dla tego typu, więc Twitch nie zastąpi ukrytego streamu nową rekomendacją. Aby otrzymywać nowe rekomendacje, włącz automatyczne klikanie i odpowiedni typ („ignorowanie” lub „ban”) w ustawieniach.',
         hiddenNoticeHelpActive: 'Automatyczne klikanie „Nie interesuje mnie” jest włączone dla tego typu — rozszerzenie prosi Twitcha o zastąpienie karty nową rekomendacją. Jeśli chcesz obejrzeć ten stream, kliknij przycisk poniżej.',
         restoreStream: 'Pokaż stream',
+        categoryPageNotice: 'Na stronach kategorii Twitcha, ze względu na układ strony, rozszerzenie tylko ukrywa zablokowane streamy i nie klika „Nie interesuje mnie”. Twitch nie zastąpi ich więc nowymi rekomendacjami. Dziękujemy za wyrozumiałość.',
+        closeNotice: 'Zamknij',
         unknownChannel: 'nieznany kanał'
       },
       options: {
@@ -447,6 +455,8 @@
         hiddenNoticeHelp: 'Automatinis „Nedomina“ spustelėjimas šiam tipui išjungtas, todėl Twitch nepakeis paslėpto srauto nauja rekomendacija. Norėdami gauti naujų rekomendacijų, nustatymuose įjunkite automatinį spustelėjimą ir atitinkamą tipą („ignoruoti“ arba „blokuoti“).',
         hiddenNoticeHelpActive: 'Automatinis „Nedomina“ spustelėjimas šiam tipui įjungtas — plėtinys prašo Twitch pakeisti kortelę nauja rekomendacija. Jei norite žiūrėti šį srautą, spustelėkite žemiau esantį mygtuką.',
         restoreStream: 'Rodyti srautą',
+        categoryPageNotice: 'Twitch kategorijų puslapiuose dėl puslapio išdėstymo plėtinys tik paslepia užblokuotus srautus ir nespusteli „Nedomina“. Todėl Twitch nepakeičia jų naujomis rekomendacijomis. Ačiū už supratingumą.',
+        closeNotice: 'Uždaryti',
         unknownChannel: 'nežinomas kanalas'
       },
       options: {
@@ -552,6 +562,8 @@
         hiddenNoticeHelp: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir izslēgta, tāpēc Twitch neaizstās paslēpto straumi ar jaunu ieteikumu. Lai saņemtu jaunus ieteikumus, iestatījumos ieslēdziet automātisko nospiešanu un atbilstošo veidu („ignorēt” vai „bloķēt”).',
         hiddenNoticeHelpActive: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir ieslēgta — paplašinājums lūdz Twitch aizstāt kartīti ar jaunu ieteikumu. Ja vēlaties skatīties šo straumi, nospiediet tālāk redzamo pogu.',
         restoreStream: 'Rādīt straumi',
+        categoryPageNotice: 'Twitch kategoriju lapās lapas izkārtojuma dēļ paplašinājums tikai paslēpj bloķētās straumes un nenospiež „Nav interesanti”. Tāpēc Twitch tās neaizstāj ar jauniem ieteikumiem. Paldies par sapratni.',
+        closeNotice: 'Aizvērt',
         unknownChannel: 'nezināms kanāls'
       },
       options: {
@@ -657,6 +669,8 @@
         hiddenNoticeHelp: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul välja lülitatud, seega Twitch ei asenda peidetud voogu uue soovitusega. Uute soovituste saamiseks lülita seadetes sisse automaatne klõpsamine ja vastav tüüp („ignoreeri” või „blokeeri”).',
         hiddenNoticeHelpActive: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul sisse lülitatud — laiendus palub Twitchil asendada kaardi uue soovitusega. Kui soovid seda voogu vaadata, klõpsa allolevat nuppu.',
         restoreStream: 'Näita voogu',
+        categoryPageNotice: 'Twitchi kategoorialehtedel peidab laiendus lehe kujunduse tõttu blokeeritud vood ega klõpsa „Ei huvita”. Seetõttu ei asenda Twitch neid uute soovitustega. Täname mõistva suhtumise eest.',
+        closeNotice: 'Sulge',
         unknownChannel: 'tundmatu kanal'
       },
       options: {
@@ -762,6 +776,8 @@
         hiddenNoticeHelp: 'Automatisk klikking på «Ikke interessert» er slått av for denne typen, så Twitch erstatter ikke den skjulte strømmen med en ny anbefaling. For å få nye anbefalinger kan du slå på automatisk klikking og den aktuelle typen («ignorer» eller «blokker») i innstillingene.',
         hiddenNoticeHelpActive: 'Automatisk klikking på «Ikke interessert» er slått på for denne typen — utvidelsen ber Twitch erstatte kortet med en ny anbefaling. Klikk på knappen nedenfor hvis du vil se denne strømmen.',
         restoreStream: 'Vis strømmen',
+        categoryPageNotice: 'På Twitch-kategorisider skjuler utvidelsen blokkerte strømmer i stedet for å klikke på «Ikke interessert», på grunn av sidens utforming. Twitch erstatter dem derfor ikke med nye anbefalinger. Takk for forståelsen.',
+        closeNotice: 'Lukk',
         unknownChannel: 'ukjent kanal'
       },
       options: {
@@ -867,6 +883,8 @@
         hiddenNoticeHelp: 'Automatiskt klick på ”Inte intresserad” är avstängt för den här typen, så Twitch ersätter inte den dolda streamen med en ny rekommendation. Aktivera automatiskt klick och motsvarande typ (”ignorera” eller ”blockera”) i inställningarna för att få nya rekommendationer.',
         hiddenNoticeHelpActive: 'Automatiskt klick på ”Inte intresserad” är aktiverat för den här typen — tillägget ber Twitch att ersätta kortet med en ny rekommendation. Klicka på knappen nedan om du vill se den här streamen.',
         restoreStream: 'Visa streamen',
+        categoryPageNotice: 'På Twitchs kategorisidor döljer tillägget blockerade streamar i stället för att klicka på ”Inte intresserad”, på grund av sidans layout. Twitch ersätter därför inte korten med nya rekommendationer. Tack för förståelsen.',
+        closeNotice: 'Stäng',
         unknownChannel: 'okänd kanal'
       },
       options: {
@@ -972,6 +990,8 @@
         hiddenNoticeHelp: 'Automaattinen ”Ei kiinnosta” -klikkaus ei ole käytössä tälle tyypille, joten Twitch ei korvaa piilotettua striimiä uudella suosituksella. Ota asetuksista käyttöön automaattinen klikkaus ja vastaava tyyppi (”ohita” tai ”estä”), jos haluat uusia suosituksia.',
         hiddenNoticeHelpActive: 'Automaattinen ”Ei kiinnosta” -klikkaus on käytössä tälle tyypille — laajennus pyytää Twitchiä korvaamaan kortin uudella suosituksella. Napsauta alla olevaa painiketta, jos haluat katsoa tämän striimin.',
         restoreStream: 'Näytä striimi',
+        categoryPageNotice: 'Twitchin kategoriasivuilla laajennus piilottaa estetyt striimit sivun asettelun vuoksi eikä klikkaa ”Ei kiinnosta” -painiketta. Siksi Twitch ei korvaa niitä uusilla suosituksilla. Kiitos ymmärryksestä.',
+        closeNotice: 'Sulje',
         unknownChannel: 'tuntematon kanava'
       },
       options: {
@@ -1077,6 +1097,8 @@
         hiddenNoticeHelp: 'Automatisch klikken op “Niet interessant” is uitgeschakeld voor dit type, dus Twitch vervangt de verborgen stream niet door een nieuwe aanbeveling. Schakel automatisch klikken en het bijbehorende type (“negeren” of “blokkeren”) in de instellingen in om nieuwe aanbevelingen te krijgen.',
         hiddenNoticeHelpActive: 'Automatisch klikken op “Niet interessant” is ingeschakeld voor dit type — de extensie vraagt Twitch om de kaart te vervangen door een nieuwe aanbeveling. Klik op de knop hieronder als je deze stream wilt bekijken.',
         restoreStream: 'Stream tonen',
+        categoryPageNotice: 'Op Twitch-categoriepagina’s verbergt de extensie geblokkeerde streams vanwege de pagina-indeling in plaats van op “Niet interessant” te klikken. Twitch vervangt ze daarom niet door nieuwe aanbevelingen. Bedankt voor je begrip.',
+        closeNotice: 'Sluiten',
         unknownChannel: 'onbekend kanaal'
       },
       options: {
@@ -1182,6 +1204,8 @@
         hiddenNoticeHelp: 'Le clic automatique sur « Pas intéressé » est désactivé pour ce type : Twitch ne remplacera donc pas le stream masqué par une nouvelle recommandation. Pour recevoir de nouvelles recommandations, activez le clic automatique et le type correspondant (« ignorer » ou « bannir ») dans les paramètres.',
         hiddenNoticeHelpActive: 'Le clic automatique sur « Pas intéressé » est activé pour ce type — l’extension demande à Twitch de remplacer la carte par une nouvelle recommandation. Cliquez sur le bouton ci-dessous pour regarder ce stream.',
         restoreStream: 'Afficher le stream',
+        categoryPageNotice: 'Sur les pages de catégorie Twitch, l’extension masque les streams bloqués au lieu de cliquer sur « Pas intéressé », en raison de la mise en page du site. Twitch ne les remplace donc pas par de nouvelles recommandations. Merci de votre compréhension.',
+        closeNotice: 'Fermer',
         unknownChannel: 'chaîne inconnue'
       },
       options: {
@@ -1287,6 +1311,8 @@
         hiddenNoticeHelp: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ vypnuté, takže Twitch nenahradí skrytý stream novým odporúčaním. Ak chcete nové odporúčania, v nastaveniach zapnite automatické kliknutie a príslušný typ („ignorovať” alebo „zablokovať”).',
         hiddenNoticeHelpActive: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ zapnuté — rozšírenie žiada Twitch, aby kartu nahradil novým odporúčaním. Ak chcete tento stream sledovať, kliknite na tlačidlo nižšie.',
         restoreStream: 'Zobraziť stream',
+        categoryPageNotice: 'Na stránkach kategórií Twitchu rozšírenie pre špecifické rozloženie stránky skryje blokované streamy a nekliká na „Nezaujíma ma”. Twitch ich preto nenahradí novými odporúčaniami. Ďakujeme za pochopenie.',
+        closeNotice: 'Zavrieť',
         unknownChannel: 'neznámy kanál'
       },
       options: {
@@ -1392,6 +1418,8 @@
         hiddenNoticeHelp: 'Automatické klikání na „Nezajímá mě” je pro tento typ vypnuté, takže Twitch skrytý stream nenahradí novým doporučením. Pokud chcete nová doporučení, zapněte v nastavení automatické klikání a příslušný typ („ignorovat” nebo „blokovat”).',
         hiddenNoticeHelpActive: 'Automatické klikání na „Nezajímá mě” je pro tento typ zapnuté — rozšíření žádá Twitch, aby kartu nahradil novým doporučením. Pokud chcete tento stream sledovat, klikněte na tlačítko níže.',
         restoreStream: 'Zobrazit stream',
+        categoryPageNotice: 'Na stránkách kategorií Twitch rozšíření kvůli specifickému rozložení stránky pouze skryje blokované streamy a nekliká na „Nezajímá mě”. Twitch je proto nenahradí novými doporučeními. Děkujeme za pochopení.',
+        closeNotice: 'Zavřít',
         unknownChannel: 'neznámý kanál'
       },
       options: {
@@ -1497,6 +1525,8 @@
         hiddenNoticeHelp: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál ki van kapcsolva, ezért a Twitch nem cseréli le a rejtett közvetítést új ajánlásra. Új ajánlásokhoz kapcsold be a beállításokban az automatikus kattintást és a megfelelő típust („figyelmen kívül hagyás” vagy „tiltás”).',
         hiddenNoticeHelpActive: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál be van kapcsolva — a bővítmény arra kéri a Twitchet, hogy cserélje le a kártyát egy új ajánlásra. Kattints az alábbi gombra, ha meg szeretnéd nézni ezt a közvetítést.',
         restoreStream: 'Közvetítés megjelenítése',
+        categoryPageNotice: 'A Twitch kategóriaoldalain az oldal elrendezése miatt a bővítmény csak elrejti a letiltott streameket, és nem kattint a „Nem érdekel” gombra. A Twitch ezért nem cseréli le őket új ajánlásokra. Köszönjük a megértést.',
+        closeNotice: 'Bezárás',
         unknownChannel: 'ismeretlen csatorna'
       },
       options: {
@@ -1602,6 +1632,8 @@
         hiddenNoticeHelp: 'Apăsarea automată pe „Nu mă interesează” este dezactivată pentru acest tip, așa că Twitch nu va înlocui streamul ascuns cu o recomandare nouă. Pentru recomandări noi, activează apăsarea automată și tipul corespunzător („ignoră” sau „blochează”) din setări.',
         hiddenNoticeHelpActive: 'Apăsarea automată pe „Nu mă interesează” este activată pentru acest tip — extensia îi cere Twitch să înlocuiască cardul cu o recomandare nouă. Apasă butonul de mai jos dacă vrei să urmărești acest stream.',
         restoreStream: 'Afișează streamul',
+        categoryPageNotice: 'Pe paginile de categorii Twitch, din cauza aspectului paginii, extensia doar ascunde streamurile blocate și nu apasă pe „Nu mă interesează”. Prin urmare, Twitch nu le înlocuiește cu recomandări noi. Îți mulțumim pentru înțelegere.',
+        closeNotice: 'Închide',
         unknownChannel: 'canal necunoscut'
       },
       options: {
@@ -1707,6 +1739,8 @@
         hiddenNoticeHelp: 'Автоматичното натискане на „Не ме интересува“ е изключено за този тип, затова Twitch няма да замени скрития стрийм с нова препоръка. За нови препоръки включете автоматичното натискане и съответния тип („игнорирай“ или „блокирай“) в настройките.',
         hiddenNoticeHelpActive: 'Автоматичното натискане на „Не ме интересува“ е включено за този тип — разширението моли Twitch да замени картата с нова препоръка. Натиснете бутона по-долу, ако искате да гледате този стрийм.',
         restoreStream: 'Покажи стрийма',
+        categoryPageNotice: 'В страниците с категории на Twitch разширението само скрива блокираните стриймове заради особеностите на страницата и не натиска „Не ме интересува“. Затова Twitch не ги заменя с нови препоръки. Благодарим за разбирането.',
+        closeNotice: 'Затвори',
         unknownChannel: 'неизвестен канал'
       },
       options: {
@@ -1812,6 +1846,8 @@
         hiddenNoticeHelp: 'Аутоматско кликање на „Није ми занимљиво” је искључено за овај тип, па Twitch неће заменити скривени стрим новом препоруком. За нове препоруке укључите аутоматско кликање и одговарајући тип („игнориши” или „блокирај”) у подешавањима.',
         hiddenNoticeHelpActive: 'Аутоматско кликање на „Није ми занимљиво” је укључено за овај тип — проширење тражи од Twitch-а да замени картицу новом препоруком. Кликните на дугме испод ако желите да гледате овај стрим.',
         restoreStream: 'Прикажи стрим',
+        categoryPageNotice: 'На Twitch страницама категорија, због посебног распореда странице, проширење само сакрива блокиране стримове и не кликће на „Није ми занимљиво”. Зато их Twitch не замењује новим препорукама. Хвала на разумевању.',
+        closeNotice: 'Затвори',
         unknownChannel: 'непознат канал'
       },
       options: {
@@ -1917,6 +1953,8 @@
         hiddenNoticeHelp: 'El clic automático en «No me interesa» está desactivado para este tipo, así que Twitch no sustituirá el stream oculto por una nueva recomendación. Para recibir nuevas recomendaciones, activa el clic automático y el tipo correspondiente («ignorar» o «bloquear») en los ajustes.',
         hiddenNoticeHelpActive: 'El clic automático en «No me interesa» está activado para este tipo: la extensión pide a Twitch que sustituya la tarjeta por una nueva recomendación. Haz clic en el botón de abajo si quieres ver este stream.',
         restoreStream: 'Mostrar stream',
+        categoryPageNotice: 'En las páginas de categorías de Twitch, debido al diseño de la página, la extensión solo oculta los streams bloqueados y no pulsa «No me interesa». Por eso Twitch no los sustituye por nuevas recomendaciones. Gracias por tu comprensión.',
+        closeNotice: 'Cerrar',
         unknownChannel: 'canal desconocido'
       },
       options: {

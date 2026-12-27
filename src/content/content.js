@@ -495,7 +495,102 @@ const NOT_INTERESTED_MAX_PENDING = 40;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function isRecommendationPage() {
-  return location.pathname === '/' || location.pathname.startsWith('/directory');
+  return !isCategoryPage() &&
+    (location.pathname === '/' || location.pathname.startsWith('/directory'));
+}
+
+function isCategoryPage() {
+  return location.pathname.startsWith('/directory/category/');
+}
+
+let categoryNoticePath = location.pathname;
+let categoryNoticeDismissedPath = null;
+let categoryNoticeElement = null;
+
+function syncCategoryNotice() {
+  const path = location.pathname;
+  if (path !== categoryNoticePath) {
+    const wasCategoryPage = categoryNoticePath.startsWith('/directory/category/');
+    categoryNoticePath = path;
+    categoryNoticeDismissedPath = null;
+    categoryNoticeElement?.remove();
+    categoryNoticeElement = null;
+    if (wasCategoryPage && !isCategoryPage() && isRecommendationPage() && autoNotInterestedEnabled) {
+      catchUpNotInterested();
+    }
+  }
+
+  if (!isCategoryPage()) {
+    categoryNoticeElement?.remove();
+    categoryNoticeElement = null;
+    return;
+  }
+  if (categoryNoticeDismissedPath === path) return;
+
+  const host = document.body || document.documentElement;
+  if (!host) return;
+  if (!categoryNoticeElement?.isConnected) {
+    const notice = document.createElement('div');
+    notice.dataset.ttbCategoryNotice = '1';
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    Object.assign(notice.style, {
+      position: 'fixed',
+      right: '20px',
+      bottom: '20px',
+      zIndex: '2147483647',
+      boxSizing: 'border-box',
+      width: 'min(420px, calc(100vw - 32px))',
+      padding: '16px 46px 16px 16px',
+      border: '1px solid #9147ff',
+      borderRadius: '10px',
+      color: '#efeff1',
+      background: '#1f1f23',
+      boxShadow: '0 6px 20px rgba(0, 0, 0, 0.45)',
+      font: '14px/1.5 Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif'
+    });
+
+    const message = document.createElement('div');
+    message.dataset.ttbCategoryNoticeMessage = '1';
+    notice.appendChild(message);
+    notice.addEventListener('click', (event) => event.stopPropagation());
+
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = '×';
+    Object.assign(close.style, {
+      position: 'absolute',
+      top: '8px',
+      right: '8px',
+      width: '30px',
+      height: '30px',
+      padding: '0',
+      border: '0',
+      borderRadius: '4px',
+      color: '#efeff1',
+      background: 'transparent',
+      cursor: 'pointer',
+      font: '24px/1 Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif'
+    });
+    close.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      categoryNoticeDismissedPath = location.pathname;
+      notice.remove();
+      categoryNoticeElement = null;
+    });
+    notice.appendChild(close);
+    host.appendChild(notice);
+    categoryNoticeElement = notice;
+  }
+
+  const message = categoryNoticeElement.querySelector('[data-ttb-category-notice-message]');
+  const messageText = t('content.categoryPageNotice');
+  if (message.textContent !== messageText) message.textContent = messageText;
+  const close = categoryNoticeElement.querySelector('button');
+  const closeText = t('content.closeNotice');
+  close.setAttribute('aria-label', closeText);
+  close.title = closeText;
 }
 
 // Пункт меню «Поскаржитись» має стабільний data-a-target, незалежно від мови.
@@ -571,7 +666,11 @@ function keepScrollPosition(saved, since, duration = 1500) {
 }
 
 async function markNotInterested(card) {
-  if (!autoNotInterestedEnabled || !isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
+  if (!autoNotInterestedEnabled || !card.isConnected || !card.dataset.tagBlockedKey) return;
+  if (!isRecommendationPage()) {
+    delete card.dataset.ttbNotInterested;
+    return;
+  }
 
   const action = card.dataset.tagBlockedAction;
   if (!autoNotInterestedFor[action]) {
@@ -598,6 +697,10 @@ async function markNotInterested(card) {
 
   for (let i = 0; i < 10; i++) {
     await sleep(150);
+    if (location.href !== savedScroll.href) {
+      interrupted = true;
+      break;
+    }
     // Користувач сам щось робить: не втручаємось, а картку спробуємо пізніше.
     if (lastUserScrollAt > since) {
       interrupted = true;
@@ -623,7 +726,7 @@ async function markNotInterested(card) {
   debugLog('Пункт «Нецікаво» не знайдено в меню');
 
   // Наше меню лишилося відкритим: закриваємо його тим самим кліком по кнопці.
-  if (trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
+  if (location.href === savedScroll.href && trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
     trigger.click();
     restoreScrollPosition(savedScroll, since);
   }
@@ -661,7 +764,7 @@ function enqueueNotInterested(card) {
 }
 
 function queueNotInterested(card) {
-  if (!autoNotInterestedEnabled) return;
+  if (!autoNotInterestedEnabled || !isRecommendationPage()) return;
   if (card.dataset.ttbNotInterested) return;
   card.dataset.ttbNotInterested = '1';
   if (!notInterestedReady) {
@@ -741,7 +844,7 @@ function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card
 }
 
 function shouldShowHiddenNotice(card) {
-  return isRecommendationPage() && Boolean(card.dataset.tagBlockedKey);
+  return (isRecommendationPage() || isCategoryPage()) && Boolean(card.dataset.tagBlockedKey);
 }
 
 function removeHiddenNotice(wrapper) {
@@ -878,11 +981,12 @@ function updateHiddenCard(wrapper, card) {
   const restore = wrapper._ttbNotice.querySelector('[data-ttb-restore]');
   restore.textContent = t('content.restoreStream');
   const action = card.dataset.tagBlockedAction;
-  const isAutoClickEnabled = autoNotInterestedEnabled && autoNotInterestedFor[action];
+  const isAutoClickEnabled =
+    isRecommendationPage() && autoNotInterestedEnabled && autoNotInterestedFor[action];
   const help = wrapper._ttbNotice.querySelector('button[aria-label]');
-  const helpText = t(
-    isAutoClickEnabled ? 'content.hiddenNoticeHelpActive' : 'content.hiddenNoticeHelp'
-  );
+  const helpText = isCategoryPage()
+    ? t('content.categoryPageNotice')
+    : t(isAutoClickEnabled ? 'content.hiddenNoticeHelpActive' : 'content.hiddenNoticeHelp');
   help.setAttribute('aria-label', helpText);
   help.title = helpText;
 }
@@ -1095,6 +1199,7 @@ function applyLocalBanAction(card, channel, matchedKey) {
 }
 
 function filterStreams() {
+  syncCategoryNotice();
   syncHiddenWrappers();
   const keys = Object.keys(tagMap);
   if (keys.length === 0 && bannedChannels.size === 0) return;
@@ -1211,7 +1316,11 @@ function scheduleFilter() {
   }, 180);
 }
 
-const observer = new MutationObserver(() => scheduleFilter());
+const observer = new MutationObserver(() => {
+  syncCategoryNotice();
+  scheduleFilter();
+});
+window.addEventListener('popstate', syncCategoryNotice);
 if (document.body) {
   observer.observe(document.body, { childList: true, subtree: true });
 }
@@ -1221,6 +1330,7 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (changes[i18n.STORAGE_KEY]) {
     currentLang = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
     refreshHiddenNotices();
+    syncCategoryNotice();
   }
   if (changes.notifySettings) {
     notifySettings = normalizeNotifySettings(changes.notifySettings.newValue);
