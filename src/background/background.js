@@ -122,6 +122,20 @@ function txStatsFrom(res) {
   return map;
 }
 
+function txCategoryRulesFrom(raw) {
+  const rules = {};
+  if (!raw || typeof raw !== 'object') return rules;
+  for (const [rawKey, value] of Object.entries(raw)) {
+    const key = txNormKey(rawKey);
+    if (!key) continue;
+    rules[key] = {
+      label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
+      mode: txNormMode(value?.mode)
+    };
+  }
+  return rules;
+}
+
 function txDedupeBanLogs(logs) {
   const byChannel = new Map();
   for (const entry of logs) {
@@ -129,13 +143,16 @@ function txDedupeBanLogs(logs) {
     const chKey = txNormChannel(entry?.channel);
     if (!chKey) continue;
     const ts = Number(entry?.blockedAt) || 0;
-    const prev = byChannel.get(chKey);
+    const source = entry?.source === 'category' ? 'category' : 'other';
+    const logKey = `${source}::${chKey}`;
+    const prev = byChannel.get(logKey);
     if (!prev || ts >= (Number(prev.blockedAt) || 0)) {
-      byChannel.set(chKey, {
+      byChannel.set(logKey, {
         channel: String(entry.channel || chKey).trim(),
         tag: txNormKey(entry?.tag) || prev?.tag || '',
         action: 'ban',
-        blockedAt: ts || Date.now()
+        blockedAt: ts || Date.now(),
+        ...(source === 'category' ? { source } : {})
       });
     }
   }
@@ -157,7 +174,7 @@ function txApplyModeToTagChannels(res, tagKey, mode) {
   const logs = txLogsFrom(res);
   const targets = new Set(
     logs
-      .filter((e) => txNormKey(e?.tag) === key)
+      .filter((e) => e?.source !== 'category' && txNormKey(e?.tag) === key)
       .map((e) => txNormChannel(e?.channel))
       .filter(Boolean)
   );
@@ -166,7 +183,7 @@ function txApplyModeToTagChannels(res, tagKey, mode) {
   const nextLogs = [];
   for (const e of logs) {
     const target = txNormChannel(e?.channel);
-    const ownTag = txNormKey(e?.tag) === key;
+    const ownTag = e?.source !== 'category' && txNormKey(e?.tag) === key;
     // Змінюються лише записи цього тегу; записи інших тегів лишаються як були.
     nextLogs.push(targets.has(target) && ownTag ? { ...e, action: mode } : e);
   }
@@ -197,12 +214,12 @@ function txRemoveTagChannels(res, tagKey) {
   const key = txNormKey(tagKey);
   const bans = txBansFrom(res);
   const logs = txLogsFrom(res);
-  if (!logs.some((e) => txNormKey(e?.tag) === key)) return null;
+  if (!logs.some((e) => e?.source !== 'category' && txNormKey(e?.tag) === key)) return null;
 
-  const keep = logs.filter((e) => txNormKey(e?.tag) !== key);
+  const keep = logs.filter((e) => e?.source === 'category' || txNormKey(e?.tag) !== key);
   const affected = new Set(
     logs
-      .filter((e) => txNormKey(e?.tag) === key && e?.action === 'ban')
+      .filter((e) => e?.source !== 'category' && txNormKey(e?.tag) === key && e?.action === 'ban')
       .map((e) => txNormChannel(e?.channel))
       .filter(Boolean)
   );
@@ -220,6 +237,72 @@ function txRemoveTagChannels(res, tagKey) {
   };
 }
 
+function txRemoveCategoryBanEntries(res, categoryKey) {
+  const key = txNormKey(categoryKey);
+  const bans = txBansFrom(res);
+  const logs = txLogsFrom(res);
+  const removed = logs.filter((entry) =>
+    entry?.source === 'category' && txNormKey(entry?.tag) === key
+  );
+  const kept = logs.filter((entry) =>
+    entry?.source !== 'category' || txNormKey(entry?.tag) !== key
+  );
+  const affected = new Set(
+    removed
+      .filter((entry) => entry?.action === 'ban')
+      .map((entry) => txNormChannel(entry?.channel))
+      .filter(Boolean)
+  );
+  for (const channel of affected) {
+    if (!kept.some((entry) => entry?.action === 'ban' && txNormChannel(entry?.channel) === channel)) {
+      bans.delete(channel);
+    }
+  }
+  return {
+    bannedChannels: [...bans],
+    blockedLogs: [
+      ...txDedupeBanLogs(kept),
+      ...kept.filter((entry) => entry?.action !== 'ban').slice(0, 200)
+    ]
+  };
+}
+
+function txApplyModeToCategoryChannels(res, categoryKey, mode) {
+  const key = txNormKey(categoryKey);
+  const bans = txBansFrom(res);
+  const logs = txLogsFrom(res);
+  const targets = new Set(
+    logs
+      .filter((entry) => entry?.source === 'category' && txNormKey(entry?.tag) === key)
+      .map((entry) => txNormChannel(entry?.channel))
+      .filter(Boolean)
+  );
+  if (!targets.size) return null;
+
+  const nextLogs = logs.map((entry) =>
+    entry?.source === 'category' && txNormKey(entry?.tag) === key
+      ? { ...entry, action: mode }
+      : entry
+  );
+  for (const channel of targets) {
+    if (mode === 'ban') {
+      bans.add(channel);
+    } else if (!nextLogs.some((entry) =>
+      entry?.action === 'ban' && txNormChannel(entry?.channel) === channel
+    )) {
+      bans.delete(channel);
+    }
+  }
+
+  return {
+    bannedChannels: [...bans],
+    blockedLogs: [
+      ...txDedupeBanLogs(nextLogs),
+      ...nextLogs.filter((entry) => entry?.action !== 'ban').slice(0, 200)
+    ]
+  };
+}
+
 // Очищає записи за областю: тег (або всі теги) і тип (all / ban / ignore / manual).
 // Бани знімаються лише тоді, коли немає іншої причини бану.
 function txClearScope(res, tagKey, type) {
@@ -227,6 +310,7 @@ function txClearScope(res, tagKey, type) {
   const bans = txBansFrom(res);
   const logs = txLogsFrom(res);
   const inScope = (e) => {
+    if (e?.source === 'category' && tagKey) return false;
     if (key && txNormKey(e?.tag) !== key) return false;
     if (type === 'ignore') return e?.action === 'ignore';
     if (type === 'ban') return e?.action === 'ban';
@@ -331,6 +415,40 @@ const TX = {
     return stats;
   },
 
+  async setCategoryRule({ key, label, mode, onlyExisting = false, onlyNew = false }) {
+    const cleanKey = txNormKey(key);
+    if (!cleanKey) return {};
+    const res = await storageArea.get(['blockedCategories', 'bannedChannels', 'blockedLogs']);
+    const rules = txCategoryRulesFrom(res?.blockedCategories);
+    const prev = rules[cleanKey];
+    if (onlyExisting && !prev) return rules;
+    if (onlyNew && prev) return rules;
+
+    const nextMode = txNormMode(mode);
+    rules[cleanKey] = {
+      label: prev?.label || String(label || cleanKey).trim().replace(/\s+/g, ' ') || cleanKey,
+      mode: nextMode
+    };
+    const payload = { blockedCategories: rules };
+    if (prev && prev.mode !== nextMode) {
+      const channelPayload = txApplyModeToCategoryChannels(res, cleanKey, nextMode);
+      if (channelPayload) Object.assign(payload, channelPayload);
+    }
+    await storageArea.set(payload);
+    return rules;
+  },
+
+  async removeCategoryRule({ key }) {
+    const cleanKey = txNormKey(key);
+    const res = await storageArea.get(['blockedCategories', 'bannedChannels', 'blockedLogs']);
+    const rules = txCategoryRulesFrom(res?.blockedCategories);
+    if (!rules[cleanKey]) return rules;
+    delete rules[cleanKey];
+    const cleaned = txRemoveCategoryBanEntries(res, cleanKey);
+    await storageArea.set({ blockedCategories: rules, ...cleaned });
+    return rules;
+  },
+
   async removeTag({ key }) {
     const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'bannedChannels', 'blockedLogs']);
     const stats = txStatsFrom(res);
@@ -429,6 +547,7 @@ const TX = {
     const remaining = txLogsFrom(res).filter((entry) => {
       if (entry?.action === 'ban') return true;
       if (!tagKey) return false;
+      if (entry?.source === 'category') return true;
       return txNormKey(entry?.tag) !== tagKey;
     });
     await storageArea.set({ blockedLogs: remaining });
@@ -438,7 +557,13 @@ const TX = {
   async importBackup({ parsed }) {
     const importedBans = Array.isArray(parsed?.bannedChannels) ? parsed.bannedChannels : [];
     const importedBanLogs = Array.isArray(parsed?.banLogs) ? parsed.banLogs : [];
-    const res = await storageArea.get(['bannedChannels', 'blockedLogs', 'blockedTagStats', 'blockedTags']);
+    const res = await storageArea.get([
+      'bannedChannels',
+      'blockedLogs',
+      'blockedTagStats',
+      'blockedTags',
+      'blockedCategories'
+    ]);
 
     const mergedBans = txBansFrom(res);
     for (const ch of importedBans) {
@@ -467,6 +592,14 @@ const TX = {
       }
       payload.blockedTagStats = merged;
       payload.blockedTags = Object.keys(merged);
+    }
+
+    if (parsed?.blockedCategories && typeof parsed.blockedCategories === 'object') {
+      const merged = txCategoryRulesFrom(res?.blockedCategories);
+      for (const [key, rule] of Object.entries(txCategoryRulesFrom(parsed.blockedCategories))) {
+        if (!merged[key]) merged[key] = rule;
+      }
+      payload.blockedCategories = merged;
     }
 
     await storageArea.set(payload);

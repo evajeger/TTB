@@ -74,21 +74,25 @@ function formatDate(ts) {
   });
 }
 
-function dedupeBanLogs(logs) {
+function dedupeBanLogs(logs, preserveCategorySources = false) {
   const byChannel = new Map();
   for (const entry of logs) {
     if (entry?.action !== 'ban') continue;
     const chKey = normChannel(entry?.channel);
     if (!chKey) continue;
     const ts = Number(entry?.blockedAt) || 0;
-    const prev = byChannel.get(chKey);
+    const logKey = preserveCategorySources && entry?.source === 'category'
+      ? `category::${chKey}`
+      : chKey;
+    const prev = byChannel.get(logKey);
     if (!prev || ts >= (Number(prev.blockedAt) || 0)) {
-      byChannel.set(chKey, {
+      byChannel.set(logKey, {
         channel: String(entry.channel || chKey).trim(),
         tag: normTag(entry?.tag) || prev?.tag || '',
         action: 'ban',
         blockedAt: ts || Date.now(),
-        hits: 1
+        hits: 1,
+        ...(entry?.source === 'category' ? { source: 'category' } : {})
       });
     }
   }
@@ -327,12 +331,13 @@ clearIgnoreBtn.addEventListener('click', async () => {
 });
 
 exportBtn.addEventListener('click', async () => {
-  const res = await localArea.get(['blockedTagStats', 'bannedChannels', 'blockedLogs']);
+  const res = await localArea.get(['blockedTagStats', 'bannedChannels', 'blockedLogs', 'blockedCategories']);
   const backup = {
     exportedAt: new Date().toISOString(),
     bannedChannels: Array.isArray(res?.bannedChannels) ? res.bannedChannels : [],
     blockedTagStats: res?.blockedTagStats || {},
-    banLogs: dedupeBanLogs(Array.isArray(res?.blockedLogs) ? res.blockedLogs : [])
+    blockedCategories: res?.blockedCategories || {},
+    banLogs: dedupeBanLogs(Array.isArray(res?.blockedLogs) ? res.blockedLogs : [], true)
   };
 
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });

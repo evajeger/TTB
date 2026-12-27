@@ -25,13 +25,14 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
   - **Ban (local)** — blocks the channel itself: it stays hidden on every stream, regardless of its tags.
   - Changing a tag's mode also changes every channel that was blocked through it (Ignore ↔ Ban).
   - **Partial match (optional, per tag)** — with the `~` button on the settings page, a tag also matches when it appears inside a longer word (for example `спілкування` also matches `спілкуванняТут`). Off by default; short tags (3 characters or fewer) show a warning.
+- **Category rules (`Ignore` or `Local Ban`):** add Twitch game/category names below the blocked tags in settings. Matching is exact; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
 - **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tags with the bell icon.
 - **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings and choose whether it applies to ignored streams, banned streams, or both.
 - **Right-click context menu on Twitch:**
   - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.
   - *Ban channel* — right-click a stream card or channel link to ban the channel locally.
 - **Management & backup pages:**
-  - Click the **TTB** toolbar icon to open settings, switch language (**Українська / English**), manage tags, switch modes, and view counts.
+  - Click the **TTB** toolbar icon to open settings, switch language, manage tags and categories, switch modes, and view counts.
   - View all banned channels and ignore logs, unban or change channel modes, and **Export / Import JSON** backups.
   - Ignore logs are automatically cleared on browser startup while local bans are kept.
   - Clear the list by type (all, bans, ignores, or manual bans): per tag on the tag page, or for the whole list on the overview page.
@@ -48,9 +49,10 @@ To add a new language, add a new locale object to `MESSAGES` inside `src/shared/
 ## Usage
 
 1. Click the **TTB** icon in your browser toolbar to add tags (e.g., `vtuber`).
-2. Visit Twitch — matching stream cards are hidden automatically.
-3. Choose **Ignore** or **Ban (local)** for each tag in settings, or right-click directly on Twitch.
-4. Use **Export JSON** / **Import JSON** on the bans page to back up or move your lists.
+2. Add any categories to block below the tag list in settings.
+3. Visit Twitch — matching stream cards are hidden automatically.
+4. Choose **Ignore** or **Ban (local)** for each tag or category in settings, or right-click a tag directly on Twitch.
+5. Use **Export JSON** / **Import JSON** on the bans page to back up or move your lists.
 
 ## Project Structure
 

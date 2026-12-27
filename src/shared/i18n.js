@@ -24,6 +24,7 @@
       content: {
         hiddenNoticeMessage: 'Стрім каналу «{channel}» приховано через тег «{tag}».',
         hiddenChannelBanMessage: 'Стрім каналу «{channel}» приховано через локальний бан каналу.',
+        hiddenCategoryMessage: 'Стрім каналу «{channel}» приховано, бо він транслює категорію «{category}».',
         hiddenNoticeHelp: 'Автоматичне натискання «Нецікаво» для цього типу вимкнене, тому Twitch не замінює прихований стрім новою рекомендацією. Щоб отримувати нові рекомендації, увімкніть автоматичне натискання та відповідний тип («ігнор» або «бан») у налаштуваннях.',
         hiddenNoticeHelpActive: 'Автоматичне натискання «Нецікаво» для цього типу увімкнене — розширення просить Twitch замінити картку новою рекомендацією. Якщо хочете переглянути цей стрім, натисніть кнопку нижче.',
         restoreStream: 'Показати стрім',
@@ -57,7 +58,11 @@
         partialOn: 'Частковий збіг увімкнено: тег шукається всередині слів',
         partialOff: 'Лише точний збіг. Натисніть, щоб шукати і всередині слів',
         partialShort: 'Короткий тег: часткові збіги можуть спрацьовувати часто',
-        removeTitle: 'Видалити тег'
+        removeTitle: 'Видалити тег',
+        blockedCategoriesHeading: 'Заблоковані категорії',
+        categoryPlaceholder: 'Нова категорія або гра (наприклад, Warframe)',
+        categoryModeTitle: 'Дія для цієї категорії',
+        removeCategoryTitle: 'Видалити категорію'
       },
       tag: {
         pageTitle: 'Заблоковані канали за тегом',
@@ -111,7 +116,9 @@
         tagActionIgnore: 'додано до ігнору',
         tagSaved: 'Тег «{label}» {action}.',
         autoIgnored: '«{channel}» приховано за тегом «{tag}»',
+        autoIgnoredCategory: '«{channel}» приховано через категорію «{category}»',
         autoBanned: '«{channel}» заблоковано локально за тегом «{tag}»',
+        autoBannedCategory: '«{channel}» заблоковано локально через категорію «{category}»',
         autoBannedChannel: '«{channel}» заблоковано (бан каналу)',
         autoMore: 'Ще {count} автоматичних блоків',
         channelNotFound: 'Канал не знайдено — натисніть ПКМ по картці стріму або посиланню на канал.',
@@ -131,6 +138,7 @@
       content: {
         hiddenNoticeMessage: 'The stream from channel “{channel}” was hidden because of the “{tag}” tag.',
         hiddenChannelBanMessage: 'The stream from channel “{channel}” was hidden because the channel is locally banned.',
+        hiddenCategoryMessage: 'The stream from channel “{channel}” was hidden because it is in the “{category}” category.',
         hiddenNoticeHelp: 'Automatically clicking “Not interested” is disabled for this type, so Twitch will not replace the hidden stream with a new recommendation. To get new recommendations, enable automatic clicking and the matching type (“ignore” or “ban”) in settings.',
         hiddenNoticeHelpActive: 'Automatically clicking “Not interested” is enabled for this type, so the extension is asking Twitch to replace the card with a new recommendation. Click the button below if you want to view this stream.',
         restoreStream: 'Show stream',
@@ -164,7 +172,11 @@
         partialOn: 'Partial match on: the tag is found inside words',
         partialOff: 'Exact match only. Click to also match inside words',
         partialShort: 'Short tag: partial matches may trigger often',
-        removeTitle: 'Remove tag'
+        removeTitle: 'Remove tag',
+        blockedCategoriesHeading: 'Blocked categories',
+        categoryPlaceholder: 'New category or game (e.g. Warframe)',
+        categoryModeTitle: 'Action for this category',
+        removeCategoryTitle: 'Remove category'
       },
       tag: {
         pageTitle: 'Blocked channels by tag',
@@ -218,7 +230,9 @@
         tagActionIgnore: 'added to ignore list',
         tagSaved: 'Tag "{label}" {action}.',
         autoIgnored: '«{channel}» hidden by tag “{tag}”',
+        autoIgnoredCategory: '«{channel}» hidden because of category “{category}”',
         autoBanned: '«{channel}» banned locally by tag “{tag}”',
+        autoBannedCategory: '«{channel}» banned locally because of category “{category}”',
         autoBannedChannel: '«{channel}» banned (channel ban)',
         autoMore: '{count} more automatic blocks',
         channelNotFound: 'Channel not found — right-click a stream card or channel link.',
@@ -238,6 +252,7 @@
       content: {
         hiddenNoticeMessage: 'Der Stream des Kanals „{channel}“ wurde wegen des Tags „{tag}“ ausgeblendet.',
         hiddenChannelBanMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil der Kanal lokal gesperrt ist.',
+        hiddenCategoryMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil er in der Kategorie „{category}“ läuft.',
         hiddenNoticeHelp: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ deaktiviert, daher ersetzt Twitch den ausgeblendeten Stream nicht durch eine neue Empfehlung. Um neue Empfehlungen zu erhalten, aktivieren Sie in den Einstellungen das automatische Klicken und den entsprechenden Typ („Ignorieren“ oder „Sperren“).',
         hiddenNoticeHelpActive: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ aktiviert – die Erweiterung bittet Twitch, die Karte durch eine neue Empfehlung zu ersetzen. Wenn Sie diesen Stream ansehen möchten, klicken Sie auf die Schaltfläche unten.',
         restoreStream: 'Stream anzeigen',
@@ -271,7 +286,11 @@
         partialOn: 'Teiltreffer an: Tag wird innerhalb von Wörtern gefunden',
         partialOff: 'Nur exakter Treffer. Klicken, um auch innerhalb von Wörtern zu suchen',
         partialShort: 'Kurzer Tag: Teiltreffer können oft auslösen',
-        removeTitle: 'Tag entfernen'
+        removeTitle: 'Tag entfernen',
+        blockedCategoriesHeading: 'Blockierte Kategorien',
+        categoryPlaceholder: 'Neue Kategorie oder Spiel (z. B. Warframe)',
+        categoryModeTitle: 'Aktion für diese Kategorie',
+        removeCategoryTitle: 'Kategorie entfernen'
       },
       tag: {
         pageTitle: 'Blockierte Kanäle nach Tag',
@@ -325,7 +344,9 @@
         tagActionIgnore: 'zur Ignorierliste hinzugefügt',
         tagSaved: 'Tag „{label}“ {action}.',
         autoIgnored: '«{channel}» durch Tag „{tag}“ ausgeblendet',
+        autoIgnoredCategory: '«{channel}» wegen der Kategorie „{category}“ ausgeblendet',
         autoBanned: '«{channel}» lokal durch Tag „{tag}“ gesperrt',
+        autoBannedCategory: '«{channel}» wegen der Kategorie „{category}“ lokal gesperrt',
         autoBannedChannel: '«{channel}» gesperrt (Kanalsperre)',
         autoMore: 'Noch {count} automatische Blockierungen',
         channelNotFound: 'Kanal nicht gefunden — Rechtsklick auf eine Stream-Karte oder einen Kanallink.',
@@ -345,6 +366,7 @@
       content: {
         hiddenNoticeMessage: 'Stream kanału „{channel}” został ukryty z powodu tagu „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanału „{channel}” został ukryty z powodu lokalnej blokady kanału.',
+        hiddenCategoryMessage: 'Stream kanału „{channel}” został ukryty, ponieważ nadaje w kategorii „{category}”.',
         hiddenNoticeHelp: 'Automatyczne klikanie „Nie interesuje mnie” jest wyłączone dla tego typu, więc Twitch nie zastąpi ukrytego streamu nową rekomendacją. Aby otrzymywać nowe rekomendacje, włącz automatyczne klikanie i odpowiedni typ („ignorowanie” lub „ban”) w ustawieniach.',
         hiddenNoticeHelpActive: 'Automatyczne klikanie „Nie interesuje mnie” jest włączone dla tego typu — rozszerzenie prosi Twitcha o zastąpienie karty nową rekomendacją. Jeśli chcesz obejrzeć ten stream, kliknij przycisk poniżej.',
         restoreStream: 'Pokaż stream',
@@ -378,7 +400,11 @@
         partialOn: 'Dopasowanie częściowe włączone: tag szukany wewnątrz słów',
         partialOff: 'Tylko dokładne dopasowanie. Kliknij, aby szukać także wewnątrz słów',
         partialShort: 'Krótki tag: dopasowania częściowe mogą często się uruchamiać',
-        removeTitle: 'Usuń tag'
+        removeTitle: 'Usuń tag',
+        blockedCategoriesHeading: 'Zablokowane kategorie',
+        categoryPlaceholder: 'Nowa kategoria lub gra (np. Warframe)',
+        categoryModeTitle: 'Działanie dla tej kategorii',
+        removeCategoryTitle: 'Usuń kategorię'
       },
       tag: {
         pageTitle: 'Zablokowane kanały według tagu',
@@ -432,7 +458,9 @@
         tagActionIgnore: 'dodano do ignorowanych',
         tagSaved: 'Tag „{label}” {action}.',
         autoIgnored: '«{channel}» ukryto przez tag „{tag}”',
+        autoIgnoredCategory: '«{channel}» ukryto z powodu kategorii „{category}”',
         autoBanned: '«{channel}» zablokowano lokalnie przez tag „{tag}”',
+        autoBannedCategory: '«{channel}» zablokowano lokalnie z powodu kategorii „{category}”',
         autoBannedChannel: '«{channel}» zablokowano (blokada kanału)',
         autoMore: 'Jeszcze {count} automatycznych blokad',
         channelNotFound: 'Nie znaleziono kanału — kliknij PPM na kartę streamu lub link do kanału.',
@@ -452,6 +480,7 @@
       content: {
         hiddenNoticeMessage: 'Kanalo „{channel}“ srautas paslėptas dėl žymos „{tag}“.',
         hiddenChannelBanMessage: 'Kanalo „{channel}“ srautas paslėptas, nes kanalas užblokuotas vietoje.',
+        hiddenCategoryMessage: 'Kanalo „{channel}“ srautas paslėptas, nes jis transliuoja kategoriją „{category}“.',
         hiddenNoticeHelp: 'Automatinis „Nedomina“ spustelėjimas šiam tipui išjungtas, todėl Twitch nepakeis paslėpto srauto nauja rekomendacija. Norėdami gauti naujų rekomendacijų, nustatymuose įjunkite automatinį spustelėjimą ir atitinkamą tipą („ignoruoti“ arba „blokuoti“).',
         hiddenNoticeHelpActive: 'Automatinis „Nedomina“ spustelėjimas šiam tipui įjungtas — plėtinys prašo Twitch pakeisti kortelę nauja rekomendacija. Jei norite žiūrėti šį srautą, spustelėkite žemiau esantį mygtuką.',
         restoreStream: 'Rodyti srautą',
@@ -485,7 +514,11 @@
         partialOn: 'Dalinis atitikimas įjungtas: žyma ieškoma žodžių viduje',
         partialOff: 'Tik tikslus atitikimas. Spustelėkite, kad ieškotų ir žodžių viduje',
         partialShort: 'Trumpa žyma: dalinis atitikimas gali dažnai suveikti',
-        removeTitle: 'Pašalinti žymę'
+        removeTitle: 'Pašalinti žymę',
+        blockedCategoriesHeading: 'Užblokuotos kategorijos',
+        categoryPlaceholder: 'Nauja kategorija arba žaidimas (pvz., Warframe)',
+        categoryModeTitle: 'Veiksmas šiai kategorijai',
+        removeCategoryTitle: 'Pašalinti kategoriją'
       },
       tag: {
         pageTitle: 'Užblokuoti kanalai pagal žymę',
@@ -539,7 +572,9 @@
         tagActionIgnore: 'pridėta prie ignoruojamų',
         tagSaved: 'Žymė „{label}“ {action}.',
         autoIgnored: '«{channel}» paslėptas pagal žymą „{tag}”',
+        autoIgnoredCategory: '«{channel}» paslėptas dėl kategorijos „{category}”',
         autoBanned: '«{channel}» vietoje užblokuotas pagal žymą „{tag}”',
+        autoBannedCategory: '«{channel}» vietoje užblokuotas dėl kategorijos „{category}”',
         autoBannedChannel: '«{channel}» užblokuotas (kanalo blokavimas)',
         autoMore: 'Dar {count} automatinių blokavimų',
         channelNotFound: 'Kanalas nerastas — spustelėkite dešiniuoju mygtuku srauto kortelę arba kanalo nuorodą.',
@@ -559,6 +594,7 @@
       content: {
         hiddenNoticeMessage: 'Kanāla „{channel}” straume ir paslēpta birkas „{tag}” dēļ.',
         hiddenChannelBanMessage: 'Kanāla „{channel}” straume ir paslēpta, jo kanāls ir lokāli bloķēts.',
+        hiddenCategoryMessage: 'Kanāla „{channel}” straume ir paslēpta, jo tas raida kategorijā „{category}”.',
         hiddenNoticeHelp: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir izslēgta, tāpēc Twitch neaizstās paslēpto straumi ar jaunu ieteikumu. Lai saņemtu jaunus ieteikumus, iestatījumos ieslēdziet automātisko nospiešanu un atbilstošo veidu („ignorēt” vai „bloķēt”).',
         hiddenNoticeHelpActive: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir ieslēgta — paplašinājums lūdz Twitch aizstāt kartīti ar jaunu ieteikumu. Ja vēlaties skatīties šo straumi, nospiediet tālāk redzamo pogu.',
         restoreStream: 'Rādīt straumi',
@@ -592,7 +628,11 @@
         partialOn: 'Daļēja atbilstība ieslēgta: tags meklēts vārdu iekšpusē',
         partialOff: 'Tikai precīza atbilstība. Noklikšķiniet, lai meklētu arī vārdu iekšpusē',
         partialShort: 'Īss tags: daļējas atbilstības var bieži aktivizēties',
-        removeTitle: 'Noņemt birku'
+        removeTitle: 'Noņemt birku',
+        blockedCategoriesHeading: 'Bloķētās kategorijas',
+        categoryPlaceholder: 'Jauna kategorija vai spēle (piemēram, Warframe)',
+        categoryModeTitle: 'Darbība šai kategorijai',
+        removeCategoryTitle: 'Noņemt kategoriju'
       },
       tag: {
         pageTitle: 'Bloķētie kanāli pēc birkas',
@@ -646,7 +686,9 @@
         tagActionIgnore: 'pievienota ignorējamo sarakstam',
         tagSaved: 'Birka „{label}“ {action}.',
         autoIgnored: '«{channel}» paslēpts pēc tagu „{tag}”',
+        autoIgnoredCategory: '«{channel}» paslēpts kategorijas „{category}” dēļ',
         autoBanned: '«{channel}» lokāli bloķēts pēc tagu „{tag}”',
+        autoBannedCategory: '«{channel}» lokāli bloķēts kategorijas „{category}” dēļ',
         autoBannedChannel: '«{channel}» bloķēts (kanāla bloķējums)',
         autoMore: 'Vēl {count} automātiski bloķējumi',
         channelNotFound: 'Kanāls nav atrasts — ar peles labo pogu noklikšķiniet uz straumes kartītes vai kanāla saites.',
@@ -666,6 +708,7 @@
       content: {
         hiddenNoticeMessage: 'Kanali „{channel}” voog peideti sildi „{tag}” tõttu.',
         hiddenChannelBanMessage: 'Kanali „{channel}” voog peideti, sest kanal on kohalikult blokeeritud.',
+        hiddenCategoryMessage: 'Kanali „{channel}” voog peideti, sest see voogedastab kategooriat „{category}”.',
         hiddenNoticeHelp: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul välja lülitatud, seega Twitch ei asenda peidetud voogu uue soovitusega. Uute soovituste saamiseks lülita seadetes sisse automaatne klõpsamine ja vastav tüüp („ignoreeri” või „blokeeri”).',
         hiddenNoticeHelpActive: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul sisse lülitatud — laiendus palub Twitchil asendada kaardi uue soovitusega. Kui soovid seda voogu vaadata, klõpsa allolevat nuppu.',
         restoreStream: 'Näita voogu',
@@ -699,7 +742,11 @@
         partialOn: 'Osaline vaste sisse lülitatud: silt otsitakse sõnade seest',
         partialOff: 'Ainult täpne vaste. Klõpsa, et otsida ka sõnade seest',
         partialShort: 'Lühike silt: osalised vasted võivad sageli käivituda',
-        removeTitle: 'Eemalda silt'
+        removeTitle: 'Eemalda silt',
+        blockedCategoriesHeading: 'Blokeeritud kategooriad',
+        categoryPlaceholder: 'Uus kategooria või mäng (nt Warframe)',
+        categoryModeTitle: 'Selle kategooria toiming',
+        removeCategoryTitle: 'Eemalda kategooria'
       },
       tag: {
         pageTitle: 'Blokeeritud kanalid sildi järgi',
@@ -753,7 +800,9 @@
         tagActionIgnore: 'lisatud eiramisloendisse',
         tagSaved: 'Silt „{label}“ {action}.',
         autoIgnored: '«{channel}» peidetud sildi „{tag}” järgi',
+        autoIgnoredCategory: '«{channel}» peidetud kategooria „{category}” tõttu',
         autoBanned: '«{channel}» kohalikult blokeeritud sildi „{tag}” järgi',
+        autoBannedCategory: '«{channel}» kohalikult blokeeritud kategooria „{category}” tõttu',
         autoBannedChannel: '«{channel}» blokeeritud (kanali blokeering)',
         autoMore: 'Veel {count} automaatset blokeeringut',
         channelNotFound: 'Kanalit ei leitud — tee striimikaardil või kanalilingil paremklõps.',
@@ -773,6 +822,7 @@
       content: {
         hiddenNoticeMessage: 'Strømmen fra kanalen «{channel}» ble skjult på grunn av taggen «{tag}».',
         hiddenChannelBanMessage: 'Strømmen fra kanalen «{channel}» ble skjult fordi kanalen er lokalt blokkert.',
+        hiddenCategoryMessage: 'Strømmen fra kanalen «{channel}» ble skjult fordi den strømmer i kategorien «{category}».',
         hiddenNoticeHelp: 'Automatisk klikking på «Ikke interessert» er slått av for denne typen, så Twitch erstatter ikke den skjulte strømmen med en ny anbefaling. For å få nye anbefalinger kan du slå på automatisk klikking og den aktuelle typen («ignorer» eller «blokker») i innstillingene.',
         hiddenNoticeHelpActive: 'Automatisk klikking på «Ikke interessert» er slått på for denne typen — utvidelsen ber Twitch erstatte kortet med en ny anbefaling. Klikk på knappen nedenfor hvis du vil se denne strømmen.',
         restoreStream: 'Vis strømmen',
@@ -806,7 +856,11 @@
         partialOn: 'Delvis treff på: taggen finnes inne i ord',
         partialOff: 'Kun eksakt treff. Klikk for å søke også inne i ord',
         partialShort: 'Kort tagg: delvise treff kan utløses ofte',
-        removeTitle: 'Fjern tagg'
+        removeTitle: 'Fjern tagg',
+        blockedCategoriesHeading: 'Blokkerte kategorier',
+        categoryPlaceholder: 'Ny kategori eller spill (f.eks. Warframe)',
+        categoryModeTitle: 'Handling for denne kategorien',
+        removeCategoryTitle: 'Fjern kategori'
       },
       tag: {
         pageTitle: 'Blokkerte kanaler etter tagg',
@@ -860,7 +914,9 @@
         tagActionIgnore: 'lagt til i ignoreringslisten',
         tagSaved: 'Taggen «{label}» {action}.',
         autoIgnored: '«{channel}» skjult etter taggen «{tag}»',
+        autoIgnoredCategory: '«{channel}» skjult på grunn av kategorien «{category}»',
         autoBanned: '«{channel}» blokkert lokalt etter taggen «{tag}»',
+        autoBannedCategory: '«{channel}» blokkert lokalt på grunn av kategorien «{category}»',
         autoBannedChannel: '«{channel}» blokkert (kanalblokkering)',
         autoMore: '{count} flere automatiske blokkeringer',
         channelNotFound: 'Fant ingen kanal — høyreklikk på et strømmekort eller en kanallenke.',
@@ -880,6 +936,7 @@
       content: {
         hiddenNoticeMessage: 'Streamen från kanalen ”{channel}” doldes på grund av taggen ”{tag}”.',
         hiddenChannelBanMessage: 'Streamen från kanalen ”{channel}” doldes eftersom kanalen är lokalt blockerad.',
+        hiddenCategoryMessage: 'Streamen från kanalen ”{channel}” doldes eftersom den sänder i kategorin ”{category}”.',
         hiddenNoticeHelp: 'Automatiskt klick på ”Inte intresserad” är avstängt för den här typen, så Twitch ersätter inte den dolda streamen med en ny rekommendation. Aktivera automatiskt klick och motsvarande typ (”ignorera” eller ”blockera”) i inställningarna för att få nya rekommendationer.',
         hiddenNoticeHelpActive: 'Automatiskt klick på ”Inte intresserad” är aktiverat för den här typen — tillägget ber Twitch att ersätta kortet med en ny rekommendation. Klicka på knappen nedan om du vill se den här streamen.',
         restoreStream: 'Visa streamen',
@@ -913,7 +970,11 @@
         partialOn: 'Delmatchning på: taggen hittas inuti ord',
         partialOff: 'Endast exakt matchning. Klicka för att matcha även inuti ord',
         partialShort: 'Kort tagg: delmatchningar kan utlösas ofta',
-        removeTitle: 'Ta bort tagg'
+        removeTitle: 'Ta bort tagg',
+        blockedCategoriesHeading: 'Blockerade kategorier',
+        categoryPlaceholder: 'Ny kategori eller spel (t.ex. Warframe)',
+        categoryModeTitle: 'Åtgärd för den här kategorin',
+        removeCategoryTitle: 'Ta bort kategori'
       },
       tag: {
         pageTitle: 'Blockerade kanaler efter tagg',
@@ -967,7 +1028,9 @@
         tagActionIgnore: 'tillagd i ignoreringslistan',
         tagSaved: 'Taggen ”{label}” {action}.',
         autoIgnored: '«{channel}» dold efter taggen «{tag}»',
+        autoIgnoredCategory: '«{channel}» dold på grund av kategorin «{category}»',
         autoBanned: '«{channel}» blockerad lokalt efter taggen «{tag}»',
+        autoBannedCategory: '«{channel}» blockerad lokalt på grund av kategorin «{category}»',
         autoBannedChannel: '«{channel}» blockerad (kanalblockering)',
         autoMore: '{count} fler automatiska blockeringar',
         channelNotFound: 'Kanalen hittades inte — högerklicka på ett streamkort eller en kanallänk.',
@@ -987,6 +1050,7 @@
       content: {
         hiddenNoticeMessage: 'Kanavan ”{channel}” striimi piilotettiin tagin ”{tag}” vuoksi.',
         hiddenChannelBanMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska kanava on estetty paikallisesti.',
+        hiddenCategoryMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska se lähettää kategoriassa ”{category}”.',
         hiddenNoticeHelp: 'Automaattinen ”Ei kiinnosta” -klikkaus ei ole käytössä tälle tyypille, joten Twitch ei korvaa piilotettua striimiä uudella suosituksella. Ota asetuksista käyttöön automaattinen klikkaus ja vastaava tyyppi (”ohita” tai ”estä”), jos haluat uusia suosituksia.',
         hiddenNoticeHelpActive: 'Automaattinen ”Ei kiinnosta” -klikkaus on käytössä tälle tyypille — laajennus pyytää Twitchiä korvaamaan kortin uudella suosituksella. Napsauta alla olevaa painiketta, jos haluat katsoa tämän striimin.',
         restoreStream: 'Näytä striimi',
@@ -1020,7 +1084,11 @@
         partialOn: 'Osittainen osuma päällä: tagi haetaan sanojen sisältä',
         partialOff: 'Vain tarkka osuma. Napsauta, jos haluat hakea myös sanojen sisältä',
         partialShort: 'Lyhyt tagi: osittaiset osumat voivat laueta usein',
-        removeTitle: 'Poista tunniste'
+        removeTitle: 'Poista tunniste',
+        blockedCategoriesHeading: 'Estetyt kategoriat',
+        categoryPlaceholder: 'Uusi kategoria tai peli (esim. Warframe)',
+        categoryModeTitle: 'Tämän kategorian toiminto',
+        removeCategoryTitle: 'Poista kategoria'
       },
       tag: {
         pageTitle: 'Estetyt kanavat tunnisteen mukaan',
@@ -1074,7 +1142,9 @@
         tagActionIgnore: 'lisätty ohituslistalle',
         tagSaved: 'Tunniste ”{label}” {action}.',
         autoIgnored: '«{channel}» piilotettu tagin «{tag}» perusteella',
+        autoIgnoredCategory: '«{channel}» piilotettu kategorian «{category}» vuoksi',
         autoBanned: '«{channel}» estetty paikallisesti tagin «{tag}» perusteella',
+        autoBannedCategory: '«{channel}» estetty paikallisesti kategorian «{category}» vuoksi',
         autoBannedChannel: '«{channel}» estetty (kanavan esto)',
         autoMore: '{count} automaattista estoa lisää',
         channelNotFound: 'Kanavaa ei löytynyt — napsauta lähetyskorttia tai kanavalinkkiä hiiren oikealla.',
@@ -1094,6 +1164,7 @@
       content: {
         hiddenNoticeMessage: 'De stream van kanaal “{channel}” is verborgen vanwege de tag “{tag}”.',
         hiddenChannelBanMessage: 'De stream van kanaal “{channel}” is verborgen omdat het kanaal lokaal is geblokkeerd.',
+        hiddenCategoryMessage: 'De stream van kanaal “{channel}” is verborgen omdat deze in de categorie “{category}” streamt.',
         hiddenNoticeHelp: 'Automatisch klikken op “Niet interessant” is uitgeschakeld voor dit type, dus Twitch vervangt de verborgen stream niet door een nieuwe aanbeveling. Schakel automatisch klikken en het bijbehorende type (“negeren” of “blokkeren”) in de instellingen in om nieuwe aanbevelingen te krijgen.',
         hiddenNoticeHelpActive: 'Automatisch klikken op “Niet interessant” is ingeschakeld voor dit type — de extensie vraagt Twitch om de kaart te vervangen door een nieuwe aanbeveling. Klik op de knop hieronder als je deze stream wilt bekijken.',
         restoreStream: 'Stream tonen',
@@ -1127,7 +1198,11 @@
         partialOn: 'Gedeeltelijke overeenkomst aan: tag wordt binnen woorden gezocht',
         partialOff: 'Alleen exacte overeenkomst. Klik om ook binnen woorden te zoeken',
         partialShort: 'Korte tag: gedeeltelijke overeenkomsten kunnen vaak optreden',
-        removeTitle: 'Tag verwijderen'
+        removeTitle: 'Tag verwijderen',
+        blockedCategoriesHeading: 'Geblokkeerde categorieën',
+        categoryPlaceholder: 'Nieuwe categorie of game (bijv. Warframe)',
+        categoryModeTitle: 'Actie voor deze categorie',
+        removeCategoryTitle: 'Categorie verwijderen'
       },
       tag: {
         pageTitle: 'Geblokkeerde kanalen per tag',
@@ -1181,7 +1256,9 @@
         tagActionIgnore: 'toegevoegd aan negeerlijst',
         tagSaved: 'Tag "{label}" {action}.',
         autoIgnored: '«{channel}» verborgen door tag “{tag}”',
+        autoIgnoredCategory: '«{channel}» verborgen vanwege categorie “{category}”',
         autoBanned: '«{channel}» lokaal geblokkeerd door tag “{tag}”',
+        autoBannedCategory: '«{channel}» lokaal geblokkeerd vanwege categorie “{category}”',
         autoBannedChannel: '«{channel}» geblokkeerd (kanaalblokkade)',
         autoMore: 'Nog {count} automatische blokkades',
         channelNotFound: 'Kanaal niet gevonden — klik met rechts op een streamkaart of kanaallink.',
@@ -1201,6 +1278,7 @@
       content: {
         hiddenNoticeMessage: 'Le stream de la chaîne « {channel} » a été masqué à cause du tag « {tag} ».',
         hiddenChannelBanMessage: 'Le stream de la chaîne « {channel} » a été masqué, car la chaîne est bannie localement.',
+        hiddenCategoryMessage: 'Le stream de la chaîne « {channel} » a été masqué, car il diffuse dans la catégorie « {category} ».',
         hiddenNoticeHelp: 'Le clic automatique sur « Pas intéressé » est désactivé pour ce type : Twitch ne remplacera donc pas le stream masqué par une nouvelle recommandation. Pour recevoir de nouvelles recommandations, activez le clic automatique et le type correspondant (« ignorer » ou « bannir ») dans les paramètres.',
         hiddenNoticeHelpActive: 'Le clic automatique sur « Pas intéressé » est activé pour ce type — l’extension demande à Twitch de remplacer la carte par une nouvelle recommandation. Cliquez sur le bouton ci-dessous pour regarder ce stream.',
         restoreStream: 'Afficher le stream',
@@ -1234,7 +1312,11 @@
         partialOn: 'Correspondance partielle activée : le tag est recherché dans les mots',
         partialOff: 'Correspondance exacte uniquement. Cliquez pour chercher aussi dans les mots',
         partialShort: 'Tag court : les correspondances partielles peuvent se déclencher souvent',
-        removeTitle: 'Supprimer le tag'
+        removeTitle: 'Supprimer le tag',
+        blockedCategoriesHeading: 'Catégories bloquées',
+        categoryPlaceholder: 'Nouvelle catégorie ou jeu (ex. Warframe)',
+        categoryModeTitle: 'Action pour cette catégorie',
+        removeCategoryTitle: 'Supprimer la catégorie'
       },
       tag: {
         pageTitle: 'Chaînes bloquées par tag',
@@ -1288,7 +1370,9 @@
         tagActionIgnore: 'ajouté à la liste des ignorés',
         tagSaved: 'Tag « {label} » {action}.',
         autoIgnored: '« {channel} » masqué par le tag « {tag} »',
+        autoIgnoredCategory: '« {channel} » masqué à cause de la catégorie « {category} »',
         autoBanned: '« {channel} » bloqué localement par le tag « {tag} »',
+        autoBannedCategory: '« {channel} » bloqué localement à cause de la catégorie « {category} »',
         autoBannedChannel: '« {channel} » bloqué (blocage de la chaîne)',
         autoMore: '{count} autres blocages automatiques',
         channelNotFound: 'Chaîne introuvable — faites un clic droit sur une carte de stream ou un lien de chaîne.',
@@ -1308,6 +1392,7 @@
       content: {
         hiddenNoticeMessage: 'Stream kanála „{channel}” bol skrytý pre značku „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanála „{channel}” bol skrytý, pretože kanál je lokálne zablokovaný.',
+        hiddenCategoryMessage: 'Stream kanála „{channel}” bol skrytý, pretože vysiela v kategórii „{category}”.',
         hiddenNoticeHelp: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ vypnuté, takže Twitch nenahradí skrytý stream novým odporúčaním. Ak chcete nové odporúčania, v nastaveniach zapnite automatické kliknutie a príslušný typ („ignorovať” alebo „zablokovať”).',
         hiddenNoticeHelpActive: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ zapnuté — rozšírenie žiada Twitch, aby kartu nahradil novým odporúčaním. Ak chcete tento stream sledovať, kliknite na tlačidlo nižšie.',
         restoreStream: 'Zobraziť stream',
@@ -1341,7 +1426,11 @@
         partialOn: 'Čiastočná zhoda zapnutá: značka sa hľadá vo vnútri slov',
         partialOff: 'Iba presná zhoda. Kliknutím hľadať aj vo vnútri slov',
         partialShort: 'Krátka značka: čiastočné zhody môžu často spúšťať',
-        removeTitle: 'Odstrániť značku'
+        removeTitle: 'Odstrániť značku',
+        blockedCategoriesHeading: 'Blokované kategórie',
+        categoryPlaceholder: 'Nová kategória alebo hra (napr. Warframe)',
+        categoryModeTitle: 'Akcia pre túto kategóriu',
+        removeCategoryTitle: 'Odstrániť kategóriu'
       },
       tag: {
         pageTitle: 'Zablokované kanály podľa značky',
@@ -1395,7 +1484,9 @@
         tagActionIgnore: 'pridaná medzi ignorované',
         tagSaved: 'Značka „{label}“ {action}.',
         autoIgnored: '«{channel}» skryté podľa značky „{tag}“',
+        autoIgnoredCategory: '«{channel}» skryté kvôli kategórii „{category}“',
         autoBanned: '«{channel}» lokálne zablokované podľa značky „{tag}“',
+        autoBannedCategory: '«{channel}» lokálne zablokované kvôli kategórii „{category}“',
         autoBannedChannel: '«{channel}» zablokované (blokovanie kanála)',
         autoMore: 'Ešte {count} automatických blokovaní',
         channelNotFound: 'Kanál sa nenašiel — kliknite pravým tlačidlom na kartu streamu alebo odkaz na kanál.',
@@ -1415,6 +1506,7 @@
       content: {
         hiddenNoticeMessage: 'Stream kanálu „{channel}” byl skryt kvůli štítku „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanálu „{channel}” byl skryt, protože je kanál lokálně zablokován.',
+        hiddenCategoryMessage: 'Stream kanálu „{channel}” byl skryt, protože vysílá v kategorii „{category}”.',
         hiddenNoticeHelp: 'Automatické klikání na „Nezajímá mě” je pro tento typ vypnuté, takže Twitch skrytý stream nenahradí novým doporučením. Pokud chcete nová doporučení, zapněte v nastavení automatické klikání a příslušný typ („ignorovat” nebo „blokovat”).',
         hiddenNoticeHelpActive: 'Automatické klikání na „Nezajímá mě” je pro tento typ zapnuté — rozšíření žádá Twitch, aby kartu nahradil novým doporučením. Pokud chcete tento stream sledovat, klikněte na tlačítko níže.',
         restoreStream: 'Zobrazit stream',
@@ -1448,7 +1540,11 @@
         partialOn: 'Částečná shoda zapnuta: štítek se hledá uvnitř slov',
         partialOff: 'Pouze přesná shoda. Kliknutím hledat i uvnitř slov',
         partialShort: 'Krátký štítek: částečné shody mohou často spouštět',
-        removeTitle: 'Odebrat štítek'
+        removeTitle: 'Odebrat štítek',
+        blockedCategoriesHeading: 'Blokované kategorie',
+        categoryPlaceholder: 'Nová kategorie nebo hra (např. Warframe)',
+        categoryModeTitle: 'Akce pro tuto kategorii',
+        removeCategoryTitle: 'Odebrat kategorii'
       },
       tag: {
         pageTitle: 'Zablokované kanály podle štítku',
@@ -1502,7 +1598,9 @@
         tagActionIgnore: 'přidán mezi ignorované',
         tagSaved: 'Štítek „{label}“ {action}.',
         autoIgnored: '«{channel}» skryto podle štítku „{tag}“',
+        autoIgnoredCategory: '«{channel}» skryto kvůli kategorii „{category}“',
         autoBanned: '«{channel}» lokálně zablokováno podle štítku „{tag}“',
+        autoBannedCategory: '«{channel}» lokálně zablokováno kvůli kategorii „{category}“',
         autoBannedChannel: '«{channel}» zablokováno (blokace kanálu)',
         autoMore: 'Ještě {count} automatických blokací',
         channelNotFound: 'Kanál nenalezen — klikněte pravým tlačítkem na kartu streamu nebo odkaz na kanál.',
@@ -1522,6 +1620,7 @@
       content: {
         hiddenNoticeMessage: 'A(z) „{channel}” csatorna közvetítése a(z) „{tag}” címke miatt rejtve van.',
         hiddenChannelBanMessage: 'A(z) „{channel}” csatorna közvetítése helyi csatornatiltás miatt rejtve van.',
+        hiddenCategoryMessage: 'A(z) „{channel}” csatorna közvetítése rejtve van, mert a(z) „{category}” kategóriában streamel.',
         hiddenNoticeHelp: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál ki van kapcsolva, ezért a Twitch nem cseréli le a rejtett közvetítést új ajánlásra. Új ajánlásokhoz kapcsold be a beállításokban az automatikus kattintást és a megfelelő típust („figyelmen kívül hagyás” vagy „tiltás”).',
         hiddenNoticeHelpActive: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál be van kapcsolva — a bővítmény arra kéri a Twitchet, hogy cserélje le a kártyát egy új ajánlásra. Kattints az alábbi gombra, ha meg szeretnéd nézni ezt a közvetítést.',
         restoreStream: 'Közvetítés megjelenítése',
@@ -1555,7 +1654,11 @@
         partialOn: 'Részleges egyezés bekapcsolva: a címke szavak belsejében is keresve van',
         partialOff: 'Csak pontos egyezés. Kattintás: keresés szavak belsejében is',
         partialShort: 'Rövid címke: a részleges egyezések gyakran aktiválhatók',
-        removeTitle: 'Címke eltávolítása'
+        removeTitle: 'Címke eltávolítása',
+        blockedCategoriesHeading: 'Letiltott kategóriák',
+        categoryPlaceholder: 'Új kategória vagy játék (pl. Warframe)',
+        categoryModeTitle: 'Művelet ehhez a kategóriához',
+        removeCategoryTitle: 'Kategória eltávolítása'
       },
       tag: {
         pageTitle: 'Letiltott csatornák címke szerint',
@@ -1609,7 +1712,9 @@
         tagActionIgnore: 'hozzáadva a mellőzöttekhez',
         tagSaved: 'A(z) „{label}” címke {action}.',
         autoIgnored: '«{channel}» elrejtve a(z) „{tag}” címke alapján',
+        autoIgnoredCategory: '«{channel}» elrejtve a(z) „{category}” kategória miatt',
         autoBanned: '«{channel}» helyileg letiltva a(z) „{tag}” címke alapján',
+        autoBannedCategory: '«{channel}» helyileg letiltva a(z) „{category}” kategória miatt',
         autoBannedChannel: '«{channel}» letiltva (csatornatiltás)',
         autoMore: 'Még {count} automatikus letiltás',
         channelNotFound: 'Csatorna nem található — kattints jobb gombbal egy stream kártyára vagy csatornalinkre.',
@@ -1629,6 +1734,7 @@
       content: {
         hiddenNoticeMessage: 'Streamul canalului „{channel}” a fost ascuns din cauza etichetei „{tag}”.',
         hiddenChannelBanMessage: 'Streamul canalului „{channel}” a fost ascuns deoarece canalul este blocat local.',
+        hiddenCategoryMessage: 'Streamul canalului „{channel}” a fost ascuns deoarece transmite în categoria „{category}”.',
         hiddenNoticeHelp: 'Apăsarea automată pe „Nu mă interesează” este dezactivată pentru acest tip, așa că Twitch nu va înlocui streamul ascuns cu o recomandare nouă. Pentru recomandări noi, activează apăsarea automată și tipul corespunzător („ignoră” sau „blochează”) din setări.',
         hiddenNoticeHelpActive: 'Apăsarea automată pe „Nu mă interesează” este activată pentru acest tip — extensia îi cere Twitch să înlocuiască cardul cu o recomandare nouă. Apasă butonul de mai jos dacă vrei să urmărești acest stream.',
         restoreStream: 'Afișează streamul',
@@ -1662,7 +1768,11 @@
         partialOn: 'Potrivire parțială activată: eticheta este căutată în interiorul cuvintelor',
         partialOff: 'Doar potrivire exactă. Apasă pentru a căuta și în interiorul cuvintelor',
         partialShort: 'Etichetă scurtă: potrivirile parțiale pot apărea des',
-        removeTitle: 'Elimină eticheta'
+        removeTitle: 'Elimină eticheta',
+        blockedCategoriesHeading: 'Categorii blocate',
+        categoryPlaceholder: 'Categorie sau joc nou (de ex. Warframe)',
+        categoryModeTitle: 'Acțiune pentru această categorie',
+        removeCategoryTitle: 'Elimină categoria'
       },
       tag: {
         pageTitle: 'Canale blocate după etichetă',
@@ -1716,7 +1826,9 @@
         tagActionIgnore: 'adăugată la ignorări',
         tagSaved: 'Eticheta „{label}” {action}.',
         autoIgnored: '«{channel}» ascuns după eticheta „{tag}”',
+        autoIgnoredCategory: '«{channel}» ascuns din cauza categoriei „{category}”',
         autoBanned: '«{channel}» blocat local după eticheta „{tag}”',
+        autoBannedCategory: '«{channel}» blocat local din cauza categoriei „{category}”',
         autoBannedChannel: '«{channel}» blocat (blocare canal)',
         autoMore: 'Încă {count} blocări automate',
         channelNotFound: 'Canalul nu a fost găsit — clic dreapta pe un card de stream sau link de canal.',
@@ -1736,6 +1848,7 @@
       content: {
         hiddenNoticeMessage: 'Стриймът от канала „{channel}“ е скрит заради етикета „{tag}“.',
         hiddenChannelBanMessage: 'Стриймът от канала „{channel}“ е скрит, защото каналът е блокиран локално.',
+        hiddenCategoryMessage: 'Стриймът от канала „{channel}“ е скрит, защото излъчва в категория „{category}“.',
         hiddenNoticeHelp: 'Автоматичното натискане на „Не ме интересува“ е изключено за този тип, затова Twitch няма да замени скрития стрийм с нова препоръка. За нови препоръки включете автоматичното натискане и съответния тип („игнорирай“ или „блокирай“) в настройките.',
         hiddenNoticeHelpActive: 'Автоматичното натискане на „Не ме интересува“ е включено за този тип — разширението моли Twitch да замени картата с нова препоръка. Натиснете бутона по-долу, ако искате да гледате този стрийм.',
         restoreStream: 'Покажи стрийма',
@@ -1769,7 +1882,11 @@
         partialOn: 'Частично съвпадение включено: етикетът се търси вътре в думи',
         partialOff: 'Само точно съвпадение. Натиснете, за да търсите и вътре в думи',
         partialShort: 'Кратък етикет: частичните съвпадения може често да се задействат',
-        removeTitle: 'Премахни етикет'
+        removeTitle: 'Премахни етикет',
+        blockedCategoriesHeading: 'Блокирани категории',
+        categoryPlaceholder: 'Нова категория или игра (напр. Warframe)',
+        categoryModeTitle: 'Действие за тази категория',
+        removeCategoryTitle: 'Премахни категорията'
       },
       tag: {
         pageTitle: 'Блокирани канали по етикет',
@@ -1823,7 +1940,9 @@
         tagActionIgnore: 'добавен към игнорираните',
         tagSaved: 'Етикетът „{label}“ е {action}.',
         autoIgnored: '«{channel}» скрит по етикет „{tag}“',
+        autoIgnoredCategory: '«{channel}» скрит заради категория „{category}“',
         autoBanned: '«{channel}» блокиран локално по етикет „{tag}“',
+        autoBannedCategory: '«{channel}» блокиран локално заради категория „{category}“',
         autoBannedChannel: '«{channel}» блокиран (блокиране на канал)',
         autoMore: 'Още {count} автоматични блокирания',
         channelNotFound: 'Каналът не е намерен — десен клик върху карта на стрийм или връзка към канал.',
@@ -1843,6 +1962,7 @@
       content: {
         hiddenNoticeMessage: 'Стрим канала „{channel}” је сакривен због ознаке „{tag}”.',
         hiddenChannelBanMessage: 'Стрим канала „{channel}” је сакривен јер је канал локално блокиран.',
+        hiddenCategoryMessage: 'Стрим канала „{channel}” је сакривен јер стримује у категорији „{category}”.',
         hiddenNoticeHelp: 'Аутоматско кликање на „Није ми занимљиво” је искључено за овај тип, па Twitch неће заменити скривени стрим новом препоруком. За нове препоруке укључите аутоматско кликање и одговарајући тип („игнориши” или „блокирај”) у подешавањима.',
         hiddenNoticeHelpActive: 'Аутоматско кликање на „Није ми занимљиво” је укључено за овај тип — проширење тражи од Twitch-а да замени картицу новом препоруком. Кликните на дугме испод ако желите да гледате овај стрим.',
         restoreStream: 'Прикажи стрим',
@@ -1876,7 +1996,11 @@
         partialOn: 'Delimično poklapanje uključeno: oznaka se traži unutar reči',
         partialOff: 'Samo tačno poklapanje. Kliknite da tražite i unutar reči',
         partialShort: 'Kratka oznaka: delimična poklapanja mogu često da se aktiviraju',
-        removeTitle: 'Уклони ознаку'
+        removeTitle: 'Уклони ознаку',
+        blockedCategoriesHeading: 'Блокиране категорије',
+        categoryPlaceholder: 'Нова категорија или игра (нпр. Warframe)',
+        categoryModeTitle: 'Радња за ову категорију',
+        removeCategoryTitle: 'Уклони категорију'
       },
       tag: {
         pageTitle: 'Блокирани канали по ознаци',
@@ -1930,7 +2054,9 @@
         tagActionIgnore: 'додата на листу игнорисаних',
         tagSaved: 'Ознака „{label}“ је {action}.',
         autoIgnored: '«{channel}» sakriven po oznaci „{tag}“',
+        autoIgnoredCategory: '«{channel}» sakriven zbog kategorije „{category}“',
         autoBanned: '«{channel}» lokalno blokiran po oznaci „{tag}“',
+        autoBannedCategory: '«{channel}» lokalno blokiran zbog kategorije „{category}“',
         autoBannedChannel: '«{channel}» blokiran (blokada kanala)',
         autoMore: 'Još {count} automatskih blokada',
         channelNotFound: 'Канал није пронађен — десни клик на картицу стрима или линк канала.',
@@ -1950,6 +2076,7 @@
       content: {
         hiddenNoticeMessage: 'El stream del canal «{channel}» se ocultó por la etiqueta «{tag}».',
         hiddenChannelBanMessage: 'El stream del canal «{channel}» se ocultó porque el canal está bloqueado localmente.',
+        hiddenCategoryMessage: 'El stream del canal «{channel}» se ocultó porque transmite en la categoría «{category}».',
         hiddenNoticeHelp: 'El clic automático en «No me interesa» está desactivado para este tipo, así que Twitch no sustituirá el stream oculto por una nueva recomendación. Para recibir nuevas recomendaciones, activa el clic automático y el tipo correspondiente («ignorar» o «bloquear») en los ajustes.',
         hiddenNoticeHelpActive: 'El clic automático en «No me interesa» está activado para este tipo: la extensión pide a Twitch que sustituya la tarjeta por una nueva recomendación. Haz clic en el botón de abajo si quieres ver este stream.',
         restoreStream: 'Mostrar stream',
@@ -1983,7 +2110,11 @@
         partialOn: 'Coincidencia parcial activada: la etiqueta se busca dentro de palabras',
         partialOff: 'Solo coincidencia exacta. Haz clic para buscar también dentro de palabras',
         partialShort: 'Etiqueta corta: las coincidencias parciales pueden activarse con frecuencia',
-        removeTitle: 'Eliminar etiqueta'
+        removeTitle: 'Eliminar etiqueta',
+        blockedCategoriesHeading: 'Categorías bloqueadas',
+        categoryPlaceholder: 'Nueva categoría o juego (p. ej., Warframe)',
+        categoryModeTitle: 'Acción para esta categoría',
+        removeCategoryTitle: 'Eliminar categoría'
       },
       tag: {
         pageTitle: 'Canales bloqueados por etiqueta',
@@ -2037,7 +2168,9 @@
         tagActionIgnore: 'añadida a la lista de ignorados',
         tagSaved: 'Etiqueta «{label}» {action}.',
         autoIgnored: '«{channel}» oculto por la etiqueta «{tag}»',
+        autoIgnoredCategory: '«{channel}» oculto por la categoría «{category}»',
         autoBanned: '«{channel}» bloqueado localmente por la etiqueta «{tag}»',
+        autoBannedCategory: '«{channel}» bloqueado localmente por la categoría «{category}»',
         autoBannedChannel: '«{channel}» bloqueado (ban del canal)',
         autoMore: '{count} bloqueos automáticos más',
         channelNotFound: 'Canal no encontrado — haz clic derecho en una tarjeta de stream o enlace del canal.',

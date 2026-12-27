@@ -14,6 +14,7 @@
       padding: 0 16px;
     }
     h1 { font-size: 22px; margin: 0; }
+    h2 { font-size: 18px; margin: 24px 0 12px; }
     .header-row {
       display: flex;
       justify-content: space-between;
@@ -270,6 +271,14 @@
     <a class="btn-bans" href="../tags/tag.html" data-i18n="options.viewAllBans">Переглянути всі бани</a>
   </div>
   <ul id="tagList"></ul>
+  <section class="category-section">
+    <h2 data-i18n="options.blockedCategoriesHeading">Заблоковані категорії</h2>
+    <div class="add-row">
+      <input id="categoryInput" type="text" data-i18n-placeholder="options.categoryPlaceholder" placeholder="Нова категорія або гра (наприклад, Warframe)" />
+      <button id="categoryAddBtn" class="btn-add" data-i18n-title="options.addTitle" title="Додати">+</button>
+    </div>
+    <ul id="categoryList"></ul>
+  </section>
   <script src="../../shared/i18n.js"></script>
   <script src="options.js"></script>
 </body>

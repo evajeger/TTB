@@ -6,6 +6,7 @@ let currentLang = i18n.detectDefaultLang();
 const t = (key, vars) => i18n.t(currentLang, key, vars);
 
 let tagMap = {};
+let categoryMap = {};
 let bannedChannels = new Set();
 
 const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, bannedChannel: true, mutedTags: [] };
@@ -31,6 +32,24 @@ function findMatchingTagKey(cardTags) {
   return null;
 }
 
+function normalizeCategoryMap(raw) {
+  const map = {};
+  if (!raw || typeof raw !== 'object') return map;
+  for (const [rawKey, value] of Object.entries(raw)) {
+    const key = normalizeTagKey(rawKey);
+    if (!key) continue;
+    map[key] = {
+      label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
+      mode: normalizeMode(value?.mode)
+    };
+  }
+  return map;
+}
+
+function findMatchingCategoryKey(card) {
+  return extractCategoryTexts(card).find((category) => categoryMap[category]) || null;
+}
+
 // Після зміни режиму часткового збігу знімаємо приховування з карток, які більше не підходять.
 function refreshAfterPartialChange() {
   document.querySelectorAll('[data-tag-blocked-key]').forEach((card) => {
@@ -38,7 +57,12 @@ function refreshAfterPartialChange() {
     if (card.dataset.tagBlockedKey === '__banned_channel__') return;
     const cleanChannel = normalizeChannel(extractChannelName(card));
     if (cleanChannel && bannedChannels.has(cleanChannel)) return;
-    if (!findMatchingTagKey(extractTagTexts(card))) showCard(card);
+    if (
+      !findMatchingTagKey(extractTagTexts(card)) &&
+      !findMatchingCategoryKey(card)
+    ) {
+      showCard(card);
+    }
   });
   filterStreams();
 }
@@ -135,7 +159,7 @@ function areaSet(area, data) {
 }
 
 async function readStorageLocal() {
-  const keys = ['blockedTagStats', 'blockedTags', 'blockedLogs', 'bannedChannels'];
+  const keys = ['blockedTagStats', 'blockedTags', 'blockedLogs', 'bannedChannels', 'blockedCategories'];
   const src = await areaGet(localArea, keys);
 
   const stats = {};
@@ -166,7 +190,7 @@ async function readStorageLocal() {
       : []
   );
 
-  return { stats, logs, bans };
+  return { stats, logs, bans, categories: normalizeCategoryMap(src?.blockedCategories) };
 }
 
 function dedupeBanLogs(entries) {
@@ -197,17 +221,15 @@ function dedupeBanLogs(entries) {
 }
 
 function extractChannelName(card) {
-  const link =
-    card.querySelector('a[data-a-target="preview-card-channel-link"]') ||
-    card.querySelector('a[data-test-selector="sad-card-channel"]') ||
-    card.querySelector('a[href^="/"]');
-
-  const href = link?.getAttribute('href') || '';
-  const slug = href.replace(/^\/+/, '').split('/')[0]?.trim();
-  if (slug && !RESERVED_TWITCH_PATHS.has(slug.toLowerCase())) {
-    return slug;
+  const candidates = [
+    card.querySelector('a[data-a-target="preview-card-channel-link"]'),
+    card.querySelector('a[data-test-selector="sad-card-channel"]'),
+    ...card.querySelectorAll('a[href^="/"]')
+  ].filter(Boolean);
+  for (const link of candidates) {
+    const channel = extractChannelFromHref(link.getAttribute('href') || '');
+    if (channel) return channel;
   }
-
   return null;
 }
 
@@ -271,12 +293,17 @@ const TAG_SELECTORS = [
   'button.tw-tag',
   'a.tw-tag',
   '[data-a-target*="tag"]',
-  'a[href*="/directory/all/tags/"]',
-  'a[href*="/directory/category/"]'
+  'a[href*="/directory/all/tags/"]'
 ];
 
 const DIRECT_TAG_SELECTOR =
-  'button.tw-tag, a.tw-tag, a[href*="/directory/all/tags/"], a[href*="/directory/category/"]';
+  'button.tw-tag, a.tw-tag, a[href*="/directory/all/tags/"]';
+
+const CATEGORY_SELECTORS = [
+  'a[data-a-target="preview-card-game-link"]',
+  'a[data-test-selector="GameLink"]',
+  'a[href*="/directory/category/"]'
+];
 
 const RESERVED_TWITCH_PATHS = new Set([
   'directory',
@@ -354,6 +381,17 @@ function extractTagTexts(card) {
     card.querySelectorAll(sel).forEach((el) => {
       const t = normalizeTagKey(el.innerText || el.textContent);
       if (t) texts.add(t);
+    });
+  }
+  return [...texts];
+}
+
+function extractCategoryTexts(card) {
+  const texts = new Set();
+  for (const selector of CATEGORY_SELECTORS) {
+    card.querySelectorAll(selector).forEach((el) => {
+      const text = normalizeTagKey(el.innerText || el.textContent);
+      if (text) texts.add(text);
     });
   }
   return [...texts];
@@ -831,6 +869,7 @@ function showCard(card) {
   restoredCards.delete(card);
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
+  delete card.dataset.tagBlockedSource;
 }
 
 function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card))) {
@@ -839,6 +878,7 @@ function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card
   restoredCards.delete(card);
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
+  delete card.dataset.tagBlockedSource;
   delete card.dataset.ttbNotInterested;
   return false;
 }
@@ -973,6 +1013,11 @@ function updateHiddenCard(wrapper, card) {
   const isChannelBan = card.dataset.tagBlockedKey === '__banned_channel__';
   const message = isChannelBan
     ? t('content.hiddenChannelBanMessage', { channel })
+    : card.dataset.tagBlockedSource === 'category'
+      ? t('content.hiddenCategoryMessage', {
+          channel,
+          category: categoryMap[card.dataset.tagBlockedKey]?.label || card.dataset.tagBlockedKey
+        })
     : t('content.hiddenNoticeMessage', {
         channel,
         tag: tagMap[card.dataset.tagBlockedKey]?.label || card.dataset.tagBlockedKey
@@ -1008,6 +1053,7 @@ function unhideWrapper(wrapper) {
   if (wrapper._ttbCard) {
     delete wrapper._ttbCard.dataset.tagBlockedKey;
     delete wrapper._ttbCard.dataset.tagBlockedAction;
+    delete wrapper._ttbCard.dataset.tagBlockedSource;
     delete wrapper._ttbCard.dataset.ttbNotInterested;
   }
   wrapper._ttbCard = null;
@@ -1028,6 +1074,7 @@ function syncHiddenWrappers() {
     if (card) {
       delete card.dataset.tagBlockedKey;
       delete card.dataset.tagBlockedAction;
+      delete card.dataset.tagBlockedSource;
       delete card.dataset.ttbNotInterested;
     }
     unhideWrapper(wrapper);
@@ -1038,10 +1085,29 @@ function reconcileHiddenCards() {
   document.querySelectorAll('[data-tag-blocked-key]').forEach((card) => {
     if (isRestoredCard(card)) return;
     const blockedKey = card.dataset.tagBlockedKey;
+    const blockedSource = card.dataset.tagBlockedSource;
     const channel = extractChannelName(card);
     const cleanChannel = normalizeChannel(channel);
 
+    if (blockedSource === 'category') {
+      const matchingCategory = findMatchingCategoryKey(card);
+      if (
+        matchingCategory &&
+        matchingCategory === blockedKey &&
+        normalizeMode(categoryMap[matchingCategory]?.mode) === normalizeMode(card.dataset.tagBlockedAction)
+      ) {
+        return;
+      }
+      showCard(card);
+      return;
+    }
+
     if (cleanChannel && bannedChannels.has(cleanChannel)) return;
+
+    if (blockedKey === '__banned_channel__') {
+      showCard(card);
+      return;
+    }
 
     if (blockedKey && blockedKey !== '__banned_channel__' && tagMap[blockedKey]) {
       return;
@@ -1163,6 +1229,7 @@ function applyIgnoreAction(card, channel, matchedKey) {
 function applyLocalBanAction(card, channel, matchedKey) {
   card.dataset.tagBlockedKey = matchedKey;
   card.dataset.tagBlockedAction = 'ban';
+  delete card.dataset.tagBlockedSource;
   hideCard(card);
 
   const cleanChannel = normalizeChannel(channel);
@@ -1198,11 +1265,64 @@ function applyLocalBanAction(card, channel, matchedKey) {
   }
 }
 
+function applyCategoryRuleAction(card, channel, categoryKey) {
+  const rule = categoryMap[categoryKey];
+  const mode = normalizeMode(rule?.mode);
+  card.dataset.tagBlockedKey = categoryKey;
+  card.dataset.tagBlockedAction = mode;
+  card.dataset.tagBlockedSource = 'category';
+  hideCard(card);
+
+  const displayCategory = rule?.label || categoryKey;
+  const cleanChannel = normalizeChannel(channel);
+  if (mode === 'ban') {
+    if (!cleanChannel) return;
+    const sessionKey = `ban::${cleanChannel}`;
+    if (!bannedChannels.has(cleanChannel) && !pendingBans.has(cleanChannel)) {
+      pendingBans.add(cleanChannel);
+      bannedChannels.add(cleanChannel);
+    }
+    if (!seenSessionBlocks.has(sessionKey)) {
+      seenSessionBlocks.add(sessionKey);
+      pendingLogs.push({
+        channel,
+        tag: categoryKey,
+        action: 'ban',
+        blockedAt: Date.now(),
+        source: 'category'
+      });
+      notifyAutoBlock(
+        'ban',
+        categoryKey,
+        t('toast.autoBannedCategory', { channel, category: displayCategory })
+      );
+    }
+  } else {
+    pendingLogs.push({
+      channel: channel || t('content.unknownChannel'),
+      tag: categoryKey,
+      action: 'ignore',
+      blockedAt: Date.now(),
+      source: 'category'
+    });
+    notifyAutoBlock(
+      'ignore',
+      categoryKey,
+      t('toast.autoIgnoredCategory', {
+        channel: channel || t('content.unknownChannel'),
+        category: displayCategory
+      })
+    );
+  }
+  scheduleFlush();
+}
+
 function filterStreams() {
   syncCategoryNotice();
   syncHiddenWrappers();
   const keys = Object.keys(tagMap);
-  if (keys.length === 0 && bannedChannels.size === 0) return;
+  const categoryKeys = Object.keys(categoryMap);
+  if (keys.length === 0 && categoryKeys.length === 0 && bannedChannels.size === 0) return;
 
   const cards = findStreamCards();
   let newlyHidden = 0;
@@ -1211,8 +1331,14 @@ function filterStreams() {
     const channel = extractChannelName(card);
     const cleanChannel = normalizeChannel(channel);
     if (isRestoredCard(card, cleanChannel) || card.dataset.tagBlockedKey) continue;
+    const matchedCategory = findMatchingCategoryKey(card);
 
     if (cleanChannel && bannedChannels.has(cleanChannel)) {
+      if (matchedCategory && normalizeMode(categoryMap[matchedCategory]?.mode) === 'ban') {
+        applyCategoryRuleAction(card, channel, matchedCategory);
+        newlyHidden += 1;
+        continue;
+      }
       card.dataset.tagBlockedKey = '__banned_channel__';
       card.dataset.tagBlockedAction = 'ban';
       hideCard(card);
@@ -1226,13 +1352,21 @@ function filterStreams() {
     }
 
     const matchedKey = findMatchingTagKey(extractTagTexts(card));
-    if (!matchedKey) continue;
-
-    const mode = normalizeMode(tagMap[matchedKey]?.mode);
-    if (mode === 'ban') {
+    const categoryMode = normalizeMode(categoryMap[matchedCategory]?.mode);
+    const tagMode = normalizeMode(tagMap[matchedKey]?.mode);
+    if (matchedCategory && categoryMode === 'ban') {
+      applyCategoryRuleAction(card, channel, matchedCategory);
+      newlyHidden += 1;
+      continue;
+    }
+    if (matchedKey && tagMode === 'ban') {
       applyLocalBanAction(card, channel, matchedKey);
-    } else {
+    } else if (matchedCategory) {
+      applyCategoryRuleAction(card, channel, matchedCategory);
+    } else if (matchedKey) {
       applyIgnoreAction(card, channel, matchedKey);
+    } else {
+      continue;
     }
 
     newlyHidden += 1;
@@ -1243,9 +1377,10 @@ function filterStreams() {
 
 async function loadInitial() {
   currentLang = await i18n.loadLang(localArea);
-  const { stats, bans } = await readStorageLocal();
+  const { stats, bans, categories } = await readStorageLocal();
   tagMap = stats;
   bannedChannels = bans;
+  categoryMap = categories;
   for (const channel of bannedChannels) seenSessionBlocks.add(`ban::${channel}`);
   const notifyRes = await areaGet(localArea, ['notifySettings']);
   notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
@@ -1351,8 +1486,13 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
     );
     refreshAfterPartialChange();
   }
+  if (changes.blockedCategories) {
+    categoryMap = normalizeCategoryMap(changes.blockedCategories.newValue);
+    reconcileHiddenCards();
+    filterStreams();
+  }
   if (!changes.blockedTagStats && !changes.bannedChannels && !changes.blockedTags) return;
-  const { stats, bans } = await readStorageLocal();
+  const { stats, bans, categories } = await readStorageLocal();
 
   for (const ch of [...pendingBans]) {
     if (!bans.has(ch)) pendingBans.delete(ch);
@@ -1369,6 +1509,7 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
 
   tagMap = stats;
   bannedChannels = bans;
+  categoryMap = categories;
   refreshHiddenNotices();
   reconcileHiddenCards();
   filterStreams();

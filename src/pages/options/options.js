@@ -5,6 +5,9 @@ const i18n = globalThis.TTB_I18N;
 const tagInput = document.getElementById('tagInput');
 const addBtn = document.getElementById('addBtn');
 const tagList = document.getElementById('tagList');
+const categoryInput = document.getElementById('categoryInput');
+const categoryAddBtn = document.getElementById('categoryAddBtn');
+const categoryList = document.getElementById('categoryList');
 const summaryEl = document.getElementById('summary');
 const langSelect = document.getElementById('langSelect');
 const notifyEnabled = document.getElementById('notifyEnabled');
@@ -33,6 +36,7 @@ document.addEventListener('click', (e) => {
 });
 
 let tagMap = {};
+let categoryMap = {};
 let currentLang = i18n.detectDefaultLang();
 
 const t = (key, vars) => i18n.t(currentLang, key, vars);
@@ -170,6 +174,20 @@ function normalizeTagMap(rawStats, rawTags) {
   return map;
 }
 
+function normalizeCategoryMap(raw) {
+  const map = {};
+  if (!raw || typeof raw !== 'object') return map;
+  for (const [rawKey, value] of Object.entries(raw)) {
+    const key = norm(rawKey);
+    if (!key) continue;
+    map[key] = {
+      label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
+      mode: normMode(value?.mode)
+    };
+  }
+  return map;
+}
+
 // Запис через фоновий скрипт: зміни не затираються, якщо інша вкладка пише одночасно.
 function txCall(name, args) {
   return new Promise((resolve) => {
@@ -191,6 +209,17 @@ async function updateTagStats(name, args) {
     tagMap = normalizeTagMap(res.result, null);
   }
   render();
+}
+
+async function updateCategoryRules(name, args) {
+  const res = await txCall(name, args);
+  if (!res.ok) {
+    console.warn('[TwitchTagBlocker] Не вдалося зберегти правило категорії');
+    return false;
+  }
+  categoryMap = normalizeCategoryMap(res.result);
+  renderCategories();
+  return true;
 }
 
 function render() {
@@ -327,6 +356,54 @@ function render() {
     li.append(...parts);
     tagList.appendChild(li);
   });
+  renderCategories();
+}
+
+function renderCategories() {
+  if (!categoryList) return;
+  categoryList.replaceChildren();
+  const entries = Object.entries(categoryMap).sort((a, b) =>
+    (a[1]?.label || a[0]).localeCompare(b[1]?.label || b[0], currentLang)
+  );
+
+  for (const [key, rule] of entries) {
+    const li = document.createElement('li');
+    const label = document.createElement('span');
+    label.className = 'tag-link';
+    label.textContent = rule.label || key;
+
+    const select = document.createElement('select');
+    select.className = 'mode-select';
+    select.title = t('options.categoryModeTitle');
+    const optIgnore = document.createElement('option');
+    optIgnore.value = 'ignore';
+    optIgnore.textContent = t('options.modeIgnore');
+    const optBan = document.createElement('option');
+    optBan.value = 'ban';
+    optBan.textContent = t('options.modeBan');
+    select.append(optIgnore, optBan);
+    select.value = normMode(rule.mode);
+    select.addEventListener('change', async () => {
+      const nextMode = normMode(select.value);
+      if (!await updateCategoryRules('setCategoryRule', {
+        key,
+        label: rule.label,
+        mode: nextMode,
+        onlyExisting: true
+      })) {
+        select.value = normMode(rule.mode);
+      }
+    });
+
+    const remove = document.createElement('button');
+    remove.className = 'btn-remove';
+    remove.textContent = '−';
+    remove.title = t('options.removeCategoryTitle');
+    remove.addEventListener('click', () => updateCategoryRules('removeCategoryRule', { key }));
+
+    li.append(label, select, remove);
+    categoryList.appendChild(li);
+  }
 }
 
 async function handleAdd() {
@@ -341,6 +418,21 @@ async function handleAdd() {
 addBtn.addEventListener('click', handleAdd);
 tagInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') handleAdd();
+});
+
+async function handleAddCategory() {
+  const label = String(categoryInput?.value || '').trim().replace(/\s+/g, ' ');
+  const key = norm(label);
+  if (!key) return;
+  if (await updateCategoryRules('setCategoryRule', { key, label, mode: 'ignore', onlyNew: true })) {
+    categoryInput.value = '';
+  }
+  categoryInput.focus();
+}
+
+categoryAddBtn?.addEventListener('click', handleAddCategory);
+categoryInput?.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') handleAddCategory();
 });
 
 langSelect?.addEventListener('change', async () => {
@@ -376,14 +468,26 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
   }
+  if (changes.blockedCategories) {
+    categoryMap = normalizeCategoryMap(changes.blockedCategories.newValue);
+    renderCategories();
+  }
 });
 
 (async () => {
   currentLang = await i18n.loadLang(storageArea);
   initLangSelect();
   applyLanguage();
-  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings', 'autoNotInterested', 'autoNotInterestedFor']);
+  const res = await storageArea.get([
+    'blockedTagStats',
+    'blockedTags',
+    'blockedCategories',
+    'notifySettings',
+    'autoNotInterested',
+    'autoNotInterestedFor'
+  ]);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
+  categoryMap = normalizeCategoryMap(res?.blockedCategories);
   notifySettings = normalizeNotify(res?.notifySettings);
   // Прибираємо з налаштувань сповіщень теги, яких уже немає (їх могли видалити в іншій вкладці).
   const knownTags = new Set(Object.keys(tagMap));
