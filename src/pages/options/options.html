@@ -136,6 +136,7 @@
     }
     .notify-title { font-weight: 600; color: #adadb8; font-size: 13px; }
     .check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .check.disabled { opacity: .5; cursor: not-allowed; }
     .check input,
     .notify-toggle input {
       flex: none;
@@ -241,9 +242,9 @@
         <div class="notify-box" id="notifyBox">
           <div class="notify-title" data-i18n="options.notifySection">Сповіщення</div>
           <label class="check"><input id="notifyEnabled" type="checkbox" /> <span data-i18n="options.notifyEnabled">Показувати сповіщення про автоматичні блоки</span></label>
-          <label class="check"><input id="notifyIgnore" type="checkbox" /> <span data-i18n="options.notifyIgnore">Приховані за тегом</span></label>
-          <label class="check"><input id="notifyBan" type="checkbox" /> <span data-i18n="options.notifyBan">Заблоковані за тегом (бан)</span></label>
-          <label class="check"><input id="notifyBannedChannel" type="checkbox" /> <span data-i18n="options.notifyBannedChannel">Канали з банів</span></label>
+          <label class="check disabled"><input id="notifyIgnore" type="checkbox" disabled /> <span data-i18n="options.notifyIgnore">Приховані за тегом</span></label>
+          <label class="check disabled"><input id="notifyBan" type="checkbox" disabled /> <span data-i18n="options.notifyBan">Заблоковані за тегом (бан)</span></label>
+          <label class="check disabled"><input id="notifyBannedChannel" type="checkbox" disabled /> <span data-i18n="options.notifyBannedChannel">Канали з банів</span></label>
           <div class="notify-sep"></div>
           <div class="notify-title" data-i18n="options.autoNotTitle">Рекомендації</div>
           <label class="check"><input id="autoNotInterested" type="checkbox" /> <span data-i18n="options.autoNotLabel">Автоматично натискати «Нецікаво»</span></label>

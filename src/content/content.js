@@ -1112,7 +1112,11 @@ function filterStreams() {
       card.dataset.tagBlockedAction = 'ban';
       hideCard(card);
       newlyHidden += 1;
-      notifyAutoBlock('bannedChannel', null, t('toast.autoBannedChannel', { channel }));
+      const sessionKey = `ban::${cleanChannel}`;
+      if (!seenSessionBlocks.has(sessionKey)) {
+        seenSessionBlocks.add(sessionKey);
+        notifyAutoBlock('bannedChannel', null, t('toast.autoBannedChannel', { channel }));
+      }
       continue;
     }
 
@@ -1137,6 +1141,7 @@ async function loadInitial() {
   const { stats, bans } = await readStorageLocal();
   tagMap = stats;
   bannedChannels = bans;
+  for (const channel of bannedChannels) seenSessionBlocks.add(`ban::${channel}`);
   const notifyRes = await areaGet(localArea, ['notifySettings']);
   notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
   const autoRes = await areaGet(localArea, ['autoNotInterested']);

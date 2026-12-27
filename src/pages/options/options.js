@@ -81,17 +81,27 @@ function buildBellIcon() {
 
 async function saveNotify(patch) {
   notifySettings = { ...notifySettings, ...patch };
-  await storageArea.set({ notifySettings });
   renderNotifyControls();
+  await storageArea.set({ notifySettings });
   render();
 }
 
 function renderNotifyControls() {
-  if (!notifyEnabled) return;
-  notifyEnabled.checked = notifySettings.enabled;
-  notifyIgnore.checked = notifySettings.ignore;
-  notifyBan.checked = notifySettings.ban;
-  notifyBannedChannel.checked = notifySettings.bannedChannel;
+  if (notifyEnabled) notifyEnabled.checked = notifySettings.enabled;
+  if (notifyIgnore) {
+    notifyIgnore.checked = notifySettings.ignore;
+  }
+  if (notifyBan) {
+    notifyBan.checked = notifySettings.ban;
+  }
+  if (notifyBannedChannel) {
+    notifyBannedChannel.checked = notifySettings.bannedChannel;
+  }
+  for (const control of [notifyIgnore, notifyBan, notifyBannedChannel]) {
+    if (!control) continue;
+    control.disabled = !notifySettings.enabled;
+    control.closest('label')?.classList.toggle('disabled', control.disabled);
+  }
 }
 
 notifyEnabled?.addEventListener('change', () => saveNotify({ enabled: notifyEnabled.checked }));

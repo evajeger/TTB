@@ -231,6 +231,14 @@
         banTag: 'Tag blockieren',
         banChannel: 'Kanal sperren'
       },
+      content: {
+        hiddenNoticeMessage: 'Der Stream des Kanals „{channel}“ wurde wegen des Tags „{tag}“ ausgeblendet.',
+        hiddenChannelBanMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil der Kanal lokal gesperrt ist.',
+        hiddenNoticeHelp: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ deaktiviert, daher ersetzt Twitch den ausgeblendeten Stream nicht durch eine neue Empfehlung. Um neue Empfehlungen zu erhalten, aktivieren Sie in den Einstellungen das automatische Klicken und den entsprechenden Typ („Ignorieren“ oder „Sperren“).',
+        hiddenNoticeHelpActive: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ aktiviert – die Erweiterung bittet Twitch, die Karte durch eine neue Empfehlung zu ersetzen. Wenn Sie diesen Stream ansehen möchten, klicken Sie auf die Schaltfläche unten.',
+        restoreStream: 'Stream anzeigen',
+        unknownChannel: 'unbekannter Kanal'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Einstellungen',
         heading: 'Blockierte Twitch-Tags',
@@ -327,6 +335,14 @@
         ignoreTag: 'Ignoruj tag',
         banTag: 'Zablokuj tag',
         banChannel: 'Zbanuj kanał'
+      },
+      content: {
+        hiddenNoticeMessage: 'Stream kanału „{channel}” został ukryty z powodu tagu „{tag}”.',
+        hiddenChannelBanMessage: 'Stream kanału „{channel}” został ukryty z powodu lokalnej blokady kanału.',
+        hiddenNoticeHelp: 'Automatyczne klikanie „Nie interesuje mnie” jest wyłączone dla tego typu, więc Twitch nie zastąpi ukrytego streamu nową rekomendacją. Aby otrzymywać nowe rekomendacje, włącz automatyczne klikanie i odpowiedni typ („ignorowanie” lub „ban”) w ustawieniach.',
+        hiddenNoticeHelpActive: 'Automatyczne klikanie „Nie interesuje mnie” jest włączone dla tego typu — rozszerzenie prosi Twitcha o zastąpienie karty nową rekomendacją. Jeśli chcesz obejrzeć ten stream, kliknij przycisk poniżej.',
+        restoreStream: 'Pokaż stream',
+        unknownChannel: 'nieznany kanał'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Ustawienia',
@@ -425,6 +441,14 @@
         banTag: 'Blokuoti žymę',
         banChannel: 'Užblokuoti kanalą'
       },
+      content: {
+        hiddenNoticeMessage: 'Kanalo „{channel}“ srautas paslėptas dėl žymos „{tag}“.',
+        hiddenChannelBanMessage: 'Kanalo „{channel}“ srautas paslėptas, nes kanalas užblokuotas vietoje.',
+        hiddenNoticeHelp: 'Automatinis „Nedomina“ spustelėjimas šiam tipui išjungtas, todėl Twitch nepakeis paslėpto srauto nauja rekomendacija. Norėdami gauti naujų rekomendacijų, nustatymuose įjunkite automatinį spustelėjimą ir atitinkamą tipą („ignoruoti“ arba „blokuoti“).',
+        hiddenNoticeHelpActive: 'Automatinis „Nedomina“ spustelėjimas šiam tipui įjungtas — plėtinys prašo Twitch pakeisti kortelę nauja rekomendacija. Jei norite žiūrėti šį srautą, spustelėkite žemiau esantį mygtuką.',
+        restoreStream: 'Rodyti srautą',
+        unknownChannel: 'nežinomas kanalas'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Nustatymai',
         heading: 'Užblokuotos Twitch žymės',
@@ -521,6 +545,14 @@
         ignoreTag: 'Ignorēt birku',
         banTag: 'Bloķēt birku',
         banChannel: 'Bloķēt kanālu'
+      },
+      content: {
+        hiddenNoticeMessage: 'Kanāla „{channel}” straume ir paslēpta birkas „{tag}” dēļ.',
+        hiddenChannelBanMessage: 'Kanāla „{channel}” straume ir paslēpta, jo kanāls ir lokāli bloķēts.',
+        hiddenNoticeHelp: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir izslēgta, tāpēc Twitch neaizstās paslēpto straumi ar jaunu ieteikumu. Lai saņemtu jaunus ieteikumus, iestatījumos ieslēdziet automātisko nospiešanu un atbilstošo veidu („ignorēt” vai „bloķēt”).',
+        hiddenNoticeHelpActive: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir ieslēgta — paplašinājums lūdz Twitch aizstāt kartīti ar jaunu ieteikumu. Ja vēlaties skatīties šo straumi, nospiediet tālāk redzamo pogu.',
+        restoreStream: 'Rādīt straumi',
+        unknownChannel: 'nezināms kanāls'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Iestatījumi',
@@ -619,6 +651,14 @@
         banTag: 'Blokeeri silt',
         banChannel: 'Blokeeri kanal'
       },
+      content: {
+        hiddenNoticeMessage: 'Kanali „{channel}” voog peideti sildi „{tag}” tõttu.',
+        hiddenChannelBanMessage: 'Kanali „{channel}” voog peideti, sest kanal on kohalikult blokeeritud.',
+        hiddenNoticeHelp: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul välja lülitatud, seega Twitch ei asenda peidetud voogu uue soovitusega. Uute soovituste saamiseks lülita seadetes sisse automaatne klõpsamine ja vastav tüüp („ignoreeri” või „blokeeri”).',
+        hiddenNoticeHelpActive: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul sisse lülitatud — laiendus palub Twitchil asendada kaardi uue soovitusega. Kui soovid seda voogu vaadata, klõpsa allolevat nuppu.',
+        restoreStream: 'Näita voogu',
+        unknownChannel: 'tundmatu kanal'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Seaded',
         heading: 'Blokeeritud Twitchi sildid',
@@ -715,6 +755,14 @@
         ignoreTag: 'Ignorer tagg',
         banTag: 'Blokker tagg',
         banChannel: 'Utesteng kanal'
+      },
+      content: {
+        hiddenNoticeMessage: 'Strømmen fra kanalen «{channel}» ble skjult på grunn av taggen «{tag}».',
+        hiddenChannelBanMessage: 'Strømmen fra kanalen «{channel}» ble skjult fordi kanalen er lokalt blokkert.',
+        hiddenNoticeHelp: 'Automatisk klikking på «Ikke interessert» er slått av for denne typen, så Twitch erstatter ikke den skjulte strømmen med en ny anbefaling. For å få nye anbefalinger kan du slå på automatisk klikking og den aktuelle typen («ignorer» eller «blokker») i innstillingene.',
+        hiddenNoticeHelpActive: 'Automatisk klikking på «Ikke interessert» er slått på for denne typen — utvidelsen ber Twitch erstatte kortet med en ny anbefaling. Klikk på knappen nedenfor hvis du vil se denne strømmen.',
+        restoreStream: 'Vis strømmen',
+        unknownChannel: 'ukjent kanal'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Innstillinger',
@@ -813,6 +861,14 @@
         banTag: 'Blockera tagg',
         banChannel: 'Bannlys kanal'
       },
+      content: {
+        hiddenNoticeMessage: 'Streamen från kanalen ”{channel}” doldes på grund av taggen ”{tag}”.',
+        hiddenChannelBanMessage: 'Streamen från kanalen ”{channel}” doldes eftersom kanalen är lokalt blockerad.',
+        hiddenNoticeHelp: 'Automatiskt klick på ”Inte intresserad” är avstängt för den här typen, så Twitch ersätter inte den dolda streamen med en ny rekommendation. Aktivera automatiskt klick och motsvarande typ (”ignorera” eller ”blockera”) i inställningarna för att få nya rekommendationer.',
+        hiddenNoticeHelpActive: 'Automatiskt klick på ”Inte intresserad” är aktiverat för den här typen — tillägget ber Twitch att ersätta kortet med en ny rekommendation. Klicka på knappen nedan om du vill se den här streamen.',
+        restoreStream: 'Visa streamen',
+        unknownChannel: 'okänd kanal'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Inställningar',
         heading: 'Blockerade Twitch-taggar',
@@ -909,6 +965,14 @@
         ignoreTag: 'Ohita tunniste',
         banTag: 'Estä tunniste',
         banChannel: 'Estä kanava'
+      },
+      content: {
+        hiddenNoticeMessage: 'Kanavan ”{channel}” striimi piilotettiin tagin ”{tag}” vuoksi.',
+        hiddenChannelBanMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska kanava on estetty paikallisesti.',
+        hiddenNoticeHelp: 'Automaattinen ”Ei kiinnosta” -klikkaus ei ole käytössä tälle tyypille, joten Twitch ei korvaa piilotettua striimiä uudella suosituksella. Ota asetuksista käyttöön automaattinen klikkaus ja vastaava tyyppi (”ohita” tai ”estä”), jos haluat uusia suosituksia.',
+        hiddenNoticeHelpActive: 'Automaattinen ”Ei kiinnosta” -klikkaus on käytössä tälle tyypille — laajennus pyytää Twitchiä korvaamaan kortin uudella suosituksella. Napsauta alla olevaa painiketta, jos haluat katsoa tämän striimin.',
+        restoreStream: 'Näytä striimi',
+        unknownChannel: 'tuntematon kanava'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Asetukset',
@@ -1007,6 +1071,14 @@
         banTag: 'Tag blokkeren',
         banChannel: 'Kanaal verbannen'
       },
+      content: {
+        hiddenNoticeMessage: 'De stream van kanaal “{channel}” is verborgen vanwege de tag “{tag}”.',
+        hiddenChannelBanMessage: 'De stream van kanaal “{channel}” is verborgen omdat het kanaal lokaal is geblokkeerd.',
+        hiddenNoticeHelp: 'Automatisch klikken op “Niet interessant” is uitgeschakeld voor dit type, dus Twitch vervangt de verborgen stream niet door een nieuwe aanbeveling. Schakel automatisch klikken en het bijbehorende type (“negeren” of “blokkeren”) in de instellingen in om nieuwe aanbevelingen te krijgen.',
+        hiddenNoticeHelpActive: 'Automatisch klikken op “Niet interessant” is ingeschakeld voor dit type — de extensie vraagt Twitch om de kaart te vervangen door een nieuwe aanbeveling. Klik op de knop hieronder als je deze stream wilt bekijken.',
+        restoreStream: 'Stream tonen',
+        unknownChannel: 'onbekend kanaal'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Instellingen',
         heading: 'Geblokkeerde Twitch-tags',
@@ -1103,6 +1175,14 @@
         ignoreTag: 'Ignorer le tag',
         banTag: 'Bloquer le tag',
         banChannel: 'Bannir la chaîne'
+      },
+      content: {
+        hiddenNoticeMessage: 'Le stream de la chaîne « {channel} » a été masqué à cause du tag « {tag} ».',
+        hiddenChannelBanMessage: 'Le stream de la chaîne « {channel} » a été masqué, car la chaîne est bannie localement.',
+        hiddenNoticeHelp: 'Le clic automatique sur « Pas intéressé » est désactivé pour ce type : Twitch ne remplacera donc pas le stream masqué par une nouvelle recommandation. Pour recevoir de nouvelles recommandations, activez le clic automatique et le type correspondant (« ignorer » ou « bannir ») dans les paramètres.',
+        hiddenNoticeHelpActive: 'Le clic automatique sur « Pas intéressé » est activé pour ce type — l’extension demande à Twitch de remplacer la carte par une nouvelle recommandation. Cliquez sur le bouton ci-dessous pour regarder ce stream.',
+        restoreStream: 'Afficher le stream',
+        unknownChannel: 'chaîne inconnue'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Paramètres',
@@ -1201,6 +1281,14 @@
         banTag: 'Zablokovať značku',
         banChannel: 'Zabanovať kanál'
       },
+      content: {
+        hiddenNoticeMessage: 'Stream kanála „{channel}” bol skrytý pre značku „{tag}”.',
+        hiddenChannelBanMessage: 'Stream kanála „{channel}” bol skrytý, pretože kanál je lokálne zablokovaný.',
+        hiddenNoticeHelp: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ vypnuté, takže Twitch nenahradí skrytý stream novým odporúčaním. Ak chcete nové odporúčania, v nastaveniach zapnite automatické kliknutie a príslušný typ („ignorovať” alebo „zablokovať”).',
+        hiddenNoticeHelpActive: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ zapnuté — rozšírenie žiada Twitch, aby kartu nahradil novým odporúčaním. Ak chcete tento stream sledovať, kliknite na tlačidlo nižšie.',
+        restoreStream: 'Zobraziť stream',
+        unknownChannel: 'neznámy kanál'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Nastavenia',
         heading: 'Zablokované značky Twitch',
@@ -1297,6 +1385,14 @@
         ignoreTag: 'Ignorovat štítek',
         banTag: 'Zablokovat štítek',
         banChannel: 'Zabanovat kanál'
+      },
+      content: {
+        hiddenNoticeMessage: 'Stream kanálu „{channel}” byl skryt kvůli štítku „{tag}”.',
+        hiddenChannelBanMessage: 'Stream kanálu „{channel}” byl skryt, protože je kanál lokálně zablokován.',
+        hiddenNoticeHelp: 'Automatické klikání na „Nezajímá mě” je pro tento typ vypnuté, takže Twitch skrytý stream nenahradí novým doporučením. Pokud chcete nová doporučení, zapněte v nastavení automatické klikání a příslušný typ („ignorovat” nebo „blokovat”).',
+        hiddenNoticeHelpActive: 'Automatické klikání na „Nezajímá mě” je pro tento typ zapnuté — rozšíření žádá Twitch, aby kartu nahradil novým doporučením. Pokud chcete tento stream sledovat, klikněte na tlačítko níže.',
+        restoreStream: 'Zobrazit stream',
+        unknownChannel: 'neznámý kanál'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Nastavení',
@@ -1395,6 +1491,14 @@
         banTag: 'Címke tiltása',
         banChannel: 'Csatorna kitiltása'
       },
+      content: {
+        hiddenNoticeMessage: 'A(z) „{channel}” csatorna közvetítése a(z) „{tag}” címke miatt rejtve van.',
+        hiddenChannelBanMessage: 'A(z) „{channel}” csatorna közvetítése helyi csatornatiltás miatt rejtve van.',
+        hiddenNoticeHelp: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál ki van kapcsolva, ezért a Twitch nem cseréli le a rejtett közvetítést új ajánlásra. Új ajánlásokhoz kapcsold be a beállításokban az automatikus kattintást és a megfelelő típust („figyelmen kívül hagyás” vagy „tiltás”).',
+        hiddenNoticeHelpActive: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál be van kapcsolva — a bővítmény arra kéri a Twitchet, hogy cserélje le a kártyát egy új ajánlásra. Kattints az alábbi gombra, ha meg szeretnéd nézni ezt a közvetítést.',
+        restoreStream: 'Közvetítés megjelenítése',
+        unknownChannel: 'ismeretlen csatorna'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Beállítások',
         heading: 'Letiltott Twitch-címkék',
@@ -1491,6 +1595,14 @@
         ignoreTag: 'Ignoră eticheta',
         banTag: 'Blochează eticheta',
         banChannel: 'Banează canalul'
+      },
+      content: {
+        hiddenNoticeMessage: 'Streamul canalului „{channel}” a fost ascuns din cauza etichetei „{tag}”.',
+        hiddenChannelBanMessage: 'Streamul canalului „{channel}” a fost ascuns deoarece canalul este blocat local.',
+        hiddenNoticeHelp: 'Apăsarea automată pe „Nu mă interesează” este dezactivată pentru acest tip, așa că Twitch nu va înlocui streamul ascuns cu o recomandare nouă. Pentru recomandări noi, activează apăsarea automată și tipul corespunzător („ignoră” sau „blochează”) din setări.',
+        hiddenNoticeHelpActive: 'Apăsarea automată pe „Nu mă interesează” este activată pentru acest tip — extensia îi cere Twitch să înlocuiască cardul cu o recomandare nouă. Apasă butonul de mai jos dacă vrei să urmărești acest stream.',
+        restoreStream: 'Afișează streamul',
+        unknownChannel: 'canal necunoscut'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Setări',
@@ -1589,6 +1701,14 @@
         banTag: 'Блокирай етикет',
         banChannel: 'Блокирай канал'
       },
+      content: {
+        hiddenNoticeMessage: 'Стриймът от канала „{channel}“ е скрит заради етикета „{tag}“.',
+        hiddenChannelBanMessage: 'Стриймът от канала „{channel}“ е скрит, защото каналът е блокиран локално.',
+        hiddenNoticeHelp: 'Автоматичното натискане на „Не ме интересува“ е изключено за този тип, затова Twitch няма да замени скрития стрийм с нова препоръка. За нови препоръки включете автоматичното натискане и съответния тип („игнорирай“ или „блокирай“) в настройките.',
+        hiddenNoticeHelpActive: 'Автоматичното натискане на „Не ме интересува“ е включено за този тип — разширението моли Twitch да замени картата с нова препоръка. Натиснете бутона по-долу, ако искате да гледате този стрийм.',
+        restoreStream: 'Покажи стрийма',
+        unknownChannel: 'неизвестен канал'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Настройки',
         heading: 'Блокирани етикети в Twitch',
@@ -1686,6 +1806,14 @@
         banTag: 'Блокирај ознаку',
         banChannel: 'Бануј канал'
       },
+      content: {
+        hiddenNoticeMessage: 'Стрим канала „{channel}” је сакривен због ознаке „{tag}”.',
+        hiddenChannelBanMessage: 'Стрим канала „{channel}” је сакривен јер је канал локално блокиран.',
+        hiddenNoticeHelp: 'Аутоматско кликање на „Није ми занимљиво” је искључено за овај тип, па Twitch неће заменити скривени стрим новом препоруком. За нове препоруке укључите аутоматско кликање и одговарајући тип („игнориши” или „блокирај”) у подешавањима.',
+        hiddenNoticeHelpActive: 'Аутоматско кликање на „Није ми занимљиво” је укључено за овај тип — проширење тражи од Twitch-а да замени картицу новом препоруком. Кликните на дугме испод ако желите да гледате овај стрим.',
+        restoreStream: 'Прикажи стрим',
+        unknownChannel: 'непознат канал'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Подешавања',
         heading: 'Блокиране Twitch ознаке',
@@ -1782,6 +1910,14 @@
         ignoreTag: 'Ignorar etiqueta',
         banTag: 'Bloquear etiqueta',
         banChannel: 'Banear canal'
+      },
+      content: {
+        hiddenNoticeMessage: 'El stream del canal «{channel}» se ocultó por la etiqueta «{tag}».',
+        hiddenChannelBanMessage: 'El stream del canal «{channel}» se ocultó porque el canal está bloqueado localmente.',
+        hiddenNoticeHelp: 'El clic automático en «No me interesa» está desactivado para este tipo, así que Twitch no sustituirá el stream oculto por una nueva recomendación. Para recibir nuevas recomendaciones, activa el clic automático y el tipo correspondiente («ignorar» o «bloquear») en los ajustes.',
+        hiddenNoticeHelpActive: 'El clic automático en «No me interesa» está activado para este tipo: la extensión pide a Twitch que sustituya la tarjeta por una nueva recomendación. Haz clic en el botón de abajo si quieres ver este stream.',
+        restoreStream: 'Mostrar stream',
+        unknownChannel: 'canal desconocido'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Ajustes',
