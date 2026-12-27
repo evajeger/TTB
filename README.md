@@ -44,7 +44,7 @@ Built-in support for **19 languages** — the default matches your browser langu
 
 `Українська (uk)` · `English (en)` · `Deutsch (de)` · `Polski (pl)` · `Lietuvių (lt)` · `Latviešu (lv)` · `Eesti (et)` · `Norsk (nb)` · `Svenska (sv)` · `Suomi (fi)` · `Nederlands (nl)` · `Français (fr)` · `Slovenčina (sk)` · `Čeština (cs)` · `Magyar (hu)` · `Română (ro / Moldova)` · `Български (bg)` · `Српски (sr)` · `Español (es)`
 
-To add a new language, add a new locale object to `MESSAGES` inside `src/shared/i18n.js`; it will automatically appear in the language dropdown.
+To add a language, create `src/shared/locales/<code>.js`, then register it before `i18n.js` in both manifests, the extension pages, and the Chrome background loader. Add its code to `LOCALE_CODES` in `build.py`.
 
 ## Usage
 
@@ -64,13 +64,14 @@ TTB/
 ├── icons/                     # SVG and PNG icons
 ├── assets/                    # README images (promo banner)
 └── src/
-    ├── background/            # Background script / service worker & context menus
-    ├── content/               # Twitch DOM filtering & toast notifications
+    ├── background/            # Small startup/context-menu entrypoints and split storage transactions
+    ├── content/               # Twitch card DOM, filtering, notices, recommendations, and notifications
     ├── pages/
-    │   ├── options/           # Settings & language switcher page
-    │   └── tags/              # Banned channels & JSON backup page
+    │   ├── options/           # Settings page, styles, and tag/category controllers
+    │   └── tags/              # Ban management page, styles, table, and actions
     └── shared/
-        └── i18n.js            # Localization module (19 languages)
+        ├── i18n.js            # Localization API
+        └── locales/           # One dictionary file per supported language
 ```
 
 ## Development

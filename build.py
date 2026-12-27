@@ -8,13 +8,34 @@ import zipfile
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, 'dist')
 
-COMMON_FILES = [
+LOCALE_CODES = [
+    'uk', 'en', 'de', 'pl', 'lt', 'lv', 'et', 'nb', 'sv', 'fi',
+    'nl', 'fr', 'sk', 'cs', 'hu', 'ro', 'bg', 'sr', 'es',
+]
+
+COMMON_FILES = [f'src/shared/locales/{code}.js' for code in LOCALE_CODES] + [
     'src/shared/i18n.js',
     'src/background/background.js',
+    'src/background/context-menus.js',
+    'src/background/transaction-rules.js',
+    'src/background/transactions.js',
+    'src/content/state.js',
+    'src/content/twitch-dom.js',
+    'src/content/context-actions.js',
+    'src/content/recommendations.js',
+    'src/content/card-visibility.js',
+    'src/content/rules-and-notifications.js',
     'src/content/content.js',
     'src/pages/options/options.html',
+    'src/pages/options/options.css',
+    'src/pages/options/options-state.js',
+    'src/pages/options/tag-list.js',
+    'src/pages/options/category-list.js',
     'src/pages/options/options.js',
     'src/pages/tags/tag.html',
+    'src/pages/tags/tag.css',
+    'src/pages/tags/tag-state.js',
+    'src/pages/tags/tag-table.js',
     'src/pages/tags/tag.js',
     'icons/icon.svg',
     'icons/icon-16.png',

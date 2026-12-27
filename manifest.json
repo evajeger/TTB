@@ -19,7 +19,32 @@
     }
   },
   "background": {
-    "scripts": ["src/shared/i18n.js", "src/background/background.js"]
+    "scripts": [
+      "src/shared/locales/uk.js",
+      "src/shared/locales/en.js",
+      "src/shared/locales/de.js",
+      "src/shared/locales/pl.js",
+      "src/shared/locales/lt.js",
+      "src/shared/locales/lv.js",
+      "src/shared/locales/et.js",
+      "src/shared/locales/nb.js",
+      "src/shared/locales/sv.js",
+      "src/shared/locales/fi.js",
+      "src/shared/locales/nl.js",
+      "src/shared/locales/fr.js",
+      "src/shared/locales/sk.js",
+      "src/shared/locales/cs.js",
+      "src/shared/locales/hu.js",
+      "src/shared/locales/ro.js",
+      "src/shared/locales/bg.js",
+      "src/shared/locales/sr.js",
+      "src/shared/locales/es.js",
+      "src/shared/i18n.js",
+      "src/background/context-menus.js",
+      "src/background/transaction-rules.js",
+      "src/background/transactions.js",
+      "src/background/background.js"
+    ]
   },
   "icons": {
     "16": "icons/icon-16.png",
@@ -41,7 +66,35 @@
   "content_scripts": [
     {
       "matches": ["*://*.twitch.tv/*"],
-      "js": ["src/shared/i18n.js", "src/content/content.js"],
+      "js": [
+        "src/shared/locales/uk.js",
+        "src/shared/locales/en.js",
+        "src/shared/locales/de.js",
+        "src/shared/locales/pl.js",
+        "src/shared/locales/lt.js",
+        "src/shared/locales/lv.js",
+        "src/shared/locales/et.js",
+        "src/shared/locales/nb.js",
+        "src/shared/locales/sv.js",
+        "src/shared/locales/fi.js",
+        "src/shared/locales/nl.js",
+        "src/shared/locales/fr.js",
+        "src/shared/locales/sk.js",
+        "src/shared/locales/cs.js",
+        "src/shared/locales/hu.js",
+        "src/shared/locales/ro.js",
+        "src/shared/locales/bg.js",
+        "src/shared/locales/sr.js",
+        "src/shared/locales/es.js",
+        "src/shared/i18n.js",
+        "src/content/state.js",
+        "src/content/twitch-dom.js",
+        "src/content/context-actions.js",
+        "src/content/recommendations.js",
+        "src/content/card-visibility.js",
+        "src/content/rules-and-notifications.js",
+        "src/content/content.js"
+      ],
       "run_at": "document_idle"
     }
   ]

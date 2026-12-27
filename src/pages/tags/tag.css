@@ -1,0 +1,89 @@
+body {
+  max-width: 880px;
+  margin: 40px auto;
+  font-family: system-ui, sans-serif;
+  background: #18181b;
+  color: #efeff1;
+  padding: 0 16px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+a.back { color: #bf94ff; text-decoration: none; font-size: 14px; }
+a.back:hover { text-decoration: underline; }
+h1 { font-size: 22px; margin: 6px 0 0; }
+h2 { font-size: 17px; margin: 28px 0 10px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button, select {
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+button { padding: 7px 11px; cursor: pointer; }
+select.mode-select {
+  background: #18181b;
+  color: #efeff1;
+  border: 1px solid #3a3a44;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+button.secondary { background: #32323a; color: #efeff1; }
+button.secondary:hover { background: #464652; }
+button.clear { background: #3a3a44; color: #ff6b6b; }
+button.clear:hover { background: #e03131; color: #fff; }
+button.unban {
+  background: #2b2b33;
+  color: #69db7c;
+  border: 1px solid rgba(105, 219, 124, 0.35);
+}
+button.unban:hover { background: #2f9e44; color: #fff; }
+.row-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.note { color: #adadb8; font-size: 13px; margin-bottom: 12px; }
+.status { color: #69db7c; font-size: 13px; min-height: 18px; margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; background: #26262c; border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #32323a; font-size: 14px; }
+th { color: #adadb8; background: #1f1f23; }
+.badge-ban {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(224, 49, 49, 0.22);
+  color: #ff8787;
+  border: 1px solid rgba(224, 49, 49, 0.45);
+}
+.badge-ignore {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(145, 71, 255, 0.2);
+  color: #d0bfff;
+  border: 1px solid rgba(145, 71, 255, 0.45);
+}
+.badge-manual {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 192, 120, 0.16);
+  color: #ffc078;
+  border: 1px solid rgba(255, 192, 120, 0.4);
+}
+.empty { color: #adadb8; padding: 16px; }
+.toolbar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.toolbar input[type="search"] {
+  flex: 1 1 260px;
+  background: #18181b;
+  color: #efeff1;
+  border: 1px solid #3a3a44;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+}

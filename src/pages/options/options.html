@@ -4,233 +4,7 @@
   <meta charset="UTF-8">
   <title>Twitch Tag Blocker — Налаштування</title>
   <link rel="icon" type="image/svg+xml" href="../../../icons/icon.svg">
-  <style>
-    body {
-      max-width: 640px;
-      margin: 40px auto;
-      font-family: system-ui, sans-serif;
-      background: #18181b;
-      color: #efeff1;
-      padding: 0 16px;
-    }
-    h1 { font-size: 22px; margin: 0; }
-    h2 { font-size: 18px; margin: 24px 0 12px; }
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .lang-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #adadb8;
-    }
-    .add-row { display: flex; gap: 8px; margin-bottom: 14px; }
-    input {
-      flex: 1;
-      padding: 10px 12px;
-      background: #0e0e10;
-      color: #fff;
-      border: 1px solid #9147ff;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 6px;
-      font-weight: 600;
-    }
-    .btn-add {
-      width: 44px;
-      background: #9147ff;
-      color: #fff;
-      font-size: 20px;
-    }
-    .btn-add:hover { background: #772ce8; }
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    #summary { color: #adadb8; font-size: 14px; }
-    .btn-bans {
-      display: inline-block;
-      background: #2b2b33;
-      color: #ff8787;
-      border: 1px solid rgba(224, 49, 49, 0.45);
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .btn-bans:hover { background: #e03131; color: #fff; border-color: #e03131; }
-    ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-    li {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: #26262c;
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 15px;
-    }
-    .tag-link {
-      color: #efeff1;
-      text-decoration: none;
-      font-weight: 500;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-    }
-    .tag-link:hover { color: #bf94ff; text-decoration: underline; }
-    .count-pill {
-      font-size: 12px;
-      color: #adadb8;
-      background: #18181b;
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-    .mode-select {
-      background: #18181b;
-      color: #efeff1;
-      border: 1px solid #3a3a44;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 13px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .mode-select:focus { outline: 1px solid #9147ff; }
-    .btn-remove {
-      width: 34px;
-      height: 34px;
-      background: #3a3a44;
-      color: #ff6b6b;
-      font-size: 18px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-    .btn-remove:hover { background: #e03131; color: #fff; }
-    .notify-box {
-      background: #26262c;
-      border-radius: 8px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 14px;
-    }
-    .notify-title { font-weight: 600; color: #adadb8; font-size: 13px; }
-    .check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .check.disabled { opacity: .5; cursor: not-allowed; }
-    .check input,
-    .notify-toggle input {
-      flex: none;
-      width: 16px;
-      height: 16px;
-      margin: 0;
-      padding: 0;
-      border: none;
-      accent-color: #9147ff;
-    }
-    .notify-toggle { display: flex; align-items: center; flex-shrink: 0; cursor: pointer; }
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .notify-wrap { position: relative; }
-    .notify-box {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: min(280px, 92vw);
-      margin-bottom: 0;
-      padding: 10px 12px;
-      font-size: 13px;
-      gap: 6px;
-      z-index: 10;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-    }
-    .notify-box.open { display: flex; }
-    .btn-bell {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: #3a3a44;
-      color: #bf94ff;
-      flex-shrink: 0;
-    }
-    .btn-bell:hover { background: #464652; }
-    .btn-bell svg {
-      width: 18px;
-      height: 18px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .btn-bell .slash { display: none; }
-    .btn-bell.muted { color: #adadb8; }
-    .btn-bell.muted .slash { display: block; }
-    .notify-sep { height: 1px; background: #3a3a44; margin: 4px 0; }
-    .notify-help { color: #adadb8; font-size: 12px; line-height: 1.4; }
-    .btn-partial {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      background: #3a3a44;
-      color: #bf94ff;
-      font-size: 16px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .btn-partial:hover { background: #464652; }
-    .btn-partial.on { background: #9147ff; color: #fff; }
-    .partial-warn { font-size: 13px; color: #ffc078; margin-left: 2px; }
-    .partial-warn-text { font-size: 12px; color: #ffc078; margin-left: 4px; }
-    @media (min-width: 1000px) {
-      body { position: relative; }
-      .notify-btn { display: none; }
-      .notify-wrap { position: static; }
-      .notify-box {
-        display: flex;
-        position: absolute;
-        top: 0;
-        left: calc(100% + 16px);
-        right: auto;
-        width: 240px;
-      }
-    }
-    @media (max-width: 480px) {
-      h1 { font-size: 18px; }
-      li { flex-wrap: wrap; }
-      .tag-link { min-width: 100%; }
-    }
-  </style>
+  <link rel="stylesheet" href="options.css">
 </head>
 <body>
   <div class="header-row">
@@ -279,7 +53,29 @@
     </div>
     <ul id="categoryList"></ul>
   </section>
+  <script src="../../shared/locales/uk.js"></script>
+  <script src="../../shared/locales/en.js"></script>
+  <script src="../../shared/locales/de.js"></script>
+  <script src="../../shared/locales/pl.js"></script>
+  <script src="../../shared/locales/lt.js"></script>
+  <script src="../../shared/locales/lv.js"></script>
+  <script src="../../shared/locales/et.js"></script>
+  <script src="../../shared/locales/nb.js"></script>
+  <script src="../../shared/locales/sv.js"></script>
+  <script src="../../shared/locales/fi.js"></script>
+  <script src="../../shared/locales/nl.js"></script>
+  <script src="../../shared/locales/fr.js"></script>
+  <script src="../../shared/locales/sk.js"></script>
+  <script src="../../shared/locales/cs.js"></script>
+  <script src="../../shared/locales/hu.js"></script>
+  <script src="../../shared/locales/ro.js"></script>
+  <script src="../../shared/locales/bg.js"></script>
+  <script src="../../shared/locales/sr.js"></script>
+  <script src="../../shared/locales/es.js"></script>
   <script src="../../shared/i18n.js"></script>
+  <script src="options-state.js"></script>
+  <script src="tag-list.js"></script>
+  <script src="category-list.js"></script>
   <script src="options.js"></script>
 </body>
 </html>
