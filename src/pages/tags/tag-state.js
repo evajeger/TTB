@@ -3,9 +3,13 @@ const localArea = extApi?.storage?.local;
 const i18n = globalThis.TTB_I18N;
 
 const params = new URLSearchParams(location.search);
-const tagKey = String(params.get('tag') || '').trim().toLocaleLowerCase('uk');
+const categoryKey = String(params.get('category') || '').trim().toLocaleLowerCase('uk');
+const isCategoryView = Boolean(categoryKey);
+const tagKey = isCategoryView ? '' : String(params.get('tag') || '').trim().toLocaleLowerCase('uk');
 
 const titleEl = document.getElementById('title');
+const categoryTotalEl = document.getElementById('categoryTotal');
+const viewNoticeEl = document.getElementById('viewNotice');
 const metaEl = document.getElementById('meta');
 const statusEl = document.getElementById('status');
 const rowsEl = document.getElementById('rows');
@@ -29,14 +33,27 @@ let currentLang = i18n.detectDefaultLang();
 let allRows = [];
 let searchQuery = '';
 let typeMode = 'all';
+let categoryCount = 0;
 
 const t = (key, vars) => i18n.t(currentLang, key, vars);
 
 function applyLanguage() {
   document.title = t('tag.pageTitle');
   i18n.applyDom(currentLang);
-  titleEl.textContent = tagKey ? t('tag.titleTag', { tag: tagKey }) : t('tag.titleAll');
+  titleEl.textContent = isCategoryView
+    ? t('tag.titleCategory', { category: categoryKey })
+    : tagKey
+      ? t('tag.titleTag', { tag: tagKey })
+      : t('tag.titleAll');
   clearIgnoreBtn.textContent = tagKey ? t('tag.clearTagIgnores') : t('tag.clearAllIgnores');
+  clearIgnoreBtn.hidden = isCategoryView;
+  categoryTotalEl.hidden = !isCategoryView;
+  viewNoticeEl.hidden = !isCategoryView;
+  const manualOption = typeSelect.querySelector('option[value="manual"]');
+  if (manualOption) manualOption.hidden = isCategoryView;
+  if (isCategoryView) viewNoticeEl.textContent = t('tag.categoryDetailsNotice');
+  exportBtn.hidden = isCategoryView;
+  importBtn.hidden = isCategoryView;
 }
 
 const normChannel = (ch) => String(ch || '').trim().toLowerCase();
@@ -129,7 +146,7 @@ function normalizeEntries(logs, bannedSet) {
   }
 
   const banRows = dedupeBanLogs(logs).filter((r) => bannedSet.has(normChannel(r.channel)));
-  if (!tagKey) {
+  if (!tagKey && !isCategoryView) {
     const loggedBans = new Set(banRows.map((r) => normChannel(r.channel)));
     for (const ch of bannedSet) {
       if (!loggedBans.has(ch)) {

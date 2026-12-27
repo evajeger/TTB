@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="header-row">
-    <h1 data-i18n="options.heading">Заблоковані теги Twitch</h1>
+    <h1 data-i18n="options.heading">Заблоковані правила Twitch</h1>
     <div class="header-right">
       <div class="notify-wrap">
         <button id="notifyToggle" class="btn-bell notify-btn" type="button" aria-expanded="false" data-i18n-title="options.notifySection" title="Сповіщення">
@@ -37,22 +37,22 @@
     </div>
   </div>
   <div class="add-row">
-    <input id="tagInput" type="text" data-i18n-placeholder="options.tagPlaceholder" placeholder="Новий тег або ключове слово (напр. vtuber)" />
-    <button id="addBtn" class="btn-add" data-i18n-title="options.addTitle" title="Додати">+</button>
+    <label class="rule-type-picker">
+      <span data-i18n="options.ruleTypeTitle">Тип</span>
+      <select id="ruleTypeSelect" class="mode-select" data-i18n-title="options.ruleTypeTitle" title="Тип">
+        <option value="tag" data-i18n="options.ruleTypeTag">Тег</option>
+        <option value="category" data-i18n="options.ruleTypeCategory">Категорія</option>
+      </select>
+    </label>
+    <input id="ruleInput" type="text" data-i18n-placeholder="options.tagPlaceholder" placeholder="Новий тег або категорія (напр. vtuber, Warframe)" />
+    <button id="addRuleBtn" class="btn-add" data-i18n-title="options.addTitle" title="Додати">+</button>
   </div>
+  <div id="ruleStatus" class="rule-status" role="status" aria-live="polite"></div>
   <div class="toolbar">
     <div id="summary"></div>
     <a class="btn-bans" href="../tags/tag.html" data-i18n="options.viewAllBans">Переглянути всі бани</a>
   </div>
-  <ul id="tagList"></ul>
-  <section class="category-section">
-    <h2 data-i18n="options.blockedCategoriesHeading">Заблоковані категорії</h2>
-    <div class="add-row">
-      <input id="categoryInput" type="text" data-i18n-placeholder="options.categoryPlaceholder" placeholder="Нова категорія або гра (наприклад, Warframe)" />
-      <button id="categoryAddBtn" class="btn-add" data-i18n-title="options.addTitle" title="Додати">+</button>
-    </div>
-    <ul id="categoryList"></ul>
-  </section>
+  <ul id="ruleList"></ul>
   <script src="../../shared/locales/uk.js"></script>
   <script src="../../shared/locales/en.js"></script>
   <script src="../../shared/locales/de.js"></script>
@@ -74,8 +74,7 @@
   <script src="../../shared/locales/es.js"></script>
   <script src="../../shared/i18n.js"></script>
   <script src="options-state.js"></script>
-  <script src="tag-list.js"></script>
-  <script src="category-list.js"></script>
+  <script src="rules-list.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

@@ -40,7 +40,8 @@ function normalizeCategoryMap(raw) {
     if (!key) continue;
     map[key] = {
       label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
-      mode: normalizeMode(value?.mode)
+      mode: normalizeMode(value?.mode),
+      count: Math.max(Number(value?.count) || 0, 0)
     };
   }
   return map;
@@ -87,6 +88,7 @@ function shouldNotify(type, tagKey) {
 }
 
 let pendingIncrements = {};
+let pendingCategoryIncrements = {};
 let pendingLogs = [];
 let pendingBans = new Set();
 const seenSessionBlocks = new Set();

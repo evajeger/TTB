@@ -48,7 +48,8 @@
       if (!key) continue;
       rules[key] = {
         label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
-        mode: txNormMode(value?.mode)
+        mode: txNormMode(value?.mode),
+        count: Math.max(Number(value?.count) || 0, 0)
       };
     }
     return rules;

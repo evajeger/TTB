@@ -111,6 +111,9 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   }
   if (changes.blockedCategories) {
     categoryMap = normalizeCategoryMap(changes.blockedCategories.newValue);
+    for (const key of Object.keys(pendingCategoryIncrements)) {
+      if (!categoryMap[key]) delete pendingCategoryIncrements[key];
+    }
     reconcileHiddenCards();
     filterStreams();
   }

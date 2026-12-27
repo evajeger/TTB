@@ -77,7 +77,7 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
       render();
     }
   }
-  if (changes.blockedLogs || changes.bannedChannels) {
+  if (changes.blockedLogs || changes.bannedChannels || changes.blockedCategories) {
     render();
   }
 });

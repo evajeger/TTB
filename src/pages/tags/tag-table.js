@@ -1,13 +1,20 @@
 async function render() {
-  const res = await localArea.get(['blockedLogs', 'bannedChannels']);
+  const res = await localArea.get(['blockedLogs', 'bannedChannels', 'blockedCategories']);
   updateClearButton();
   const allLogs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
   const bannedChannels = Array.isArray(res?.bannedChannels) ? res.bannedChannels : [];
   const bannedSet = new Set(bannedChannels.map(normChannel).filter(Boolean));
+  const categoryRule = isCategoryView ? res?.blockedCategories?.[categoryKey] : null;
+  categoryCount = Math.max(Number(categoryRule?.count) || 0, 0);
+  if (isCategoryView) {
+    categoryTotalEl.textContent = t('tag.categoryTotal', { count: categoryCount });
+  }
 
-  const filteredLogs = tagKey
-    ? allLogs.filter((entry) => normTag(entry?.tag) === tagKey)
-    : allLogs;
+  const filteredLogs = isCategoryView
+    ? allLogs.filter((entry) => entry?.source === 'category' && normTag(entry?.tag) === categoryKey)
+    : tagKey
+      ? allLogs.filter((entry) => entry?.source !== 'category' && normTag(entry?.tag) === tagKey)
+      : allLogs;
 
   allRows = normalizeEntries(filteredLogs, bannedSet);
   renderRows();
@@ -96,6 +103,7 @@ function renderRows() {
 
       const select = document.createElement('select');
       select.className = 'mode-select';
+      select.disabled = isCategoryView;
       const optIgnore = document.createElement('option');
       optIgnore.value = 'ignore';
       optIgnore.textContent = t('tag.optionIgnore');

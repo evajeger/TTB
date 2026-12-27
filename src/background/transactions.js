@@ -24,8 +24,14 @@
 
   const TX = {
     // Підсумки з контентного скрипта: лічильники, логи ігнорів і нові бани.
-    async applyDeltas({ increments = {}, logs = [], bans = [] }) {
-      const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'blockedLogs', 'bannedChannels']);
+    async applyDeltas({ increments = {}, categoryIncrements = {}, logs = [], bans = [] }) {
+      const res = await storageArea.get([
+        'blockedTagStats',
+        'blockedTags',
+        'blockedCategories',
+        'blockedLogs',
+        'bannedChannels'
+      ]);
       const stats = txStatsFrom(res);
       for (const [key, add] of Object.entries(increments)) {
         const entry = stats[key];
@@ -36,6 +42,15 @@
           mode: entry.mode
         };
       }
+      const categories = txCategoryRulesFrom(res?.blockedCategories);
+      for (const [key, add] of Object.entries(categoryIncrements)) {
+        const entry = categories[key];
+        if (!entry) continue;
+        categories[key] = {
+          ...entry,
+          count: (Number(entry.count) || 0) + (Number(add) || 0)
+        };
+      }
       const allBans = txBansFrom(res);
       for (const ch of bans) {
         const clean = txNormChannel(ch);
@@ -43,7 +58,7 @@
       }
       // Логи приходять у хронологічному порядку, а зберігаються найновіші першими.
       const combined = [...logs.slice().reverse(), ...txLogsFrom(res)];
-      await storageArea.set({
+      const payload = {
         blockedTagStats: stats,
         blockedTags: Object.keys(stats),
         blockedLogs: [
@@ -51,8 +66,43 @@
           ...combined.filter((e) => e?.action !== 'ban').slice(0, 200)
         ],
         bannedChannels: [...allBans]
-      });
+      };
+      if (Object.keys(categoryIncrements).length) payload.blockedCategories = categories;
+      await storageArea.set(payload);
       return true;
+    },
+
+    async syncCategoryCounts() {
+      const res = await storageArea.get(['blockedCategories', 'blockedLogs']);
+      const categories = txCategoryRulesFrom(res?.blockedCategories);
+      const counts = new Map();
+      for (const entry of txLogsFrom(res)) {
+        if (entry?.source !== 'category') continue;
+        const key = txNormKey(entry?.tag);
+        if (!categories[key]) continue;
+        let count = counts.get(key);
+        if (!count) {
+          count = { ignores: 0, bannedChannels: new Set() };
+          counts.set(key, count);
+        }
+        if (entry.action === 'ban') {
+          const channel = txNormChannel(entry.channel);
+          if (channel) count.bannedChannels.add(channel);
+        } else if (entry.action === 'ignore') {
+          count.ignores += 1;
+        }
+      }
+
+      let changed = false;
+      for (const [key, count] of counts) {
+        const observed = count.ignores + count.bannedChannels.size;
+        if (observed > categories[key].count) {
+          categories[key] = { ...categories[key], count: observed };
+          changed = true;
+        }
+      }
+      if (changed) await storageArea.set({ blockedCategories: categories });
+      return categories;
     },
 
     // Режим тегу з контентного скрипта або зі сторінки опцій.
@@ -105,7 +155,8 @@
       const nextMode = txNormMode(mode);
       rules[cleanKey] = {
         label: prev?.label || String(label || cleanKey).trim().replace(/\s+/g, ' ') || cleanKey,
-        mode: nextMode
+        mode: nextMode,
+        count: Number(prev?.count) || 0
       };
       const payload = { blockedCategories: rules };
       if (prev && prev.mode !== nextMode) {
@@ -114,6 +165,77 @@
       }
       await storageArea.set(payload);
       return rules;
+    },
+
+    async moveRuleType({ key, from, to }) {
+      const cleanKey = txNormKey(key);
+      if (!cleanKey || !['tag', 'category'].includes(from) || !['tag', 'category'].includes(to) || from === to) {
+        return { moved: false, reason: 'invalid' };
+      }
+
+      const res = await storageArea.get([
+        'blockedTagStats',
+        'blockedTags',
+        'blockedCategories',
+        'bannedChannels',
+        'blockedLogs',
+        'partialTags',
+        'notifySettings'
+      ]);
+      const stats = txStatsFrom(res);
+      const categories = txCategoryRulesFrom(res?.blockedCategories);
+      const sourceRule = from === 'tag' ? stats[cleanKey] : categories[cleanKey];
+      const destinationRule = to === 'tag' ? stats[cleanKey] : categories[cleanKey];
+      if (!sourceRule) return { moved: false, reason: 'missing' };
+      if (destinationRule) return { moved: false, reason: 'exists' };
+
+      const payload = {};
+      if (from === 'tag') {
+        delete stats[cleanKey];
+        categories[cleanKey] = {
+          label: sourceRule.label || cleanKey,
+          mode: sourceRule.mode,
+          count: Number(sourceRule.count) || 0
+        };
+        payload.blockedTagStats = stats;
+        payload.blockedTags = Object.keys(stats);
+        payload.blockedCategories = categories;
+        const cleaned = txRemoveTagChannels(res, cleanKey);
+        if (cleaned) Object.assign(payload, cleaned);
+
+        payload.partialTags = Array.isArray(res?.partialTags)
+          ? res.partialTags.filter((tag) => txNormKey(tag) !== cleanKey)
+          : [];
+        const notifySettings = res?.notifySettings && typeof res.notifySettings === 'object'
+          ? res.notifySettings
+          : {};
+        payload.notifySettings = {
+          ...notifySettings,
+          mutedTags: Array.isArray(notifySettings.mutedTags)
+            ? notifySettings.mutedTags.filter((tag) => txNormKey(tag) !== cleanKey)
+            : []
+        };
+      } else {
+        delete categories[cleanKey];
+        stats[cleanKey] = {
+          label: sourceRule.label || cleanKey,
+          count: Number(sourceRule.count) || 0,
+          mode: sourceRule.mode
+        };
+        payload.blockedCategories = categories;
+        payload.blockedTagStats = stats;
+        payload.blockedTags = Object.keys(stats);
+        Object.assign(payload, txRemoveCategoryBanEntries(res, cleanKey));
+      }
+
+      await storageArea.set(payload);
+      return {
+        moved: true,
+        stats,
+        categories,
+        partialTags: payload.partialTags ?? res?.partialTags ?? [],
+        notifySettings: payload.notifySettings ?? res?.notifySettings ?? {}
+      };
     },
 
     async removeCategoryRule({ key }) {
@@ -214,9 +336,38 @@
     },
 
     async clearScope({ tagKey = null, type = 'all' }) {
-      const res = await storageArea.get(['bannedChannels', 'blockedLogs']);
+      const res = await storageArea.get([
+        'bannedChannels',
+        'blockedLogs',
+        'blockedTagStats',
+        'blockedTags',
+        'blockedCategories'
+      ]);
       const cleaned = txClearScope(res, tagKey, type);
-      await storageArea.set({ bannedChannels: cleaned.bannedChannels, blockedLogs: cleaned.blockedLogs });
+      const payload = {
+        bannedChannels: cleaned.bannedChannels,
+        blockedLogs: cleaned.blockedLogs
+      };
+      if (type === 'all') {
+        // Clearing a complete scope also resets its displayed block count.
+        const stats = txStatsFrom(res);
+        const categories = txCategoryRulesFrom(res?.blockedCategories);
+        const key = tagKey ? txNormKey(tagKey) : '';
+        if (key) {
+          if (stats[key]) stats[key] = { ...stats[key], count: 0 };
+        } else {
+          for (const [ruleKey, rule] of Object.entries(stats)) {
+            stats[ruleKey] = { ...rule, count: 0 };
+          }
+          for (const [ruleKey, rule] of Object.entries(categories)) {
+            categories[ruleKey] = { ...rule, count: 0 };
+          }
+        }
+        payload.blockedTagStats = stats;
+        payload.blockedTags = Object.keys(stats);
+        if (!key) payload.blockedCategories = categories;
+      }
+      await storageArea.set(payload);
       return cleaned.count;
     },
 
@@ -275,7 +426,10 @@
       if (parsed?.blockedCategories && typeof parsed.blockedCategories === 'object') {
         const merged = txCategoryRulesFrom(res?.blockedCategories);
         for (const [key, rule] of Object.entries(txCategoryRulesFrom(parsed.blockedCategories))) {
-          if (!merged[key]) merged[key] = rule;
+          const prev = merged[key];
+          merged[key] = prev
+            ? { ...prev, count: Math.max(Number(prev.count) || 0, Number(rule.count) || 0) }
+            : rule;
         }
         payload.blockedCategories = merged;
       }
@@ -314,9 +468,11 @@
   extApi.runtime.onStartup?.addListener(() => {
     globalThis.TTB_CONTEXT_MENUS.setup();
     if (!storageArea) return;
-    runTx('pruneLogsOnStartup').catch(() => {
-      // ігноруємо помилки при старті
-    });
+    runTx('syncCategoryCounts')
+      .then(() => runTx('pruneLogsOnStartup'))
+      .catch(() => {
+        // ігноруємо помилки при старті
+      });
   });
 
   global.TTB_BACKGROUND_TRANSACTIONS = true;

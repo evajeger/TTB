@@ -1,30 +1,21 @@
-async function handleAdd() {
-  const raw = String(tagInput.value || '').trim().replace(/\s+/g, ' ');
+async function handleAddRule() {
+  const raw = String(ruleInput.value || '').trim().replace(/\s+/g, ' ');
   const key = norm(raw);
   if (!key) return;
-  await updateTagStats('addTag', { label: raw });
-  tagInput.value = '';
-  tagInput.focus();
-}
-
-addBtn.addEventListener('click', handleAdd);
-tagInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') handleAdd();
-});
-
-async function handleAddCategory() {
-  const label = String(categoryInput?.value || '').trim().replace(/\s+/g, ' ');
-  const key = norm(label);
-  if (!key) return;
-  if (await updateCategoryRules('setCategoryRule', { key, label, mode: 'ignore', onlyNew: true })) {
-    categoryInput.value = '';
+  if (ruleTypeSelect.value === 'category') {
+    if (!await updateCategoryRules('setCategoryRule', { key, label: raw, mode: 'ignore', onlyNew: true })) {
+      return;
+    }
+  } else {
+    await updateTagStats('addTag', { label: raw });
   }
-  categoryInput.focus();
+  ruleInput.value = '';
+  ruleInput.focus();
 }
 
-categoryAddBtn?.addEventListener('click', handleAddCategory);
-categoryInput?.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter') handleAddCategory();
+addRuleBtn.addEventListener('click', handleAddRule);
+ruleInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') handleAddRule();
 });
 
 langSelect?.addEventListener('change', async () => {
@@ -62,7 +53,7 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   }
   if (changes.blockedCategories) {
     categoryMap = normalizeCategoryMap(changes.blockedCategories.newValue);
-    renderCategories();
+    render();
   }
 });
 
@@ -78,8 +69,14 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
     'autoNotInterested',
     'autoNotInterestedFor'
   ]);
+  const categoryCountRes = await txCall('syncCategoryCounts', {});
+  if (!categoryCountRes.ok) {
+    console.warn('[TwitchTagBlocker] Failed to synchronize category counts');
+  }
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
-  categoryMap = normalizeCategoryMap(res?.blockedCategories);
+  categoryMap = normalizeCategoryMap(
+    categoryCountRes.ok ? categoryCountRes.result : res?.blockedCategories
+  );
   notifySettings = normalizeNotify(res?.notifySettings);
   // Прибираємо з налаштувань сповіщень теги, яких уже немає (їх могли видалити в іншій вкладці).
   const knownTags = new Set(Object.keys(tagMap));

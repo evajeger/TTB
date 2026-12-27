@@ -21,15 +21,18 @@ function scheduleFlush() {
     }
 
     const increments = pendingIncrements;
+    const categoryIncrements = pendingCategoryIncrements;
     const newLogs = pendingLogs;
     const newBans = [...pendingBans];
 
     pendingIncrements = {};
+    pendingCategoryIncrements = {};
     pendingLogs = [];
     pendingBans.clear();
 
     if (
       Object.keys(increments).length === 0 &&
+      Object.keys(categoryIncrements).length === 0 &&
       newLogs.length === 0 &&
       newBans.length === 0
     ) {
@@ -38,10 +41,13 @@ function scheduleFlush() {
 
     isFlushing = true;
     try {
-      const res = await txCall('applyDeltas', { increments, logs: newLogs, bans: newBans });
+      const res = await txCall('applyDeltas', { increments, categoryIncrements, logs: newLogs, bans: newBans });
       if (!res.ok) {
         for (const [key, addCount] of Object.entries(increments)) {
           pendingIncrements[key] = (pendingIncrements[key] || 0) + addCount;
+        }
+        for (const [key, addCount] of Object.entries(categoryIncrements)) {
+          pendingCategoryIncrements[key] = (pendingCategoryIncrements[key] || 0) + addCount;
         }
         pendingLogs.unshift(...newLogs);
         for (const ch of newBans) pendingBans.add(ch);

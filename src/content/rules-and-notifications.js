@@ -153,11 +153,16 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
   const displayCategory = rule?.label || categoryKey;
   const cleanChannel = normalizeChannel(channel);
   if (mode === 'ban') {
-    if (!cleanChannel) return;
+    if (!cleanChannel) {
+      pendingCategoryIncrements[categoryKey] = (pendingCategoryIncrements[categoryKey] || 0) + 1;
+      scheduleFlush();
+      return;
+    }
     const sessionKey = `ban::${cleanChannel}`;
     if (!bannedChannels.has(cleanChannel) && !pendingBans.has(cleanChannel)) {
       pendingBans.add(cleanChannel);
       bannedChannels.add(cleanChannel);
+      pendingCategoryIncrements[categoryKey] = (pendingCategoryIncrements[categoryKey] || 0) + 1;
     }
     if (!seenSessionBlocks.has(sessionKey)) {
       seenSessionBlocks.add(sessionKey);
@@ -175,6 +180,7 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
       );
     }
   } else {
+    pendingCategoryIncrements[categoryKey] = (pendingCategoryIncrements[categoryKey] || 0) + 1;
     pendingLogs.push({
       channel: channel || t('content.unknownChannel'),
       tag: categoryKey,

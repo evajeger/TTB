@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Twitch Tag Blocker",
-  "version": "1.5",
+  "version": "1.6",
   "description": "Hides Twitch streams matching your blocked tags or locally banned channels",
   "homepage_url": "https://github.com/evajeger/TTB",
   "permissions": ["storage", "contextMenus"],

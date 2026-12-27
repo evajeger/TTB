@@ -23,7 +23,10 @@ h2 { font-size: 18px; margin: 24px 0 12px; }
   font-size: 13px;
   color: #adadb8;
 }
-.add-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.add-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.rule-type-picker { display: flex; align-items: center; gap: 6px; color: #adadb8; font-size: 13px; }
+.rule-type-picker .mode-select { max-width: 140px; }
+.rule-status { min-height: 18px; margin: -6px 0 8px; font-size: 13px; }
 input {
   flex: 1;
   padding: 10px 12px;

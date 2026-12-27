@@ -2,12 +2,11 @@ const extApi = globalThis.browser ?? globalThis.chrome;
 const storageArea = extApi?.storage?.local;
 const i18n = globalThis.TTB_I18N;
 
-const tagInput = document.getElementById('tagInput');
-const addBtn = document.getElementById('addBtn');
-const tagList = document.getElementById('tagList');
-const categoryInput = document.getElementById('categoryInput');
-const categoryAddBtn = document.getElementById('categoryAddBtn');
-const categoryList = document.getElementById('categoryList');
+const ruleInput = document.getElementById('ruleInput');
+const addRuleBtn = document.getElementById('addRuleBtn');
+const ruleTypeSelect = document.getElementById('ruleTypeSelect');
+const ruleList = document.getElementById('ruleList');
+const ruleStatus = document.getElementById('ruleStatus');
 const summaryEl = document.getElementById('summary');
 const langSelect = document.getElementById('langSelect');
 const notifyEnabled = document.getElementById('notifyEnabled');
@@ -182,7 +181,8 @@ function normalizeCategoryMap(raw) {
     if (!key) continue;
     map[key] = {
       label: String(value?.label || rawKey).trim().replace(/\s+/g, ' ') || key,
-      mode: normMode(value?.mode)
+      mode: normMode(value?.mode),
+      count: Math.max(Number(value?.count) || 0, 0)
     };
   }
   return map;
@@ -214,11 +214,46 @@ async function updateTagStats(name, args) {
 async function updateCategoryRules(name, args) {
   const res = await txCall(name, args);
   if (!res.ok) {
-    console.warn('[TwitchTagBlocker] Не вдалося зберегти правило категорії');
+    showRuleStatus(t('options.ruleSaveFailed'));
+    console.warn('[TwitchTagBlocker] Failed to save category rule');
     return false;
   }
   categoryMap = normalizeCategoryMap(res.result);
-  renderCategories();
+  render();
+  showRuleStatus('');
+  return true;
+}
+
+function showRuleStatus(message, isError = true) {
+  if (!ruleStatus) return;
+  ruleStatus.textContent = message;
+  ruleStatus.style.color = isError ? '#ff8787' : '#69db7c';
+}
+
+async function moveRuleType(key, from, to) {
+  const res = await txCall('moveRuleType', { key, from, to });
+  if (!res.ok) {
+    showRuleStatus(t('options.ruleSaveFailed'));
+    console.warn('[TwitchTagBlocker] Failed to change rule type');
+    return false;
+  }
+  if (!res.result?.moved) {
+    showRuleStatus(
+      res.result?.reason === 'exists'
+        ? t('options.ruleTypeConflict')
+        : t('options.ruleSaveFailed')
+    );
+    return false;
+  }
+
+  tagMap = normalizeTagMap(res.result.stats, null);
+  categoryMap = normalizeCategoryMap(res.result.categories);
+  partialTags = Array.isArray(res.result.partialTags)
+    ? res.result.partialTags.map(norm).filter(Boolean)
+    : [];
+  notifySettings = normalizeNotify(res.result.notifySettings);
+  showRuleStatus('', false);
+  render();
   return true;
 }
 
