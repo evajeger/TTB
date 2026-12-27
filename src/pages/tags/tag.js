@@ -16,6 +16,14 @@ const importFile = document.getElementById('importFile');
 const searchInput = document.getElementById('searchInput');
 const typeSelect = document.getElementById('typeSelect');
 
+// Підпис кнопки очищення залежить від фільтра типу і від того, чи вибрано тег.
+function clearLabel(scoped) {
+  const keys = scoped
+    ? { all: 'tag.clearWholeTag', ban: 'tag.clearTagBans', ignore: 'tag.clearTagIgnores', manual: 'tag.clearManualBans' }
+    : { all: 'tag.clearWholeList', ban: 'tag.clearAllBans', ignore: 'tag.clearAllIgnores', manual: 'tag.clearManualBans' };
+  return t(keys[typeMode] || keys.all);
+}
+
 const MANUAL_REASON = i18n.MANUAL_REASON_LEGACY;
 let currentLang = i18n.detectDefaultLang();
 let allRows = [];
@@ -180,6 +188,7 @@ async function unblockChannel(channel) {
 
 async function render() {
   const res = await localArea.get(['blockedLogs', 'bannedChannels']);
+  updateClearButton();
   const allLogs = Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
   const bannedChannels = Array.isArray(res?.bannedChannels) ? res.bannedChannels : [];
   const bannedSet = new Set(bannedChannels.map(normChannel).filter(Boolean));
@@ -192,13 +201,21 @@ async function render() {
   renderRows();
 }
 
+// «Вручну» — це бани, які користувач заблокував сам, а не через рішення тегу.
+// Для них у журналі тег дорівнює MANUAL_REASON (або такого тегу немає взагалі).
+function matchesType(r) {
+  if (typeMode === 'all') return true;
+  if (typeMode === 'manual') return r.action === 'ban' && i18n.isManualReason(r.tag);
+  return r.action === typeMode;
+}
+
 function renderRows() {
   const query = normChannel(searchQuery);
   const banCount = allRows.filter((r) => r.action === 'ban').length;
   const ignoreCount = allRows.filter((r) => r.action === 'ignore').length;
   const rows = allRows.filter(
     (r) =>
-      (typeMode === 'all' || r.action === typeMode) &&
+      matchesType(r) &&
       (!query || normChannel(r.channel).includes(query))
   );
   const filtering = query !== '' || typeMode !== 'all';
@@ -291,9 +308,20 @@ function renderRows() {
   }
 }
 
+function updateClearButton() {
+  clearIgnoreBtn.textContent = clearLabel(Boolean(tagKey));
+  // На сторінці тегу ручні бани не належать тегу, тому кнопка там неактивна.
+  clearIgnoreBtn.disabled = Boolean(tagKey) && typeMode === 'manual';
+}
+
 clearIgnoreBtn.addEventListener('click', async () => {
-  const res = await txCall('clearIgnores', { tagKey });
-  if (!res.ok) return;
+  const label = clearIgnoreBtn.textContent;
+  if (!window.confirm(t('tag.clearConfirm', { label }))) return;
+  const res = await txCall('clearScope', { tagKey: tagKey || null, type: typeMode });
+  if (!res.ok) {
+    setStatus(t('toast.channelSaveFailed'), true);
+    return;
+  }
   setStatus(t('tag.statusClearedIgnores'));
   render();
 });
@@ -350,6 +378,7 @@ searchInput.addEventListener('keydown', (e) => {
 
 typeSelect.addEventListener('change', () => {
   typeMode = typeSelect.value;
+  updateClearButton();
   renderRows();
 });
 

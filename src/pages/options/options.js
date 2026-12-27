@@ -12,6 +12,9 @@ const notifyIgnore = document.getElementById('notifyIgnore');
 const notifyBan = document.getElementById('notifyBan');
 const notifyBannedChannel = document.getElementById('notifyBannedChannel');
 const autoNotInterested = document.getElementById('autoNotInterested');
+const autoNotIgnore = document.getElementById('autoNotIgnore');
+const autoNotBan = document.getElementById('autoNotBan');
+let autoNotTargets = { ignore: true, ban: true };
 const notifyToggle = document.getElementById('notifyToggle');
 const notifyBox = document.getElementById('notifyBox');
 const notifyWrap = document.querySelector('.notify-wrap');
@@ -95,7 +98,25 @@ notifyEnabled?.addEventListener('change', () => saveNotify({ enabled: notifyEnab
 notifyIgnore?.addEventListener('change', () => saveNotify({ ignore: notifyIgnore.checked }));
 notifyBan?.addEventListener('change', () => saveNotify({ ban: notifyBan.checked }));
 notifyBannedChannel?.addEventListener('change', () => saveNotify({ bannedChannel: notifyBannedChannel.checked }));
-autoNotInterested?.addEventListener('change', () => storageArea.set({ autoNotInterested: autoNotInterested.checked }));
+autoNotInterested?.addEventListener('change', () => {
+  storageArea.set({ autoNotInterested: autoNotInterested.checked });
+  renderAutoNotTargets();
+});
+autoNotIgnore?.addEventListener('change', () => saveAutoNotTargets({ ignore: autoNotIgnore.checked }));
+autoNotBan?.addEventListener('change', () => saveAutoNotTargets({ ban: autoNotBan.checked }));
+
+function renderAutoNotTargets() {
+  if (autoNotIgnore) autoNotIgnore.checked = autoNotTargets.ignore;
+  if (autoNotBan) autoNotBan.checked = autoNotTargets.ban;
+  const enabled = autoNotInterested?.checked === true;
+  if (autoNotIgnore) autoNotIgnore.disabled = !enabled;
+  if (autoNotBan) autoNotBan.disabled = !enabled;
+}
+
+function saveAutoNotTargets(patch) {
+  autoNotTargets = { ...autoNotTargets, ...patch };
+  return storageArea.set({ autoNotInterestedFor: autoNotTargets });
+}
 
 function initLangSelect() {
   if (!langSelect) return;
@@ -265,10 +286,32 @@ function render() {
 
     const parts = [link, select, bellBtn, partialBtn, btn];
     if (partialOn && key.length < 4) {
+      // Значок: підказка при наведенні, а клік показує текст (зручно на телефоні).
+      const shortMsg = t('options.partialShort');
       const warn = document.createElement('span');
       warn.className = 'partial-warn';
-      warn.textContent = '⚠ ' + t('options.partialShort');
-      parts.push(warn);
+      warn.textContent = '⚠';
+      warn.title = shortMsg;
+      warn.setAttribute('role', 'button');
+      warn.setAttribute('tabindex', '0');
+      warn.setAttribute('aria-label', shortMsg);
+      warn.style.cursor = 'pointer';
+      const msgEl = document.createElement('span');
+      msgEl.className = 'partial-warn-text';
+      msgEl.textContent = shortMsg;
+      msgEl.style.display = 'none';
+      const toggleMsg = () => {
+        msgEl.style.display = msgEl.style.display === 'none' ? '' : 'none';
+      };
+      warn.addEventListener('click', toggleMsg);
+      warn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleMsg();
+        }
+      });
+      // Ставимо значок одразу після тегу, поруч із кількістю заблокованих.
+      parts.splice(1, 0, warn, msgEl);
       li.classList.add('has-warn');
     }
     li.append(...parts);
@@ -329,7 +372,7 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   currentLang = await i18n.loadLang(storageArea);
   initLangSelect();
   applyLanguage();
-  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings', 'autoNotInterested']);
+  const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'notifySettings', 'autoNotInterested', 'autoNotInterestedFor']);
   tagMap = normalizeTagMap(res?.blockedTagStats, res?.blockedTags);
   notifySettings = normalizeNotify(res?.notifySettings);
   // Прибираємо з налаштувань сповіщень теги, яких уже немає (їх могли видалити в іншій вкладці).
@@ -340,6 +383,11 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
     await storageArea.set({ notifySettings });
   }
   if (autoNotInterested) autoNotInterested.checked = res?.autoNotInterested === true;
+  autoNotTargets = {
+    ignore: res?.autoNotInterestedFor?.ignore !== false,
+    ban: res?.autoNotInterestedFor?.ban !== false
+  };
+  renderAutoNotTargets();
   const partialRes = await storageArea.get(['partialTags']);
   partialTags = Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(norm).filter(Boolean) : [];
   renderNotifyControls();

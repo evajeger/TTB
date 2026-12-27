@@ -11,6 +11,8 @@ let bannedChannels = new Set();
 const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, bannedChannel: true, mutedTags: [] };
 let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
 let autoNotInterestedEnabled = false;
+// Для яких блоків натискати «Нецікаво»: ignore (тег «ігнор») і/або ban (тег «бан» або бан каналу).
+let autoNotInterestedFor = { ignore: true, ban: true };
 
 // Теги з увімкненим частковим збігом (ключі нормалізовані так само, як теги на картках).
 let partialTagSet = new Set();
@@ -37,6 +39,10 @@ function refreshAfterPartialChange() {
     if (!findMatchingTagKey(extractTagTexts(card))) showCard(card);
   });
   filterStreams();
+}
+
+function normalizeAutoNotTargets(raw) {
+  return { ignore: raw?.ignore !== false, ban: raw?.ban !== false };
 }
 
 function normalizeNotifySettings(raw) {
@@ -528,6 +534,13 @@ function getScrollParent(el) {
 async function markNotInterested(card) {
   if (!autoNotInterestedEnabled || !isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
 
+  const action = card.dataset.tagBlockedAction;
+  if (!autoNotInterestedFor[action]) {
+    // Цей тип блоку не вибрано: знімаємо позначку, щоб картку можна було обробити пізніше.
+    delete card.dataset.ttbNotInterested;
+    return;
+  }
+
   const trigger = findMoreButton(card);
   if (!trigger) {
     debugLog('Кнопку «⋮» не знайдено на картці');
@@ -536,57 +549,41 @@ async function markNotInterested(card) {
   // Якщо вже відкрито чуже меню, не чіпаємо його: не знаємо, чия це картка.
   if (findReportButtons().length) return;
 
-  // Меню і фокус можуть прокрутити сторінку до себе, тому запам'ятовуємо позицію і повертаємо її.
-  const scroller = getScrollParent(card);
-  const saved = { x: window.scrollX, y: window.scrollY, top: scroller ? scroller.scrollTop : 0 };
-  const savedHref = location.href;
-  const restore = () => {
-    // Якщо сторінка перейшла на інший маршрут або сайт сам суттєво змістив позицію, не повертаємо її.
-    if (location.href !== savedHref) return;
-    const moved = Math.abs(window.scrollY - saved.y) + (scroller ? Math.abs(scroller.scrollTop - saved.top) : 0);
-    if (moved > 200) return;
-    window.scrollTo(saved.x, saved.y);
-    if (scroller) scroller.scrollTop = saved.top;
-  };
-
+  // Відновлення позиції прибрано: сам клік не скролить, а скрол користувача не має перебиватися.
   const since = performance.now();
   let interrupted = false;
-  try {
-    trigger.click();
+  trigger.click();
 
-    for (let i = 0; i < 10; i++) {
-      await sleep(150);
-      // Користувач сам щось робить: не втручаємось, а картку спробуємо пізніше.
-      if (lastUserScrollAt > since) {
-        interrupted = true;
-        break;
-      }
-      // Наше меню не відкрилося: нічого натискати.
-      if (trigger.getAttribute('aria-expanded') !== 'true') {
-        debugLog('Меню «⋮» не відкрилося');
-        break;
-      }
-      // Відкрите має бути рівно одне меню. Якщо їх кілька, не знаємо, яке наше.
-      if (findReportButtons().length > 1) {
-        debugLog('Відкрито кілька меню, пропускаємо');
-        break;
-      }
-      const item = findNotInterestedInOpenMenu();
-      if (item) {
-        item.click();
-        return 'done';
-      }
+  for (let i = 0; i < 10; i++) {
+    await sleep(150);
+    // Користувач сам щось робить: не втручаємось, а картку спробуємо пізніше.
+    if (lastUserScrollAt > since) {
+      interrupted = true;
+      break;
     }
-    debugLog('Пункт «Нецікаво» не знайдено в меню');
-
-    // Наше меню лишилося відкритим: закриваємо його тим самим кліком по кнопці.
-    if (trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
-      trigger.click();
+    // Наше меню не відкрилося: нічого натискати.
+    if (trigger.getAttribute('aria-expanded') !== 'true') {
+      debugLog('Меню «⋮» не відкрилося');
+      break;
     }
-    return interrupted ? 'interrupted' : 'skipped';
-  } finally {
-    keepPositionFor(restore, since, 1000);
+    // Відкрите має бути рівно одне меню. Якщо їх кілька, не знаємо, яке наше.
+    if (findReportButtons().length > 1) {
+      debugLog('Відкрито кілька меню, пропускаємо');
+      break;
+    }
+    const item = findNotInterestedInOpenMenu();
+    if (item) {
+      item.click();
+      return 'done';
+    }
   }
+  debugLog('Пункт «Нецікаво» не знайдено в меню');
+
+  // Наше меню лишилося відкритим: закриваємо його тим самим кліком по кнопці.
+  if (trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
+    trigger.click();
+  }
+  return interrupted ? 'interrupted' : 'skipped';
 }
 
 // Час останнього скролу користувачем: тоді ми не втручаємось у позицію.
@@ -594,17 +591,6 @@ let lastUserScrollAt = 0;
 ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((ev) =>
   window.addEventListener(ev, () => { lastUserScrollAt = performance.now(); }, { passive: true })
 );
-
-// Тримаємо позицію, поки Twitch перемальовує картки після кліку, але не чіпаємо скрол користувача.
-// Як тільки користувач сам прокрутив або натиснув щось після початку операції, позицію не повертаємо.
-function keepPositionFor(restore, since, ms) {
-  const step = () => {
-    if (lastUserScrollAt > since) return;
-    restore();
-    if (performance.now() - since < ms) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 
 // Черга по одній картці за раз, щоб не клікати меню паралельно.
 let notInterestedReady = false;
@@ -935,6 +921,8 @@ async function loadInitial() {
   notifySettings = normalizeNotifySettings(notifyRes?.notifySettings);
   const autoRes = await areaGet(localArea, ['autoNotInterested']);
   autoNotInterestedEnabled = autoRes?.autoNotInterested === true;
+  const autoTargetsRes = await areaGet(localArea, ['autoNotInterestedFor']);
+  autoNotInterestedFor = normalizeAutoNotTargets(autoTargetsRes?.autoNotInterestedFor);
   const partialRes = await areaGet(localArea, ['partialTags']);
   partialTagSet = new Set(
     Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(normalizeTagKey).filter(Boolean) : []
@@ -1013,6 +1001,10 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   }
   if (changes.autoNotInterested) {
     autoNotInterestedEnabled = changes.autoNotInterested.newValue === true;
+    if (autoNotInterestedEnabled) catchUpNotInterested();
+  }
+  if (changes.autoNotInterestedFor) {
+    autoNotInterestedFor = normalizeAutoNotTargets(changes.autoNotInterestedFor.newValue);
     if (autoNotInterestedEnabled) catchUpNotInterested();
   }
   if (changes.partialTags) {

@@ -150,6 +150,116 @@ function txLogsFrom(res) {
   return Array.isArray(res?.blockedLogs) ? res.blockedLogs : [];
 }
 
+// Переводить усі канали, заблоковані через тег, у режим тега (ban або ignore).
+function txApplyModeToTagChannels(res, tagKey, mode) {
+  const key = txNormKey(tagKey);
+  const bans = txBansFrom(res);
+  const logs = txLogsFrom(res);
+  const targets = new Set(
+    logs
+      .filter((e) => txNormKey(e?.tag) === key)
+      .map((e) => txNormChannel(e?.channel))
+      .filter(Boolean)
+  );
+  if (!targets.size) return null;
+
+  const nextLogs = [];
+  for (const e of logs) {
+    const target = txNormChannel(e?.channel);
+    const ownTag = txNormKey(e?.tag) === key;
+    // Змінюються лише записи цього тегу; записи інших тегів лишаються як були.
+    nextLogs.push(targets.has(target) && ownTag ? { ...e, action: mode } : e);
+  }
+
+  for (const target of targets) {
+    if (mode === 'ban') {
+      bans.add(target);
+    } else {
+      // Ігнор діє на тег, тому канал розбанюється лише якщо немає іншого бану (іншого тегу або ручного).
+      const otherBan = nextLogs.some((e) => e?.action === 'ban' && txNormChannel(e?.channel) === target);
+      if (!otherBan) bans.delete(target);
+    }
+  }
+
+  return {
+    bannedChannels: [...bans],
+    count: targets.size,
+    blockedLogs: [
+      ...txDedupeBanLogs(nextLogs),
+      ...nextLogs.filter((e) => e?.action !== 'ban').slice(0, 200)
+    ]
+  };
+}
+
+// Видаляє записи тегу з журналу та знімає бани, які були лише через цей тег.
+// Ручні бани та бани через інші теги лишаються.
+function txRemoveTagChannels(res, tagKey) {
+  const key = txNormKey(tagKey);
+  const bans = txBansFrom(res);
+  const logs = txLogsFrom(res);
+  if (!logs.some((e) => txNormKey(e?.tag) === key)) return null;
+
+  const keep = logs.filter((e) => txNormKey(e?.tag) !== key);
+  const affected = new Set(
+    logs
+      .filter((e) => txNormKey(e?.tag) === key && e?.action === 'ban')
+      .map((e) => txNormChannel(e?.channel))
+      .filter(Boolean)
+  );
+  for (const target of affected) {
+    const otherBan = keep.some((e) => e?.action === 'ban' && txNormChannel(e?.channel) === target);
+    if (!otherBan) bans.delete(target);
+  }
+
+  return {
+    bannedChannels: [...bans],
+    blockedLogs: [
+      ...txDedupeBanLogs(keep),
+      ...keep.filter((e) => e?.action !== 'ban').slice(0, 200)
+    ]
+  };
+}
+
+// Очищає записи за областю: тег (або всі теги) і тип (all / ban / ignore / manual).
+// Бани знімаються лише тоді, коли немає іншої причини бану.
+function txClearScope(res, tagKey, type) {
+  const key = tagKey ? txNormKey(tagKey) : '';
+  const bans = txBansFrom(res);
+  const logs = txLogsFrom(res);
+  const inScope = (e) => {
+    if (key && txNormKey(e?.tag) !== key) return false;
+    if (type === 'ignore') return e?.action === 'ignore';
+    if (type === 'ban') return e?.action === 'ban';
+    if (type === 'manual') return e?.action === 'ban' && i18n.isManualReason(e?.tag);
+    return true;
+  };
+  const removed = logs.filter(inScope);
+  const kept = logs.filter((e) => !inScope(e));
+
+  const affected = new Set(
+    removed.filter((e) => e?.action === 'ban').map((e) => txNormChannel(e?.channel)).filter(Boolean)
+  );
+  // Без вибраного тегу бани без журналу є ручними: їх теж очищаємо, якщо тип це охоплює.
+  if (!key && type !== 'ignore') {
+    for (const ch of bans) {
+      if (!kept.some((e) => e?.action === 'ban' && txNormChannel(e?.channel) === ch)) affected.add(ch);
+    }
+  }
+  for (const target of affected) {
+    const otherBan = kept.some((e) => e?.action === 'ban' && txNormChannel(e?.channel) === target);
+    if (!otherBan) bans.delete(target);
+  }
+
+  return {
+    count: removed.length,
+    bannedChannels: [...bans],
+    blockedLogs: [
+      ...txDedupeBanLogs(kept),
+      ...kept.filter((e) => e?.action !== 'ban').slice(0, 200)
+    ]
+  };
+}
+
 const TX = {
   // Підсумки з контентного скрипта: лічильники, логи ігнорів і нові бани.
   async applyDeltas({ increments = {}, logs = [], bans = [] }) {
@@ -185,16 +295,28 @@ const TX = {
 
   // Режим тегу з контентного скрипта або зі сторінки опцій.
   async setTagMode({ key, label, mode, onlyExisting = false }) {
-    const res = await storageArea.get(['blockedTagStats', 'blockedTags']);
+    const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'bannedChannels', 'blockedLogs']);
     const stats = txStatsFrom(res);
     const prev = stats[key];
     if (onlyExisting && !prev) return stats;
+    const newMode = txNormMode(mode);
     stats[key] = {
       label: prev?.label || label || key,
       count: Number(prev?.count) || 0,
-      mode: txNormMode(mode)
+      mode: newMode
     };
-    await storageArea.set({ blockedTagStats: stats, blockedTags: Object.keys(stats) });
+    const payload = { blockedTagStats: stats, blockedTags: Object.keys(stats) };
+    // Канали цього тегу отримують той самий статус, що й сам тег.
+    if (prev?.mode !== newMode) {
+      const channelPayload = txApplyModeToTagChannels(res, key, newMode);
+      if (channelPayload) {
+        // Лічильник показує поточну кількість заблокованих каналів, а не кількість переключень.
+        const { count, ...rest } = channelPayload;
+        stats[key] = { ...stats[key], count };
+        Object.assign(payload, rest);
+      }
+    }
+    await storageArea.set(payload);
     return stats;
   },
 
@@ -210,11 +332,18 @@ const TX = {
   },
 
   async removeTag({ key }) {
-    const res = await storageArea.get(['blockedTagStats', 'blockedTags']);
+    const res = await storageArea.get(['blockedTagStats', 'blockedTags', 'bannedChannels', 'blockedLogs']);
     const stats = txStatsFrom(res);
-    if (!stats[key]) return stats;
-    delete stats[key];
-    await storageArea.set({ blockedTagStats: stats, blockedTags: Object.keys(stats) });
+    const payload = {};
+    if (stats[key]) {
+      delete stats[key];
+      payload.blockedTagStats = stats;
+      payload.blockedTags = Object.keys(stats);
+    }
+    const cleaned = txRemoveTagChannels(res, key);
+    if (cleaned) Object.assign(payload, cleaned);
+    if (!Object.keys(payload).length) return stats;
+    await storageArea.set(payload);
     return stats;
   },
 
@@ -286,6 +415,13 @@ const TX = {
       blockedLogs: txLogsFrom(res).filter((e) => txNormChannel(e?.channel) !== target)
     });
     return true;
+  },
+
+  async clearScope({ tagKey = null, type = 'all' }) {
+    const res = await storageArea.get(['bannedChannels', 'blockedLogs']);
+    const cleaned = txClearScope(res, tagKey, type);
+    await storageArea.set({ bannedChannels: cleaned.bannedChannels, blockedLogs: cleaned.blockedLogs });
+    return cleaned.count;
   },
 
   async clearIgnores({ tagKey }) {

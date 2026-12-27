@@ -208,8 +208,8 @@
     }
     .btn-partial:hover { background: #464652; }
     .btn-partial.on { background: #9147ff; color: #fff; }
-    li.has-warn { flex-wrap: wrap; }
-    .partial-warn { flex-basis: 100%; font-size: 12px; color: #ffc078; }
+    .partial-warn { font-size: 13px; color: #ffc078; margin-left: 2px; }
+    .partial-warn-text { font-size: 12px; color: #ffc078; margin-left: 4px; }
     @media (min-width: 1000px) {
       body { position: relative; }
       .notify-btn { display: none; }
@@ -247,6 +247,10 @@
           <div class="notify-sep"></div>
           <div class="notify-title" data-i18n="options.autoNotTitle">Рекомендації</div>
           <label class="check"><input id="autoNotInterested" type="checkbox" /> <span data-i18n="options.autoNotLabel">Автоматично натискати «Нецікаво»</span></label>
+          <div class="notify-sub" style="padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+            <label class="check"><input id="autoNotIgnore" type="checkbox" /> <span data-i18n="options.autoNotIgnore">Стріми з тегом «ігнор»</span></label>
+            <label class="check"><input id="autoNotBan" type="checkbox" /> <span data-i18n="options.autoNotBan">Стріми з тегом «бан»</span></label>
+          </div>
           <div class="notify-help" data-i18n="options.autoNotHelp">Коли розширення ховає стрім із заблокованим тегом, воно натискає на Twitch «Нецікаво». Twitch тоді замінює картку новим стрімом, а не залишає порожнє місце. За замовчуванням вимкнено: розширення тоді тільки приховує стріми.</div>
         </div>
       </div>

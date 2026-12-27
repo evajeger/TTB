@@ -9,11 +9,12 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 ## How It Works
 
 - **Tag rules (`Ignore` or `Local Ban`):**
-  - **Ignore** — hides matching stream cards from the current view and logs the hit.
-  - **Ban (local)** — hides the stream card and adds the channel to your local ban list so it stays hidden even on streams without that tag.
+  - **Ignore** — hides matching stream cards for this tag only. A channel that also has other tags stays visible; it is hidden only when a blocked tag matches.
+  - **Ban (local)** — blocks the channel itself: it stays hidden on every stream, regardless of its tags.
+  - Changing a tag's mode also changes every channel that was blocked through it (Ignore ↔ Ban).
   - **Partial match (optional, per tag)** — with the `~` button on the settings page, a tag also matches when it appears inside a longer word (for example `спілкування` also matches `спілкуванняТут`). Off by default; short tags (3 characters or fewer) show a warning.
 - **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tags with the bell icon.
-- **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings.
+- **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings and choose whether it applies to ignored streams, banned streams, or both.
 - **Right-click context menu on Twitch:**
   - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.
   - *Ban channel* — right-click a stream card or channel link to ban the channel locally.
@@ -21,6 +22,8 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
   - Click the **TTB** toolbar icon to open settings, switch language (**Українська / English**), manage tags, switch modes, and view counts.
   - View all banned channels and ignore logs, unban or change channel modes, and **Export / Import JSON** backups.
   - Ignore logs are automatically cleared on browser startup while local bans are kept.
+  - Clear the list by type (all, bans, ignores, or manual bans): per tag on the tag page, or for the whole list on the overview page.
+  - Removing a tag with the **−** button also removes its channels from the lists. Channels banned only through that tag are unbanned; manual bans stay.
 
 ## Localization
 
@@ -52,7 +55,7 @@ TTB/
     │   ├── options/           # Settings & language switcher page
     │   └── tags/              # Banned channels & JSON backup page
     └── shared/
-        └── i18n.js            # Localization module (uk / en)
+        └── i18n.js            # Localization module (19 languages)
 ```
 
 ## Development
@@ -64,5 +67,5 @@ python3 build.py
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.4.zip`
-- `dist/ttb-chrome-v1.4.zip`
+- `dist/ttb-firefox-v1.5.zip`
+- `dist/ttb-chrome-v1.5.zip`
