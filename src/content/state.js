@@ -9,15 +9,23 @@ let tagMap = {};
 let categoryMap = {};
 let bannedChannels = new Set();
 
-const DEFAULT_NOTIFY_SETTINGS = { enabled: true, ignore: true, ban: true, bannedChannel: true, mutedTags: [] };
+const DEFAULT_NOTIFY_SETTINGS = {
+  enabled: true,
+  ignore: true,
+  ban: true,
+  bannedChannel: true,
+  mutedTags: [],
+  mutedCategories: []
+};
 let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
 let autoNotInterestedEnabled = false;
 // Для яких блоків натискати «Нецікаво»: ignore (тег «ігнор») і/або ban (тег «бан» або бан каналу).
 let autoNotInterestedFor = { ignore: true, ban: true };
 const restoredCards = new WeakMap();
 
-// Теги з увімкненим частковим збігом (ключі нормалізовані так само, як теги на картках).
+// Частковий збіг зберігається окремо для тегів і категорій, щоб однакові назви не конфліктували.
 let partialTagSet = new Set();
+let partialCategorySet = new Set();
 
 // Ключ правила, що підходить до картки: спочатку точний збіг, потім частковий.
 function findMatchingTagKey(cardTags) {
@@ -48,7 +56,15 @@ function normalizeCategoryMap(raw) {
 }
 
 function findMatchingCategoryKey(card) {
-  return extractCategoryTexts(card).find((category) => categoryMap[category]) || null;
+  const categories = extractCategoryTexts(card);
+  const exactMatch = categories.find((category) => categoryMap[category]);
+  if (exactMatch) return exactMatch;
+  for (const category of categories) {
+    for (const key of partialCategorySet) {
+      if (categoryMap[key] && category.includes(key)) return key;
+    }
+  }
+  return null;
 }
 
 // Після зміни режиму часткового збігу знімаємо приховування з карток, які більше не підходять.
@@ -78,13 +94,17 @@ function normalizeNotifySettings(raw) {
     ignore: raw?.ignore !== false,
     ban: raw?.ban !== false,
     bannedChannel: raw?.bannedChannel !== false,
-    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(normalizeTagKey).filter(Boolean) : []
+    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(normalizeTagKey).filter(Boolean) : [],
+    mutedCategories: Array.isArray(raw?.mutedCategories)
+      ? raw.mutedCategories.map(normalizeTagKey).filter(Boolean)
+      : []
   };
 }
 
-function shouldNotify(type, tagKey) {
+function shouldNotify(type, tagKey, ruleType = 'tag') {
   if (!notifySettings.enabled || !notifySettings[type]) return false;
-  return !(tagKey && notifySettings.mutedTags.includes(tagKey));
+  const mutedRules = ruleType === 'category' ? notifySettings.mutedCategories : notifySettings.mutedTags;
+  return !(tagKey && mutedRules.includes(tagKey));
 }
 
 let pendingIncrements = {};

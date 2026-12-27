@@ -63,8 +63,8 @@ function tickAutoToasts() {
   }
 }
 
-function notifyAutoBlock(type, tagKey, message) {
-  if (!shouldNotify(type, tagKey)) return;
+function notifyAutoBlock(type, tagKey, message, ruleType = 'tag') {
+  if (!shouldNotify(type, tagKey, ruleType)) return;
   const last = autoToastQueue[autoToastQueue.length - 1];
   if (last && last.text === message) {
     last.count += 1;
@@ -176,7 +176,8 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
       notifyAutoBlock(
         'ban',
         categoryKey,
-        t('toast.autoBannedCategory', { channel, category: displayCategory })
+        t('toast.autoBannedCategory', { channel, category: displayCategory }),
+        'category'
       );
     }
   } else {
@@ -194,7 +195,8 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
       t('toast.autoIgnoredCategory', {
         channel: channel || t('content.unknownChannel'),
         category: displayCategory
-      })
+      }),
+      'category'
     );
   }
   scheduleFlush();

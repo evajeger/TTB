@@ -47,6 +47,12 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
       : [];
     render();
   }
+  if (changes.partialCategories) {
+    partialCategories = Array.isArray(changes.partialCategories.newValue)
+      ? changes.partialCategories.newValue.map(norm).filter(Boolean)
+      : [];
+    render();
+  }
   if (changes.blockedTagStats?.newValue) {
     tagMap = normalizeTagMap(changes.blockedTagStats.newValue, null);
     render();
@@ -80,9 +86,18 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
   notifySettings = normalizeNotify(res?.notifySettings);
   // Прибираємо з налаштувань сповіщень теги, яких уже немає (їх могли видалити в іншій вкладці).
   const knownTags = new Set(Object.keys(tagMap));
-  const prunedMuted = notifySettings.mutedTags.filter((k) => knownTags.has(k));
-  if (prunedMuted.length !== notifySettings.mutedTags.length) {
-    notifySettings = { ...notifySettings, mutedTags: prunedMuted };
+  const knownCategories = new Set(Object.keys(categoryMap));
+  const prunedMutedTags = notifySettings.mutedTags.filter((key) => knownTags.has(key));
+  const prunedMutedCategories = notifySettings.mutedCategories.filter((key) => knownCategories.has(key));
+  if (
+    prunedMutedTags.length !== notifySettings.mutedTags.length ||
+    prunedMutedCategories.length !== notifySettings.mutedCategories.length
+  ) {
+    notifySettings = {
+      ...notifySettings,
+      mutedTags: prunedMutedTags,
+      mutedCategories: prunedMutedCategories
+    };
     await storageArea.set({ notifySettings });
   }
   if (autoNotInterested) autoNotInterested.checked = res?.autoNotInterested === true;
@@ -91,8 +106,11 @@ extApi?.storage?.onChanged?.addListener((changes, areaName) => {
     ban: res?.autoNotInterestedFor?.ban !== false
   };
   renderAutoNotTargets();
-  const partialRes = await storageArea.get(['partialTags']);
+  const partialRes = await storageArea.get(['partialTags', 'partialCategories']);
   partialTags = Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(norm).filter(Boolean) : [];
+  partialCategories = Array.isArray(partialRes?.partialCategories)
+    ? partialRes.partialCategories.map(norm).filter(Boolean)
+    : [];
   renderNotifyControls();
   render();
 })();

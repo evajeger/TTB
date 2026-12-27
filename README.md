@@ -14,19 +14,15 @@ A lightweight browser extension (Manifest V3) for Firefox and Chrome that hides 
 
 Everything runs **100% locally** using `storage.local` — no accounts, no tracking, and no data is sent anywhere.
 
-**Available on the [Chrome Web Store](https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee).**
-
-**Available on the [Mozilla add-ons](https://addons.mozilla.org/en-US/firefox/addon/twitch-tag-blocker).**
-
 ## How It Works
 
 - **Tag rules (`Ignore` or `Local Ban`):**
   - **Ignore** — hides matching stream cards for this tag only. A channel that also has other tags stays visible; it is hidden only when a blocked tag matches.
   - **Ban (local)** — blocks the channel itself: it stays hidden on every stream, regardless of its tags.
   - Changing a tag's mode also changes every channel that was blocked through it (Ignore ↔ Ban).
-  - **Partial match (optional, per tag)** — with the `~` button on the settings page, a tag also matches when it appears inside a longer word (for example `спілкування` also matches `спілкуванняТут`). Off by default; short tags (3 characters or fewer) show a warning.
-- **Unified rules (`Tag` or `Category`, each with `Ignore` or `Local Ban`):** add and manage both types in one settings list. Category matching is exact; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
-- **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tags with the bell icon.
+- **Partial match (optional, per rule)** — with the `~` button on the settings page, a tag or category also matches when it appears inside a longer name (for example `Final Fantasy` matches `Final Fantasy XIV`). Off by default; short rule names (3 characters or fewer) show a warning.
+- **Unified rules (`Tag` or `Category`, each with `Ignore` or `Local Ban`):** add and manage both types in one settings list. Category matching is exact unless partial matching is enabled; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
+- **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tag/category rules with the bell icon.
 - **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings and choose whether it applies to ignored streams, banned streams, or both.
 - **Right-click context menu on Twitch:**
   - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.

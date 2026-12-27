@@ -11,9 +11,14 @@ async function loadInitial() {
   autoNotInterestedEnabled = autoRes?.autoNotInterested === true;
   const autoTargetsRes = await areaGet(localArea, ['autoNotInterestedFor']);
   autoNotInterestedFor = normalizeAutoNotTargets(autoTargetsRes?.autoNotInterestedFor);
-  const partialRes = await areaGet(localArea, ['partialTags']);
+  const partialRes = await areaGet(localArea, ['partialTags', 'partialCategories']);
   partialTagSet = new Set(
     Array.isArray(partialRes?.partialTags) ? partialRes.partialTags.map(normalizeTagKey).filter(Boolean) : []
+  );
+  partialCategorySet = new Set(
+    Array.isArray(partialRes?.partialCategories)
+      ? partialRes.partialCategories.map(normalizeTagKey).filter(Boolean)
+      : []
   );
   filterStreams();
 }
@@ -106,6 +111,14 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (changes.partialTags) {
     partialTagSet = new Set(
       Array.isArray(changes.partialTags.newValue) ? changes.partialTags.newValue.map(normalizeTagKey).filter(Boolean) : []
+    );
+    refreshAfterPartialChange();
+  }
+  if (changes.partialCategories) {
+    partialCategorySet = new Set(
+      Array.isArray(changes.partialCategories.newValue)
+        ? changes.partialCategories.newValue.map(normalizeTagKey).filter(Boolean)
+        : []
     );
     refreshAfterPartialChange();
   }

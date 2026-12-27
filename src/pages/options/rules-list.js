@@ -17,7 +17,7 @@ function render() {
 
   let totalBanned = 0;
   let totalIgnored = 0;
-  for (const { rule } of tagEntries) {
+  for (const { rule } of entries) {
     const count = Number(rule?.count) || 0;
     if (normMode(rule?.mode) === 'ban') totalBanned += count;
     else totalIgnored += count;
@@ -107,63 +107,66 @@ function render() {
     });
 
     const parts = [ruleName, typeSelect, modeSelect];
-    if (type === 'tag') {
-      const muted = notifySettings.mutedTags.includes(key);
-      const bellButton = document.createElement('button');
-      bellButton.className = muted ? 'btn-bell muted' : 'btn-bell';
-      bellButton.replaceChildren(buildBellIcon());
-      bellButton.title = t(muted ? 'options.notifyTagOff' : 'options.notifyTagTitle');
-      bellButton.setAttribute('aria-label', bellButton.title);
-      bellButton.setAttribute('aria-pressed', String(!muted));
-      bellButton.addEventListener('click', () => {
-        const next = new Set(notifySettings.mutedTags);
-        if (next.has(key)) next.delete(key);
-        else next.add(key);
-        saveNotify({ mutedTags: [...next] });
+    const mutedRules = type === 'tag' ? notifySettings.mutedTags : notifySettings.mutedCategories;
+    const muted = mutedRules.includes(key);
+    const bellButton = document.createElement('button');
+    bellButton.className = muted ? 'btn-bell muted' : 'btn-bell';
+    bellButton.replaceChildren(buildBellIcon());
+    bellButton.title = t(muted ? 'options.notifyRuleOff' : 'options.notifyRuleTitle');
+    bellButton.setAttribute('aria-label', bellButton.title);
+    bellButton.setAttribute('aria-pressed', String(!muted));
+    bellButton.addEventListener('click', () => {
+      const next = new Set(mutedRules);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      saveNotify(type === 'tag'
+        ? { mutedTags: [...next] }
+        : { mutedCategories: [...next] });
+    });
+
+    const partialRules = type === 'tag' ? partialTags : partialCategories;
+    const partialOn = partialRules.includes(key);
+    const partialButton = document.createElement('button');
+    partialButton.className = partialOn ? 'btn-partial on' : 'btn-partial';
+    partialButton.textContent = '~';
+    partialButton.title = t(partialOn ? 'options.partialOn' : 'options.partialOff');
+    partialButton.setAttribute('aria-pressed', String(partialOn));
+    partialButton.addEventListener('click', () => {
+      const next = new Set(partialRules);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      if (type === 'tag') savePartial([...next]);
+      else savePartialCategories([...next]);
+    });
+    parts.push(bellButton, partialButton);
+
+    if (partialOn && key.length < 4) {
+      const shortMessage = t('options.partialShort');
+      const warning = document.createElement('span');
+      warning.className = 'partial-warn';
+      warning.textContent = '⚠';
+      warning.title = shortMessage;
+      warning.setAttribute('role', 'button');
+      warning.setAttribute('tabindex', '0');
+      warning.setAttribute('aria-label', shortMessage);
+      warning.style.cursor = 'pointer';
+
+      const warningMessage = document.createElement('span');
+      warningMessage.className = 'partial-warn-text';
+      warningMessage.textContent = shortMessage;
+      warningMessage.style.display = 'none';
+      const toggleMessage = () => {
+        warningMessage.style.display = warningMessage.style.display === 'none' ? '' : 'none';
+      };
+      warning.addEventListener('click', toggleMessage);
+      warning.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          toggleMessage();
+        }
       });
-
-      const partialOn = partialTags.includes(key);
-      const partialButton = document.createElement('button');
-      partialButton.className = partialOn ? 'btn-partial on' : 'btn-partial';
-      partialButton.textContent = '~';
-      partialButton.title = t(partialOn ? 'options.partialOn' : 'options.partialOff');
-      partialButton.setAttribute('aria-pressed', String(partialOn));
-      partialButton.addEventListener('click', () => {
-        const next = new Set(partialTags);
-        if (next.has(key)) next.delete(key);
-        else next.add(key);
-        savePartial([...next]);
-      });
-      parts.push(bellButton, partialButton);
-
-      if (partialOn && key.length < 4) {
-        const shortMessage = t('options.partialShort');
-        const warning = document.createElement('span');
-        warning.className = 'partial-warn';
-        warning.textContent = '⚠';
-        warning.title = shortMessage;
-        warning.setAttribute('role', 'button');
-        warning.setAttribute('tabindex', '0');
-        warning.setAttribute('aria-label', shortMessage);
-        warning.style.cursor = 'pointer';
-
-        const warningMessage = document.createElement('span');
-        warningMessage.className = 'partial-warn-text';
-        warningMessage.textContent = shortMessage;
-        warningMessage.style.display = 'none';
-        const toggleMessage = () => {
-          warningMessage.style.display = warningMessage.style.display === 'none' ? '' : 'none';
-        };
-        warning.addEventListener('click', toggleMessage);
-        warning.addEventListener('keydown', (event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            toggleMessage();
-          }
-        });
-        parts.splice(1, 0, warning, warningMessage);
-        li.classList.add('has-warn');
-      }
+      parts.splice(1, 0, warning, warningMessage);
+      li.classList.add('has-warn');
     }
 
     const removeButton = document.createElement('button');

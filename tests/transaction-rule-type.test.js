@@ -85,7 +85,12 @@ test('moving a tag to a category clears tag-only bans and tag-specific settings'
       { channel: 'someone-else', tag: 'other', action: 'ignore', blockedAt: 2 }
     ],
     partialTags: ['warframe', 'other'],
-    notifySettings: { mutedTags: ['warframe', 'other'], show: true }
+    partialCategories: ['existing-category'],
+    notifySettings: {
+      mutedTags: ['warframe', 'other'],
+      mutedCategories: ['existing-category'],
+      show: true
+    }
   });
 
   const response = await tx.invoke('moveRuleType', { key: 'Warframe', from: 'tag', to: 'category' });
@@ -100,7 +105,12 @@ test('moving a tag to a category clears tag-only bans and tag-specific settings'
   });
   assert.deepEqual(JSON.parse(JSON.stringify(tx.state.bannedChannels)), []);
   assert.deepEqual(JSON.parse(JSON.stringify(tx.state.partialTags)), ['other']);
-  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.notifySettings)), { mutedTags: ['other'], show: true });
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.partialCategories)), ['existing-category', 'warframe']);
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.notifySettings)), {
+    mutedTags: ['other'],
+    mutedCategories: ['existing-category', 'warframe'],
+    show: true
+  });
   assert.equal(tx.state.blockedLogs.some((entry) => entry.tag === 'warframe'), false);
   assert.equal(tx.state.blockedLogs.some((entry) => entry.tag === 'other'), true);
 });
@@ -111,6 +121,8 @@ test('moving a category to a tag removes its category-only bans and retains othe
     blockedTags: [],
     blockedCategories: { game: { label: 'Game', mode: 'ban', count: 12 } },
     bannedChannels: ['category-only', 'also-tagged'],
+    partialCategories: ['game'],
+    notifySettings: { mutedCategories: ['game'] },
     blockedLogs: [
       { channel: 'category-only', tag: 'game', source: 'category', action: 'ban', blockedAt: 1 },
       { channel: 'also-tagged', tag: 'game', source: 'category', action: 'ban', blockedAt: 2 },
@@ -126,6 +138,12 @@ test('moving a category to a tag removes its category-only bans and retains othe
     game: { label: 'Game', count: 12, mode: 'ban' }
   });
   assert.deepEqual(JSON.parse(JSON.stringify(tx.state.blockedCategories)), {});
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.partialCategories)), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.partialTags)), ['game']);
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.notifySettings)), {
+    mutedCategories: [],
+    mutedTags: ['game']
+  });
   assert.deepEqual(JSON.parse(JSON.stringify(tx.state.bannedChannels)), ['also-tagged']);
   assert.deepEqual(JSON.parse(JSON.stringify(tx.state.blockedLogs)), [
     { channel: 'also-tagged', tag: 'other', action: 'ban', blockedAt: 3 }
@@ -247,4 +265,52 @@ test('category details do not synthesize unrelated manual bans without timestamp
     hits: 1,
     source: 'category'
   }]);
+});
+
+test('category partial matching and muted notifications are type-specific', () => {
+  const context = vm.createContext({
+    browser: {},
+    TTB_I18N: { detectDefaultLang: () => 'en' },
+    extractCategoryTexts: (card) => card
+  });
+  vm.runInContext(
+    fs.readFileSync(path.join(root, 'src/content/state.js'), 'utf8'),
+    context,
+    { filename: 'state.js' }
+  );
+  const matches = vm.runInContext(`(() => {
+    categoryMap = { 'final fantasy': { mode: 'ignore' } };
+    partialCategorySet = new Set(['final fantasy']);
+    notifySettings = normalizeNotifySettings({ mutedCategories: ['final fantasy'] });
+    return {
+      match: findMatchingCategoryKey(['final fantasy xiv']),
+      categoryNotify: shouldNotify('ignore', 'final fantasy', 'category'),
+      tagNotify: shouldNotify('ignore', 'final fantasy', 'tag')
+    };
+  })()`, context);
+
+  assert.deepEqual(JSON.parse(JSON.stringify(matches)), {
+    match: 'final fantasy',
+    categoryNotify: false,
+    tagNotify: true
+  });
+});
+
+test('removing a category rule also removes its partial and notification preferences', async () => {
+  const tx = createTransaction({
+    blockedCategories: { game: { label: 'Game', mode: 'ignore', count: 2 } },
+    partialCategories: ['game', 'other'],
+    notifySettings: { mutedCategories: ['game', 'other'], mutedTags: ['keep'] },
+    blockedLogs: []
+  });
+
+  const response = await tx.invoke('removeCategoryRule', { key: 'game' });
+
+  assert.equal(response.ok, true);
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.blockedCategories)), {});
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.partialCategories)), ['other']);
+  assert.deepEqual(JSON.parse(JSON.stringify(tx.state.notifySettings)), {
+    mutedCategories: ['other'],
+    mutedTags: ['keep']
+  });
 });

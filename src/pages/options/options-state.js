@@ -48,18 +48,28 @@ function normalizeNotify(raw) {
     ignore: raw?.ignore !== false,
     ban: raw?.ban !== false,
     bannedChannel: raw?.bannedChannel !== false,
-    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(norm).filter(Boolean) : []
+    mutedTags: Array.isArray(raw?.mutedTags) ? raw.mutedTags.map(norm).filter(Boolean) : [],
+    mutedCategories: Array.isArray(raw?.mutedCategories)
+      ? raw.mutedCategories.map(norm).filter(Boolean)
+      : []
   };
 }
 
 let notifySettings = normalizeNotify(null);
 
-// Теги з увімкненим частковим збігом.
+// Правила з увімкненим частковим збігом.
 let partialTags = [];
+let partialCategories = [];
 
 async function savePartial(next) {
   partialTags = next;
   await storageArea.set({ partialTags: next });
+  render();
+}
+
+async function savePartialCategories(next) {
+  partialCategories = next;
+  await storageArea.set({ partialCategories: next });
   render();
 }
 
@@ -250,6 +260,9 @@ async function moveRuleType(key, from, to) {
   categoryMap = normalizeCategoryMap(res.result.categories);
   partialTags = Array.isArray(res.result.partialTags)
     ? res.result.partialTags.map(norm).filter(Boolean)
+    : [];
+  partialCategories = Array.isArray(res.result.partialCategories)
+    ? res.result.partialCategories.map(norm).filter(Boolean)
     : [];
   notifySettings = normalizeNotify(res.result.notifySettings);
   showRuleStatus('', false);

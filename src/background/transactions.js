@@ -180,6 +180,7 @@
         'bannedChannels',
         'blockedLogs',
         'partialTags',
+        'partialCategories',
         'notifySettings'
       ]);
       const stats = txStatsFrom(res);
@@ -203,18 +204,24 @@
         const cleaned = txRemoveTagChannels(res, cleanKey);
         if (cleaned) Object.assign(payload, cleaned);
 
-        payload.partialTags = Array.isArray(res?.partialTags)
-          ? res.partialTags.filter((tag) => txNormKey(tag) !== cleanKey)
-          : [];
+        const partialTags = Array.isArray(res?.partialTags) ? res.partialTags : [];
+        const partialCategories = Array.isArray(res?.partialCategories) ? res.partialCategories : [];
+        const wasPartial = partialTags.some((tag) => txNormKey(tag) === cleanKey);
+        payload.partialTags = partialTags.filter((tag) => txNormKey(tag) !== cleanKey);
+        payload.partialCategories = partialCategories.filter((tag) => txNormKey(tag) !== cleanKey);
+        if (wasPartial) payload.partialCategories.push(cleanKey);
         const notifySettings = res?.notifySettings && typeof res.notifySettings === 'object'
           ? res.notifySettings
           : {};
+        const mutedTags = Array.isArray(notifySettings.mutedTags) ? notifySettings.mutedTags : [];
+        const mutedCategories = Array.isArray(notifySettings.mutedCategories) ? notifySettings.mutedCategories : [];
+        const wasMuted = mutedTags.some((tag) => txNormKey(tag) === cleanKey);
         payload.notifySettings = {
           ...notifySettings,
-          mutedTags: Array.isArray(notifySettings.mutedTags)
-            ? notifySettings.mutedTags.filter((tag) => txNormKey(tag) !== cleanKey)
-            : []
+          mutedTags: mutedTags.filter((tag) => txNormKey(tag) !== cleanKey),
+          mutedCategories: mutedCategories.filter((tag) => txNormKey(tag) !== cleanKey)
         };
+        if (wasMuted) payload.notifySettings.mutedCategories.push(cleanKey);
       } else {
         delete categories[cleanKey];
         stats[cleanKey] = {
@@ -226,6 +233,24 @@
         payload.blockedTagStats = stats;
         payload.blockedTags = Object.keys(stats);
         Object.assign(payload, txRemoveCategoryBanEntries(res, cleanKey));
+        const partialCategories = Array.isArray(res?.partialCategories) ? res.partialCategories : [];
+        const partialTags = Array.isArray(res?.partialTags) ? res.partialTags : [];
+        const wasPartial = partialCategories.some((rule) => txNormKey(rule) === cleanKey);
+        payload.partialCategories = partialCategories.filter((rule) => txNormKey(rule) !== cleanKey);
+        payload.partialTags = partialTags.filter((rule) => txNormKey(rule) !== cleanKey);
+        if (wasPartial) payload.partialTags.push(cleanKey);
+        const notifySettings = res?.notifySettings && typeof res.notifySettings === 'object'
+          ? res.notifySettings
+          : {};
+        const mutedCategories = Array.isArray(notifySettings.mutedCategories) ? notifySettings.mutedCategories : [];
+        const mutedTags = Array.isArray(notifySettings.mutedTags) ? notifySettings.mutedTags : [];
+        const wasMuted = mutedCategories.some((rule) => txNormKey(rule) === cleanKey);
+        payload.notifySettings = {
+          ...notifySettings,
+          mutedCategories: mutedCategories.filter((rule) => txNormKey(rule) !== cleanKey),
+          mutedTags: mutedTags.filter((rule) => txNormKey(rule) !== cleanKey)
+        };
+        if (wasMuted) payload.notifySettings.mutedTags.push(cleanKey);
       }
 
       await storageArea.set(payload);
@@ -234,18 +259,40 @@
         stats,
         categories,
         partialTags: payload.partialTags ?? res?.partialTags ?? [],
+        partialCategories: payload.partialCategories ?? res?.partialCategories ?? [],
         notifySettings: payload.notifySettings ?? res?.notifySettings ?? {}
       };
     },
 
     async removeCategoryRule({ key }) {
       const cleanKey = txNormKey(key);
-      const res = await storageArea.get(['blockedCategories', 'bannedChannels', 'blockedLogs']);
+      const res = await storageArea.get([
+        'blockedCategories',
+        'bannedChannels',
+        'blockedLogs',
+        'partialCategories',
+        'notifySettings'
+      ]);
       const rules = txCategoryRulesFrom(res?.blockedCategories);
       if (!rules[cleanKey]) return rules;
       delete rules[cleanKey];
       const cleaned = txRemoveCategoryBanEntries(res, cleanKey);
-      await storageArea.set({ blockedCategories: rules, ...cleaned });
+      const notifySettings = res?.notifySettings && typeof res.notifySettings === 'object'
+        ? res.notifySettings
+        : {};
+      await storageArea.set({
+        blockedCategories: rules,
+        partialCategories: Array.isArray(res?.partialCategories)
+          ? res.partialCategories.filter((rule) => txNormKey(rule) !== cleanKey)
+          : [],
+        notifySettings: {
+          ...notifySettings,
+          mutedCategories: Array.isArray(notifySettings.mutedCategories)
+            ? notifySettings.mutedCategories.filter((rule) => txNormKey(rule) !== cleanKey)
+            : []
+        },
+        ...cleaned
+      });
       return rules;
     },
 
