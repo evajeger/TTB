@@ -1,6 +1,16 @@
 # Twitch Tag Blocker (TTB)
 
-![Twitch Tag Blocker: hide Twitch streams by tag, locally](assets/promo-440x280.png)
+<p align="center">
+  <img src="assets/promo-440x280.png" alt="Twitch Tag Blocker: hide Twitch streams by tag, locally" width="440">
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee"><img src="https://img.shields.io/chrome-web-store/v/nhdglfkpaffbpbogjfoahpbncccemeee.svg?label=Chrome%20Web%20Store" alt="Chrome Web Store"></a>
+  <a href="https://addons.mozilla.org/firefox/search/?q=Twitch%20Tag%20Blocker"><img src="https://img.shields.io/badge/Firefox%20Add--on-available-orange" alt="Firefox Add-on"></a>
+  <img src="https://img.shields.io/badge/version-1.5-9147ff" alt="Version 1.5">
+  <img src="https://img.shields.io/badge/manifest-V3-blue" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/languages-19-brightgreen" alt="19 languages">
+</p>
 
 A lightweight browser extension (Manifest V3) for Firefox and Chrome that hides Twitch streams matching your blocked tags or locally banned channels.
 
