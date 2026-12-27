@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee"><img src="https://img.shields.io/badge/Chrome_Web_Store-available-4285F4" alt="Chrome Web Store"></a>
-  <img src="https://img.shields.io/badge/version-1.5-9147ff?style=flat" alt="Version 1.5">
+  <img src="assets/version-badge.svg" alt="Version 1.5">
   <img src="https://img.shields.io/badge/languages-19-brightgreen" alt="19 languages">
 </p>
 
