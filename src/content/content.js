@@ -13,6 +13,7 @@ let notifySettings = { ...DEFAULT_NOTIFY_SETTINGS };
 let autoNotInterestedEnabled = false;
 // Для яких блоків натискати «Нецікаво»: ignore (тег «ігнор») і/або ban (тег «бан» або бан каналу).
 let autoNotInterestedFor = { ignore: true, ban: true };
+const restoredCards = new WeakMap();
 
 // Теги з увімкненим частковим збігом (ключі нормалізовані так само, як теги на картках).
 let partialTagSet = new Set();
@@ -33,6 +34,7 @@ function findMatchingTagKey(cardTags) {
 // Після зміни режиму часткового збігу знімаємо приховування з карток, які більше не підходять.
 function refreshAfterPartialChange() {
   document.querySelectorAll('[data-tag-blocked-key]').forEach((card) => {
+    if (isRestoredCard(card)) return;
     if (card.dataset.tagBlockedKey === '__banned_channel__') return;
     const cleanChannel = normalizeChannel(extractChannelName(card));
     if (cleanChannel && bannedChannels.has(cleanChannel)) return;
@@ -531,6 +533,43 @@ function getScrollParent(el) {
   return null;
 }
 
+function captureScrollPosition(el) {
+  const scrollParent = getScrollParent(el);
+  return {
+    href: location.href,
+    x: window.scrollX,
+    y: window.scrollY,
+    scrollParent,
+    scrollTop: scrollParent?.scrollTop || 0
+  };
+}
+
+function restoreScrollPosition(saved, since) {
+  if (location.href !== saved.href || lastUserScrollAt > since) return;
+  if (window.scrollX !== saved.x || window.scrollY !== saved.y) {
+    const rootScroller = document.scrollingElement;
+    if (rootScroller) {
+      rootScroller.scrollLeft = saved.x;
+      rootScroller.scrollTop = saved.y;
+    } else {
+      window.scrollTo(saved.x, saved.y);
+    }
+  }
+  if (saved.scrollParent?.isConnected && saved.scrollParent.scrollTop !== saved.scrollTop) {
+    saved.scrollParent.scrollTop = saved.scrollTop;
+  }
+}
+
+function keepScrollPosition(saved, since, duration = 1500) {
+  const deadline = performance.now() + duration;
+  const restoreWhileIdle = () => {
+    if (location.href !== saved.href || lastUserScrollAt > since) return;
+    restoreScrollPosition(saved, since);
+    if (performance.now() < deadline) requestAnimationFrame(restoreWhileIdle);
+  };
+  requestAnimationFrame(restoreWhileIdle);
+}
+
 async function markNotInterested(card) {
   if (!autoNotInterestedEnabled || !isRecommendationPage() || !card.isConnected || !card.dataset.tagBlockedKey) return;
 
@@ -548,11 +587,14 @@ async function markNotInterested(card) {
   }
   // Якщо вже відкрито чуже меню, не чіпаємо його: не знаємо, чия це картка.
   if (findReportButtons().length) return;
+  if (performance.now() - lastUserScrollAt < 500) return 'interrupted';
 
-  // Відновлення позиції прибрано: сам клік не скролить, а скрол користувача не має перебиватися.
+  const savedScroll = captureScrollPosition(card);
   const since = performance.now();
   let interrupted = false;
+  keepScrollPosition(savedScroll, since);
   trigger.click();
+  restoreScrollPosition(savedScroll, since);
 
   for (let i = 0; i < 10; i++) {
     await sleep(150);
@@ -574,6 +616,7 @@ async function markNotInterested(card) {
     const item = findNotInterestedInOpenMenu();
     if (item) {
       item.click();
+      restoreScrollPosition(savedScroll, since);
       return 'done';
     }
   }
@@ -582,6 +625,7 @@ async function markNotInterested(card) {
   // Наше меню лишилося відкритим: закриваємо його тим самим кліком по кнопці.
   if (trigger.isConnected && trigger.getAttribute('aria-expanded') === 'true') {
     trigger.click();
+    restoreScrollPosition(savedScroll, since);
   }
   return interrupted ? 'interrupted' : 'skipped';
 }
@@ -667,25 +711,201 @@ function hideCard(card) {
     gridItem.style.pointerEvents = 'none';
     queueNotInterested(card);
   }
+  updateHiddenCard(gridItem, card);
 }
 
 function showCard(card) {
   const gridItem = getCardContainer(card);
   if (gridItem && gridItem.dataset.ttbHidden === '1') {
+    removeHiddenNotice(gridItem);
     delete gridItem.dataset.ttbHidden;
     gridItem.style.order = '';
     gridItem.style.visibility = '';
     gridItem.style.pointerEvents = '';
+    gridItem._ttbCard = null;
+    gridItem._ttbChannel = null;
   }
+  restoredCards.delete(card);
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
 }
 
+function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card))) {
+  if (!restoredCards.has(card)) return false;
+  if (restoredCards.get(card) === channel) return true;
+  restoredCards.delete(card);
+  delete card.dataset.tagBlockedKey;
+  delete card.dataset.tagBlockedAction;
+  delete card.dataset.ttbNotInterested;
+  return false;
+}
+
+function shouldShowHiddenNotice(card) {
+  return isRecommendationPage() && Boolean(card.dataset.tagBlockedKey);
+}
+
+function removeHiddenNotice(wrapper) {
+  if (!wrapper) return;
+  wrapper._ttbNotice?.remove();
+  wrapper._ttbNotice = null;
+  if (wrapper._ttbOriginalPosition !== undefined) {
+    wrapper.style.position = wrapper._ttbOriginalPosition;
+    wrapper._ttbOriginalPosition = undefined;
+  }
+  const card = wrapper._ttbCard;
+  if (card) {
+    if (wrapper._ttbOriginalCardVisibility !== undefined) {
+      card.style.visibility = wrapper._ttbOriginalCardVisibility;
+      wrapper._ttbOriginalCardVisibility = undefined;
+    }
+    if (wrapper._ttbOriginalCardPointerEvents !== undefined) {
+      card.style.pointerEvents = wrapper._ttbOriginalCardPointerEvents;
+      wrapper._ttbOriginalCardPointerEvents = undefined;
+    }
+  }
+}
+
+function createHiddenNotice(wrapper, card) {
+  const notice = document.createElement('div');
+  notice.dataset.ttbNotice = '1';
+  Object.assign(notice.style, {
+    position: 'absolute',
+    inset: '0',
+    zIndex: '1',
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '10px',
+    padding: '16px',
+    overflow: 'auto',
+    color: '#efeff1',
+    background: '#18181b',
+    border: '1px solid #53535f',
+    borderRadius: '4px',
+    textAlign: 'center',
+    font: '14px/1.4 Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif',
+    visibility: 'visible',
+    pointerEvents: 'auto'
+  });
+
+  const message = document.createElement('div');
+  message.dataset.ttbNoticeMessage = '1';
+  notice.appendChild(message);
+
+  const help = document.createElement('button');
+  help.type = 'button';
+  help.textContent = '?';
+  help.setAttribute('aria-label', t('content.hiddenNoticeHelp'));
+  help.title = t('content.hiddenNoticeHelp');
+  Object.assign(help.style, {
+    position: 'absolute',
+    top: '8px',
+    right: '8px',
+    width: '24px',
+    height: '24px',
+    padding: '0',
+    border: '1px solid #adadb8',
+    borderRadius: '50%',
+    color: '#efeff1',
+    background: '#26262c',
+    cursor: 'help',
+    font: 'bold 14px/1 Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif'
+  });
+  help.addEventListener('click', (event) => event.stopPropagation());
+  notice.appendChild(help);
+
+  const restore = document.createElement('button');
+  restore.type = 'button';
+  restore.dataset.ttbRestore = '1';
+  Object.assign(restore.style, {
+    padding: '7px 12px',
+    border: '1px solid #9147ff',
+    borderRadius: '4px',
+    color: '#fff',
+    background: '#772ce8',
+    cursor: 'pointer',
+    font: '600 13px Inter, Roobert, Helvetica Neue, Helvetica, Arial, sans-serif'
+  });
+  restore.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    restoredCards.set(card, normalizeChannel(extractChannelName(card)));
+    removeHiddenNotice(wrapper);
+    delete wrapper.dataset.ttbHidden;
+    wrapper.style.order = '';
+    wrapper.style.visibility = '';
+    wrapper.style.pointerEvents = '';
+    wrapper._ttbCard = null;
+    wrapper._ttbChannel = null;
+  });
+  notice.appendChild(restore);
+
+  wrapper._ttbOriginalPosition = wrapper.style.position;
+  if (getComputedStyle(wrapper).position === 'static') wrapper.style.position = 'relative';
+  if (wrapper !== card) {
+    wrapper._ttbOriginalCardVisibility = card.style.visibility;
+    wrapper._ttbOriginalCardPointerEvents = card.style.pointerEvents;
+    card.style.visibility = 'hidden';
+    card.style.pointerEvents = 'none';
+  }
+  wrapper.style.visibility = '';
+  wrapper.style.pointerEvents = '';
+  wrapper.appendChild(notice);
+  wrapper._ttbNotice = notice;
+}
+
+function updateHiddenCard(wrapper, card) {
+  if (!wrapper || wrapper.dataset.ttbHidden !== '1') return;
+  if (!shouldShowHiddenNotice(card)) {
+    removeHiddenNotice(wrapper);
+    wrapper.style.visibility = 'hidden';
+    wrapper.style.pointerEvents = 'none';
+    return;
+  }
+
+  if (!wrapper._ttbNotice) createHiddenNotice(wrapper, card);
+  const channel = extractChannelName(card) || t('content.unknownChannel');
+  const isChannelBan = card.dataset.tagBlockedKey === '__banned_channel__';
+  const message = isChannelBan
+    ? t('content.hiddenChannelBanMessage', { channel })
+    : t('content.hiddenNoticeMessage', {
+        channel,
+        tag: tagMap[card.dataset.tagBlockedKey]?.label || card.dataset.tagBlockedKey
+      });
+  wrapper._ttbNotice.querySelector('[data-ttb-notice-message]').textContent = message;
+  const restore = wrapper._ttbNotice.querySelector('[data-ttb-restore]');
+  restore.textContent = t('content.restoreStream');
+  const action = card.dataset.tagBlockedAction;
+  const isAutoClickEnabled = autoNotInterestedEnabled && autoNotInterestedFor[action];
+  const help = wrapper._ttbNotice.querySelector('button[aria-label]');
+  const helpText = t(
+    isAutoClickEnabled ? 'content.hiddenNoticeHelpActive' : 'content.hiddenNoticeHelp'
+  );
+  help.setAttribute('aria-label', helpText);
+  help.title = helpText;
+}
+
+function refreshHiddenNotices() {
+  document.querySelectorAll('[data-ttb-hidden="1"]').forEach((wrapper) => {
+    const card = wrapper._ttbCard;
+    if (!card?.isConnected || !card.dataset.tagBlockedKey) return;
+    updateHiddenCard(wrapper, card);
+  });
+}
+
 function unhideWrapper(wrapper) {
+  removeHiddenNotice(wrapper);
   delete wrapper.dataset.ttbHidden;
   wrapper.style.order = '';
   wrapper.style.visibility = '';
   wrapper.style.pointerEvents = '';
+  if (wrapper._ttbCard) {
+    delete wrapper._ttbCard.dataset.tagBlockedKey;
+    delete wrapper._ttbCard.dataset.tagBlockedAction;
+    delete wrapper._ttbCard.dataset.ttbNotInterested;
+  }
   wrapper._ttbCard = null;
   wrapper._ttbChannel = null;
 }
@@ -712,6 +932,7 @@ function syncHiddenWrappers() {
 
 function reconcileHiddenCards() {
   document.querySelectorAll('[data-tag-blocked-key]').forEach((card) => {
+    if (isRestoredCard(card)) return;
     const blockedKey = card.dataset.tagBlockedKey;
     const channel = extractChannelName(card);
     const cleanChannel = normalizeChannel(channel);
@@ -814,9 +1035,9 @@ function notifyAutoBlock(type, tagKey, message) {
 }
 
 function applyIgnoreAction(card, channel, matchedKey) {
-  hideCard(card);
   card.dataset.tagBlockedKey = matchedKey;
   card.dataset.tagBlockedAction = 'ignore';
+  hideCard(card);
 
   pendingIncrements[matchedKey] = (pendingIncrements[matchedKey] || 0) + 1;
   pendingLogs.push({
@@ -836,9 +1057,9 @@ function applyIgnoreAction(card, channel, matchedKey) {
 }
 
 function applyLocalBanAction(card, channel, matchedKey) {
-  hideCard(card);
   card.dataset.tagBlockedKey = matchedKey;
   card.dataset.tagBlockedAction = 'ban';
+  hideCard(card);
 
   const cleanChannel = normalizeChannel(channel);
   if (!cleanChannel) {
@@ -882,15 +1103,14 @@ function filterStreams() {
   let newlyHidden = 0;
 
   for (const card of cards) {
-    if (card.dataset.tagBlockedKey) continue;
-
     const channel = extractChannelName(card);
     const cleanChannel = normalizeChannel(channel);
+    if (isRestoredCard(card, cleanChannel) || card.dataset.tagBlockedKey) continue;
 
     if (cleanChannel && bannedChannels.has(cleanChannel)) {
-      hideCard(card);
       card.dataset.tagBlockedKey = '__banned_channel__';
       card.dataset.tagBlockedAction = 'ban';
+      hideCard(card);
       newlyHidden += 1;
       notifyAutoBlock('bannedChannel', null, t('toast.autoBannedChannel', { channel }));
       continue;
@@ -995,16 +1215,19 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
   if (areaName && areaName !== 'local') return;
   if (changes[i18n.STORAGE_KEY]) {
     currentLang = i18n.normalizeLang(changes[i18n.STORAGE_KEY].newValue) || i18n.detectDefaultLang();
+    refreshHiddenNotices();
   }
   if (changes.notifySettings) {
     notifySettings = normalizeNotifySettings(changes.notifySettings.newValue);
   }
   if (changes.autoNotInterested) {
     autoNotInterestedEnabled = changes.autoNotInterested.newValue === true;
+    refreshHiddenNotices();
     if (autoNotInterestedEnabled) catchUpNotInterested();
   }
   if (changes.autoNotInterestedFor) {
     autoNotInterestedFor = normalizeAutoNotTargets(changes.autoNotInterestedFor.newValue);
+    refreshHiddenNotices();
     if (autoNotInterestedEnabled) catchUpNotInterested();
   }
   if (changes.partialTags) {
@@ -1031,6 +1254,7 @@ extApi?.storage?.onChanged?.addListener(async (changes, areaName) => {
 
   tagMap = stats;
   bannedChannels = bans;
+  refreshHiddenNotices();
   reconcileHiddenCards();
   filterStreams();
 });

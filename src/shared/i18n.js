@@ -21,6 +21,14 @@
         banTag: 'Заблокувати тег',
         banChannel: 'Забанити канал'
       },
+      content: {
+        hiddenNoticeMessage: 'Стрім каналу «{channel}» приховано через тег «{tag}».',
+        hiddenChannelBanMessage: 'Стрім каналу «{channel}» приховано через локальний бан каналу.',
+        hiddenNoticeHelp: 'Автоматичне натискання «Нецікаво» для цього типу вимкнене, тому Twitch не замінює прихований стрім новою рекомендацією. Щоб отримувати нові рекомендації, увімкніть автоматичне натискання та відповідний тип («ігнор» або «бан») у налаштуваннях.',
+        hiddenNoticeHelpActive: 'Автоматичне натискання «Нецікаво» для цього типу увімкнене — розширення просить Twitch замінити картку новою рекомендацією. Якщо хочете переглянути цей стрім, натисніть кнопку нижче.',
+        restoreStream: 'Показати стрім',
+        unknownChannel: 'невідомий канал'
+      },
       options: {
         pageTitle: 'Twitch Tag Blocker — Налаштування',
         heading: 'Заблоковані теги Twitch',
@@ -117,6 +125,14 @@
         ignoreTag: 'Ignore tag',
         banTag: 'Block tag',
         banChannel: 'Ban channel'
+      },
+      content: {
+        hiddenNoticeMessage: 'The stream from channel “{channel}” was hidden because of the “{tag}” tag.',
+        hiddenChannelBanMessage: 'The stream from channel “{channel}” was hidden because the channel is locally banned.',
+        hiddenNoticeHelp: 'Automatically clicking “Not interested” is disabled for this type, so Twitch will not replace the hidden stream with a new recommendation. To get new recommendations, enable automatic clicking and the matching type (“ignore” or “ban”) in settings.',
+        hiddenNoticeHelpActive: 'Automatically clicking “Not interested” is enabled for this type, so the extension is asking Twitch to replace the card with a new recommendation. Click the button below if you want to view this stream.',
+        restoreStream: 'Show stream',
+        unknownChannel: 'unknown channel'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Settings',
