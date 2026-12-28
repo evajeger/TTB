@@ -75,12 +75,26 @@ function findStreamCards() {
 }
 
 function syncCardMenuButtons() {
+  if (!globalThis.__TTB_ATTACHED_CARD_MENU_CARDS) {
+    globalThis.__TTB_ATTACHED_CARD_MENU_CARDS = new WeakSet();
+  }
+  const attached = globalThis.__TTB_ATTACHED_CARD_MENU_CARDS;
   for (const card of findStreamCards()) {
     if (!extractChannelName(card)) continue;
+    if (attached.has(card)) {
+      if (!card.querySelector(':scope > [data-ttb-card-action]')) attached.delete(card);
+      else continue;
+    }
+    attached.add(card);
     globalThis.TTB_CARD_MENU?.attach(card);
   }
   document.querySelectorAll('.game-card').forEach((card) => {
     if (extractCategoryTexts(card).length) {
+      if (attached.has(card)) {
+        if (!card.querySelector(':scope > [data-ttb-card-action]')) attached.delete(card);
+        else return;
+      }
+      attached.add(card);
       globalThis.TTB_CARD_MENU?.attach(card);
     }
   });

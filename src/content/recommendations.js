@@ -199,13 +199,12 @@ function restoreScrollPosition(saved, since) {
 }
 
 function keepScrollPosition(saved, since, duration = 1500) {
-  const deadline = performance.now() + duration;
-  const restoreWhileIdle = () => {
-    if (location.href !== saved.href || lastUserScrollAt > since) return;
-    restoreScrollPosition(saved, since);
-    if (performance.now() < deadline) requestAnimationFrame(restoreWhileIdle);
-  };
-  requestAnimationFrame(restoreWhileIdle);
+  [50, 200, 500, duration].forEach((delay) => {
+    setTimeout(() => {
+      if (location.href !== saved.href || lastUserScrollAt > since) return;
+      restoreScrollPosition(saved, since);
+    }, delay);
+  });
 }
 
 async function markNotInterested(card) {

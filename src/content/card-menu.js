@@ -3,7 +3,7 @@
   let activeMenu = null;
   let activeAnchor = null;
   let activeAnchorRect = null;
-  let positionFrame = null;
+  let positionCheckTimer = null;
 
   function ensureStyles() {
     if (document.getElementById(STYLE_ID)) return;
@@ -42,9 +42,9 @@
     activeMenu = null;
     activeAnchor = null;
     activeAnchorRect = null;
-    if (positionFrame) {
-      cancelAnimationFrame(positionFrame);
-      positionFrame = null;
+    if (positionCheckTimer) {
+      clearTimeout(positionCheckTimer);
+      positionCheckTimer = null;
     }
   }
 
@@ -64,8 +64,8 @@
   function startPositionTracking(anchor) {
     activeAnchor = anchor;
     activeAnchorRect = anchor.getBoundingClientRect();
-    if (positionFrame) cancelAnimationFrame(positionFrame);
-    const tick = () => {
+    if (positionCheckTimer) clearTimeout(positionCheckTimer);
+    positionCheckTimer = setTimeout(() => {
       if (!activeMenu || !activeAnchor?.isConnected) {
         close();
         return;
@@ -80,9 +80,19 @@
         close();
         return;
       }
-      positionFrame = requestAnimationFrame(tick);
-    };
-    positionFrame = requestAnimationFrame(tick);
+      positionCheckTimer = setTimeout(() => {
+        if (!activeMenu || !activeAnchor?.isConnected) {
+          close();
+          return;
+        }
+        const nextRect = activeAnchor.getBoundingClientRect();
+        if (
+          Math.abs(nextRect.left - activeAnchorRect.left) > 50 ||
+          Math.abs(nextRect.top - activeAnchorRect.top) > 50
+        ) close();
+        positionCheckTimer = null;
+      }, 750);
+    }, 250);
   }
 
   function head(menu, title, backAction) {
@@ -335,6 +345,7 @@
   window.addEventListener('scroll', () => close(), true);
   window.addEventListener('wheel', () => close(), { passive: true });
   window.addEventListener('touchmove', () => close(), { passive: true });
+  window.addEventListener('resize', () => close(), { passive: true });
 
   global.TTB_CARD_MENU = { attach, close, isOpen: () => activeMenu !== null };
 })(globalThis);

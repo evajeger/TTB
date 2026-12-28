@@ -32,7 +32,7 @@ function scheduleFilter() {
     filterTimer = null;
     syncCardMenuButtons();
     filterStreams();
-  }, 180);
+  }, 250);
 }
 
 const observer = new MutationObserver(() => {

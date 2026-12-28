@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee"><img src="https://img.shields.io/badge/Chrome_Web_Store-available-4285F4" alt="Chrome Web Store"></a>
-  <img src="assets/version-badge.svg" alt="Version 1.6">
+  <img src="assets/version-badge.svg" alt="Version 1.7">
   <img src="https://img.shields.io/badge/languages-19-brightgreen" alt="19 languages">
 </p>
 
@@ -24,6 +24,9 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 - **Unified rules (`Tag` or `Category`, each with `Ignore` or `Local Ban`):** add and manage both types in one settings list. Category matching is exact unless partial matching is enabled; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
 - **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tag/category rules with the bell icon.
 - **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings and choose whether it applies to ignored streams, banned streams, or both.
+- **Inline TTB card menu:** each Twitch stream card and category card has a TTB button in the upper-right corner. It opens channel/tag/category actions, including ignore or local ban, notifications, and exact or partial matching.
+- **Category card support:** category cards on the home and directory pages expose the same category rule controls and can be replaced through “Not interested” when automatic recommendations are enabled.
+- **Lightweight card handling:** menu positioning uses one-time checks instead of continuous animation loops, DOM filtering is debounced, and already attached cards are cached to avoid repeated injection.
 - **Management & backup pages:**
   - Click the **TTB** toolbar icon to open settings, switch language, manage tag/category rules, switch modes, and view counts.
   - View all banned channels and ignore logs, unban or change channel modes, and **Export / Import JSON** backups.
@@ -44,7 +47,7 @@ To add a language, create `src/shared/locales/<code>.js`, then register it befor
 1. Click the **TTB** icon in your browser toolbar to open settings.
 2. Choose **Tag** or **Category** when adding a rule (e.g., `vtuber` or `Warframe`); choose **Ignore** or **Ban (local)** for each rule.
 3. Visit Twitch — matching stream cards are hidden automatically.
-4. Change a rule's type or action in the same list or with the TTB button on a Twitch stream card.
+4. Change a rule's type or action in the same list or with the TTB button on a Twitch stream or category card.
 5. Use **Export JSON** / **Import JSON** on the bans page to back up or move your lists.
 
 ## Project Structure
@@ -64,7 +67,8 @@ TTB/
 │   │   ├── state.js               # Content script state
 │   │   ├── twitch-dom.js          # Twitch card DOM access
 │   │   ├── card-visibility.js     # Hides or shows stream cards
-│   │   ├── context-actions.js     # Context-menu actions on the page
+│   │   ├── context-actions.js     # Shared channel and tag page actions
+│   │   ├── card-menu.js           # Inline TTB menu on stream and category cards
 │   │   ├── recommendations.js     # "Not interested" handling for recommendations
 │   │   └── rules-and-notifications.js # Rule matching and notification queue
 │   ├── pages/
@@ -107,5 +111,5 @@ node --test tests/transaction-rule-type.test.js
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.6.zip`
-- `dist/ttb-chrome-v1.6.zip`
+- `dist/ttb-firefox-v1.7.zip`
+- `dist/ttb-chrome-v1.7.zip`
