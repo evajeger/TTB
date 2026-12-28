@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Zablokovať kanál',
         cardMenuTags: 'Značky',
         cardMenuCategory: 'Kategória',
+        cardMenuUnblockChannel: 'Odblokovať kanál',
+        cardMenuUnblockTag: 'Odblokovať značku „{tag}”',
+        cardMenuUnblockCategory: 'Odblokovať kategóriu „{category}”',
         cardMenuAction: 'Akcia',
         cardMenuModeIgnore: 'Ignorovať',
         cardMenuModeBan: 'Blokovať (lokálne)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Na tejto karte streamu sa kanál nenašiel.',
         channelSaveFailed: 'Nepodarilo sa uložiť ban kanála.',
         channelAlreadyBanned: 'Kanál „{channel}“ je už lokálne zabanovaný.',
-        channelBanned: 'Kanál „{channel}“ bol lokálne zabanovaný.'
+        channelBanned: 'Kanál „{channel}“ bol lokálne zabanovaný.',
+        channelUnbanned: 'Kanál „{channel}“ bol odblokovaný.',
+        ruleUnblocked: 'Pravidlo „{rule}“ bolo odstránené.'
       }
     };
 })(globalThis);

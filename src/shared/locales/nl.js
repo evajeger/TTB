@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Kanaal blokkeren',
         cardMenuTags: 'Tags',
         cardMenuCategory: 'Categorie',
+        cardMenuUnblockChannel: 'Kanaal deblokkeren',
+        cardMenuUnblockTag: 'Tag „{tag}” deblokkeren',
+        cardMenuUnblockCategory: 'Categorie „{category}” deblokkeren',
         cardMenuAction: 'Actie',
         cardMenuModeIgnore: 'Negeren',
         cardMenuModeBan: 'Lokale blokkering',
@@ -130,7 +133,9 @@
         channelNotFound: 'Kanaal niet gevonden op deze streamkaart.',
         channelSaveFailed: 'Kan kanaalban niet opslaan.',
         channelAlreadyBanned: 'Kanaal "{channel}" is al lokaal verbannen.',
-        channelBanned: 'Kanaal "{channel}" is lokaal verbannen.'
+        channelBanned: 'Kanaal "{channel}" is lokaal verbannen.',
+        channelUnbanned: 'Kanaal "{channel}" is gedeblokkeerd.',
+        ruleUnblocked: 'Regel "{rule}" is verwijderd.'
       }
     };
 })(globalThis);

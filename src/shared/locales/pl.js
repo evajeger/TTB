@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Zbanuj kanał',
         cardMenuTags: 'Tagi',
         cardMenuCategory: 'Kategoria',
+        cardMenuUnblockChannel: 'Odblokuj kanał',
+        cardMenuUnblockTag: 'Odblokuj tag „{tag}”',
+        cardMenuUnblockCategory: 'Odblokuj kategorię „{category}”',
         cardMenuAction: 'Działanie',
         cardMenuModeIgnore: 'Ignoruj',
         cardMenuModeBan: 'Ban (lokalnie)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Nie znaleziono kanału na tej karcie transmisji.',
         channelSaveFailed: 'Nie udało się zapisać bana kanału.',
         channelAlreadyBanned: 'Kanał „{channel}” jest już lokalnie zbanowany.',
-        channelBanned: 'Kanał „{channel}” został lokalnie zbanowany.'
+        channelBanned: 'Kanał „{channel}” został lokalnie zbanowany.',
+        channelUnbanned: 'Kanał „{channel}” został odblokowany.',
+        ruleUnblocked: 'Reguła „{rule}” została usunięta.'
       }
     };
 })(globalThis);

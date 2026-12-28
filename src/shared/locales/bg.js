@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Блокирай канала',
         cardMenuTags: 'Тагове',
         cardMenuCategory: 'Категория',
+        cardMenuUnblockChannel: 'Отблокирай канала',
+        cardMenuUnblockTag: 'Отблокирай етикета „{tag}“',
+        cardMenuUnblockCategory: 'Отблокирай категорията „{category}“',
         cardMenuAction: 'Действие',
         cardMenuModeIgnore: 'Игнорирай',
         cardMenuModeBan: 'Блокирай (локално)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Каналът не е намерен на тази карта на стрийм.',
         channelSaveFailed: 'Неуспешно запазване на бана за канала.',
         channelAlreadyBanned: 'Каналът „{channel}“ вече е локално блокиран.',
-        channelBanned: 'Каналът „{channel}“ е локално блокиран.'
+        channelBanned: 'Каналът „{channel}“ е локално блокиран.',
+        channelUnbanned: 'Каналът „{channel}“ е отблокиран.',
+        ruleUnblocked: 'Правилото „{rule}“ е премахнато.'
       }
     };
 })(globalThis);
