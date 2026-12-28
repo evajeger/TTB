@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['sv'] = {
       meta: { name: 'Svenska', dateLocale: 'sv-SE' },
-      contextMenu: {
-        ignoreTag: 'Ignorera tagg',
-        banTag: 'Blockera tagg',
-        banChannel: 'Bannlys kanal'
-      },
       content: {
         hiddenNoticeMessage: 'Streamen från kanalen ”{channel}” doldes på grund av taggen ”{tag}”.',
         hiddenChannelBanMessage: 'Streamen från kanalen ”{channel}” doldes eftersom kanalen är lokalt blockerad.',
@@ -16,7 +11,25 @@
         restoreStream: 'Visa streamen',
         categoryPageNotice: 'På Twitchs kategorisidor döljer tillägget blockerade streamar i stället för att klicka på ”Inte intresserad”, på grund av sidans layout. Twitch ersätter därför inte korten med nya rekommendationer. Tack för förståelsen.',
         closeNotice: 'Stäng',
-        unknownChannel: 'okänd kanal'
+        unknownChannel: 'okänd kanal',
+        cardMenuTitle: 'TTB-åtgärder',
+        cardMenuBanChannel: 'Blockera kanal',
+        cardMenuTags: 'Taggar',
+        cardMenuCategory: 'Kategori',
+        cardMenuAction: 'Åtgärd',
+        cardMenuModeIgnore: 'Ignorera',
+        cardMenuModeBan: 'Blockera (lokalt)',
+        cardMenuNotifications: 'Aviseringar',
+        cardMenuNotificationsOn: 'På',
+        cardMenuNotificationsOff: 'Av',
+        cardMenuMatch: 'Matchning',
+        cardMenuMatchExact: 'Exakt',
+        cardMenuMatchPartial: 'Partiell',
+        cardMenuSave: 'Spara',
+        cardMenuCancel: 'Avbryt',
+        cardMenuConflict: 'Det här namnet används redan av en annan regeltyp.',
+        cardMenuSaveFailed: 'Det gick inte att spara regeln.',
+        cardMenuSaved: 'Regeln sparades.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Inställningar',
@@ -102,7 +115,7 @@
         statusImportError: 'Ogiltig JSON-säkerhetskopia.'
       },
       toast: {
-        tagNotFound: 'Taggen hittades inte — högerklicka på en tagg eller markera text.',
+        tagNotFound: 'Taggen hittades inte på detta streamkort.',
         tagSaveFailed: 'Kunde inte spara taggen i inställningarna.',
         tagActionBan: 'blockerad (lokal bannlysning)',
         tagActionIgnore: 'tillagd i ignoreringslistan',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» blockerad lokalt på grund av kategorin «{category}»',
         autoBannedChannel: '«{channel}» blockerad (kanalblockering)',
         autoMore: '{count} fler automatiska blockeringar',
-        channelNotFound: 'Kanalen hittades inte — högerklicka på ett streamkort eller en kanallänk.',
+        channelNotFound: 'Kanalen hittades inte på detta streamkort.',
         channelSaveFailed: 'Kunde inte spara kanalbannlysningen.',
         channelAlreadyBanned: 'Kanalen ”{channel}” är redan lokalt bannlyst.',
         channelBanned: 'Kanalen ”{channel}” har bannlysts lokalt.'

@@ -29,6 +29,7 @@ function showCard(card) {
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
   delete card.dataset.tagBlockedSource;
+  delete card.dataset.ttbManualAction;
 }
 
 function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card))) {
@@ -38,6 +39,7 @@ function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
   delete card.dataset.tagBlockedSource;
+  delete card.dataset.ttbManualAction;
   delete card.dataset.ttbNotInterested;
   return false;
 }
@@ -213,6 +215,7 @@ function unhideWrapper(wrapper) {
     delete wrapper._ttbCard.dataset.tagBlockedKey;
     delete wrapper._ttbCard.dataset.tagBlockedAction;
     delete wrapper._ttbCard.dataset.tagBlockedSource;
+    delete wrapper._ttbCard.dataset.ttbManualAction;
     delete wrapper._ttbCard.dataset.ttbNotInterested;
   }
   wrapper._ttbCard = null;

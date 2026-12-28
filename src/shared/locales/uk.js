@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['uk'] = {
       meta: { name: 'Українська', dateLocale: 'uk-UA' },
-      contextMenu: {
-        ignoreTag: 'Ігнорувати тег',
-        banTag: 'Заблокувати тег',
-        banChannel: 'Забанити канал'
-      },
       content: {
         hiddenNoticeMessage: 'Стрім каналу «{channel}» приховано через тег «{tag}».',
         hiddenChannelBanMessage: 'Стрім каналу «{channel}» приховано через локальний бан каналу.',
@@ -16,7 +11,25 @@
         restoreStream: 'Показати стрім',
         categoryPageNotice: 'На сторінках категорій Twitch через особливості верстки розширення лише приховує заблоковані стріми й не натискає «Нецікаво», тому Twitch не замінює їх новими рекомендаціями. Дякуємо за розуміння.',
         closeNotice: 'Закрити',
-        unknownChannel: 'невідомий канал'
+        unknownChannel: 'невідомий канал',
+        cardMenuTitle: 'Дії TTB',
+        cardMenuBanChannel: 'Заблокувати канал',
+        cardMenuTags: 'Теги',
+        cardMenuCategory: 'Категорія',
+        cardMenuAction: 'Дія',
+        cardMenuModeIgnore: 'Ігнор',
+        cardMenuModeBan: 'Бан (локально)',
+        cardMenuNotifications: 'Сповіщення',
+        cardMenuNotificationsOn: 'Увімкнено',
+        cardMenuNotificationsOff: 'Вимкнено',
+        cardMenuMatch: 'Збіг',
+        cardMenuMatchExact: 'Повний',
+        cardMenuMatchPartial: 'Частковий',
+        cardMenuSave: 'Зберегти',
+        cardMenuCancel: 'Скасувати',
+        cardMenuConflict: 'Ця назва вже використовується для іншого типу правила.',
+        cardMenuSaveFailed: 'Не вдалося зберегти правило.',
+        cardMenuSaved: 'Правило збережено.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Налаштування',
@@ -102,7 +115,7 @@
         statusImportError: 'Некоректний JSON-файл бекапу.'
       },
       toast: {
-        tagNotFound: 'Тег не знайдено — натисніть ПКМ по тегу або виділіть текст.',
+        tagNotFound: 'Тег не знайдено на цій картці стріму.',
         tagSaveFailed: 'Не вдалося зберегти тег у налаштуваннях.',
         tagActionBan: 'заблоковано (локальний бан)',
         tagActionIgnore: 'додано до ігнору',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» заблоковано локально через категорію «{category}»',
         autoBannedChannel: '«{channel}» заблоковано (бан каналу)',
         autoMore: 'Ще {count} автоматичних блоків',
-        channelNotFound: 'Канал не знайдено — натисніть ПКМ по картці стріму або посиланню на канал.',
+        channelNotFound: 'Канал не знайдено на цій картці стріму.',
         channelSaveFailed: 'Не вдалося зберегти бан каналу.',
         channelAlreadyBanned: 'Канал «{channel}» уже в локальному бані.',
         channelBanned: 'Канал «{channel}» забанено локально.'

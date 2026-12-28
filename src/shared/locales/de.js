@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['de'] = {
       meta: { name: 'Deutsch', dateLocale: 'de-DE' },
-      contextMenu: {
-        ignoreTag: 'Tag ignorieren',
-        banTag: 'Tag blockieren',
-        banChannel: 'Kanal sperren'
-      },
       content: {
         hiddenNoticeMessage: 'Der Stream des Kanals „{channel}“ wurde wegen des Tags „{tag}“ ausgeblendet.',
         hiddenChannelBanMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil der Kanal lokal gesperrt ist.',
@@ -16,7 +11,25 @@
         restoreStream: 'Stream anzeigen',
         categoryPageNotice: 'Auf Twitch-Kategorieseiten blendet die Erweiterung aufgrund des Seitenlayouts blockierte Streams nur aus und klickt nicht auf „Nicht interessiert“. Twitch ersetzt sie daher nicht durch neue Empfehlungen. Vielen Dank für Ihr Verständnis.',
         closeNotice: 'Schließen',
-        unknownChannel: 'unbekannter Kanal'
+        unknownChannel: 'unbekannter Kanal',
+        cardMenuTitle: 'TTB-Aktionen',
+        cardMenuBanChannel: 'Kanal sperren',
+        cardMenuTags: 'Tags',
+        cardMenuCategory: 'Kategorie',
+        cardMenuAction: 'Aktion',
+        cardMenuModeIgnore: 'Ignorieren',
+        cardMenuModeBan: 'Sperren (lokal)',
+        cardMenuNotifications: 'Benachrichtigungen',
+        cardMenuNotificationsOn: 'Ein',
+        cardMenuNotificationsOff: 'Aus',
+        cardMenuMatch: 'Übereinstimmung',
+        cardMenuMatchExact: 'Genaue',
+        cardMenuMatchPartial: 'Teilweise',
+        cardMenuSave: 'Speichern',
+        cardMenuCancel: 'Abbrechen',
+        cardMenuConflict: 'Dieser Name wird bereits für einen anderen Regeltyp verwendet.',
+        cardMenuSaveFailed: 'Die Regel konnte nicht gespeichert werden.',
+        cardMenuSaved: 'Regel gespeichert.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Einstellungen',
@@ -102,7 +115,7 @@
         statusImportError: 'Ungültige JSON-Backup-Datei.'
       },
       toast: {
-        tagNotFound: 'Tag nicht gefunden — Rechtsklick auf einen Tag oder Text markieren.',
+        tagNotFound: 'Tag wurde auf dieser Stream-Karte nicht gefunden.',
         tagSaveFailed: 'Tag konnte nicht in den Einstellungen gespeichert werden.',
         tagActionBan: 'blockiert (lokale Sperre)',
         tagActionIgnore: 'zur Ignorierliste hinzugefügt',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» wegen der Kategorie „{category}“ lokal gesperrt',
         autoBannedChannel: '«{channel}» gesperrt (Kanalsperre)',
         autoMore: 'Noch {count} automatische Blockierungen',
-        channelNotFound: 'Kanal nicht gefunden — Rechtsklick auf eine Stream-Karte oder einen Kanallink.',
+        channelNotFound: 'Kanal wurde auf dieser Stream-Karte nicht gefunden.',
         channelSaveFailed: 'Kanalsperre konnte nicht gespeichert werden.',
         channelAlreadyBanned: 'Kanal „{channel}“ ist bereits lokal gesperrt.',
         channelBanned: 'Kanal „{channel}“ wurde lokal gesperrt.'

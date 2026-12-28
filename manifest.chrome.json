@@ -4,7 +4,7 @@
   "version": "1.6",
   "description": "Hides Twitch streams matching your blocked tags or locally banned channels",
   "homepage_url": "https://github.com/evajeger/TTB",
-  "permissions": ["storage", "contextMenus"],
+  "permissions": ["storage"],
   "host_permissions": ["*://*.twitch.tv/*"],
   "background": {
     "service_worker": "src/background/background.js"
@@ -53,6 +53,7 @@
         "src/content/state.js",
         "src/content/twitch-dom.js",
         "src/content/context-actions.js",
+        "src/content/card-menu.js",
         "src/content/recommendations.js",
         "src/content/card-visibility.js",
         "src/content/rules-and-notifications.js",

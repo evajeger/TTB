@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['fi'] = {
       meta: { name: 'Suomi', dateLocale: 'fi-FI' },
-      contextMenu: {
-        ignoreTag: 'Ohita tunniste',
-        banTag: 'Estä tunniste',
-        banChannel: 'Estä kanava'
-      },
       content: {
         hiddenNoticeMessage: 'Kanavan ”{channel}” striimi piilotettiin tagin ”{tag}” vuoksi.',
         hiddenChannelBanMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska kanava on estetty paikallisesti.',
@@ -16,7 +11,25 @@
         restoreStream: 'Näytä striimi',
         categoryPageNotice: 'Twitchin kategoriasivuilla laajennus piilottaa estetyt striimit sivun asettelun vuoksi eikä klikkaa ”Ei kiinnosta” -painiketta. Siksi Twitch ei korvaa niitä uusilla suosituksilla. Kiitos ymmärryksestä.',
         closeNotice: 'Sulje',
-        unknownChannel: 'tuntematon kanava'
+        unknownChannel: 'tuntematon kanava',
+        cardMenuTitle: 'TTB-toiminnot',
+        cardMenuBanChannel: 'Estä kanava',
+        cardMenuTags: 'Tunnisteet',
+        cardMenuCategory: 'Kategoria',
+        cardMenuAction: 'Toiminto',
+        cardMenuModeIgnore: 'Ohita',
+        cardMenuModeBan: 'Esto (paikallinen)',
+        cardMenuNotifications: 'Ilmoitukset',
+        cardMenuNotificationsOn: 'Päällä',
+        cardMenuNotificationsOff: 'Pois',
+        cardMenuMatch: 'Täsmäys',
+        cardMenuMatchExact: 'Täydellinen',
+        cardMenuMatchPartial: 'Osittainen',
+        cardMenuSave: 'Tallenna',
+        cardMenuCancel: 'Peruuta',
+        cardMenuConflict: 'Tämä nimi on jo käytössä toisella sääntötyypillä.',
+        cardMenuSaveFailed: 'Säännön tallentaminen epäonnistui.',
+        cardMenuSaved: 'Sääntö tallennettu.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Asetukset',
@@ -102,7 +115,7 @@
         statusImportError: 'Virheellinen JSON-varmuuskopiotiedosto.'
       },
       toast: {
-        tagNotFound: 'Tunnistetta ei löytynyt — napsauta tunnistetta hiiren oikealla tai valitse teksti.',
+        tagNotFound: 'Tunnistetta ei löytynyt tältä lähetyskortilta.',
         tagSaveFailed: 'Tunnisteen tallentaminen asetuksiin epäonnistui.',
         tagActionBan: 'estetty (paikallinen esto)',
         tagActionIgnore: 'lisätty ohituslistalle',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» estetty paikallisesti kategorian «{category}» vuoksi',
         autoBannedChannel: '«{channel}» estetty (kanavan esto)',
         autoMore: '{count} automaattista estoa lisää',
-        channelNotFound: 'Kanavaa ei löytynyt — napsauta lähetyskorttia tai kanavalinkkiä hiiren oikealla.',
+        channelNotFound: 'Kanavaa ei löytynyt tältä lähetyskortilta.',
         channelSaveFailed: 'Kanavan eston tallentaminen epäonnistui.',
         channelAlreadyBanned: 'Kanava ”{channel}” on jo estetty paikallisesti.',
         channelBanned: 'Kanava ”{channel}” on estetty paikallisesti.'

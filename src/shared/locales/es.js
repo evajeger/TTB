@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['es'] = {
       meta: { name: 'Español', dateLocale: 'es-ES' },
-      contextMenu: {
-        ignoreTag: 'Ignorar etiqueta',
-        banTag: 'Bloquear etiqueta',
-        banChannel: 'Banear canal'
-      },
       content: {
         hiddenNoticeMessage: 'El stream del canal «{channel}» se ocultó por la etiqueta «{tag}».',
         hiddenChannelBanMessage: 'El stream del canal «{channel}» se ocultó porque el canal está bloqueado localmente.',
@@ -16,7 +11,25 @@
         restoreStream: 'Mostrar stream',
         categoryPageNotice: 'En las páginas de categorías de Twitch, debido al diseño de la página, la extensión solo oculta los streams bloqueados y no pulsa «No me interesa». Por eso Twitch no los sustituye por nuevas recomendaciones. Gracias por tu comprensión.',
         closeNotice: 'Cerrar',
-        unknownChannel: 'canal desconocido'
+        unknownChannel: 'canal desconocido',
+        cardMenuTitle: 'Acciones TTB',
+        cardMenuBanChannel: 'Bloquear canal',
+        cardMenuTags: 'Etiquetas',
+        cardMenuCategory: 'Categoría',
+        cardMenuAction: 'Acción',
+        cardMenuModeIgnore: 'Ignorar',
+        cardMenuModeBan: 'Bloquear (local)',
+        cardMenuNotifications: 'Notificaciones',
+        cardMenuNotificationsOn: 'Activadas',
+        cardMenuNotificationsOff: 'Desactivadas',
+        cardMenuMatch: 'Coincidencia',
+        cardMenuMatchExact: 'Completa',
+        cardMenuMatchPartial: 'Parcial',
+        cardMenuSave: 'Guardar',
+        cardMenuCancel: 'Cancelar',
+        cardMenuConflict: 'Este nombre ya está usado por otro tipo de regla.',
+        cardMenuSaveFailed: 'No se pudo guardar la regla.',
+        cardMenuSaved: 'Regla guardada.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Ajustes',
@@ -102,7 +115,7 @@
         statusImportError: 'Archivo de copia de seguridad JSON no válido.'
       },
       toast: {
-        tagNotFound: 'Etiqueta no encontrada — haz clic derecho en una etiqueta o selecciona texto.',
+        tagNotFound: 'Etiqueta no encontrada en esta tarjeta de stream.',
         tagSaveFailed: 'No se pudo guardar la etiqueta en los ajustes.',
         tagActionBan: 'bloqueada (ban local)',
         tagActionIgnore: 'añadida a la lista de ignorados',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» bloqueado localmente por la categoría «{category}»',
         autoBannedChannel: '«{channel}» bloqueado (ban del canal)',
         autoMore: '{count} bloqueos automáticos más',
-        channelNotFound: 'Canal no encontrado — haz clic derecho en una tarjeta de stream o enlace del canal.',
+        channelNotFound: 'Canal no encontrado en esta tarjeta de stream.',
         channelSaveFailed: 'No se pudo guardar el bloqueo del canal.',
         channelAlreadyBanned: 'El canal «{channel}» ya está bloqueado localmente.',
         channelBanned: 'El canal «{channel}» ha sido bloqueado localmente.'

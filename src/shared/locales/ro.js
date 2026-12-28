@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['ro'] = {
       meta: { name: 'Română', dateLocale: 'ro-RO' },
-      contextMenu: {
-        ignoreTag: 'Ignoră eticheta',
-        banTag: 'Blochează eticheta',
-        banChannel: 'Banează canalul'
-      },
       content: {
         hiddenNoticeMessage: 'Streamul canalului „{channel}” a fost ascuns din cauza etichetei „{tag}”.',
         hiddenChannelBanMessage: 'Streamul canalului „{channel}” a fost ascuns deoarece canalul este blocat local.',
@@ -16,7 +11,25 @@
         restoreStream: 'Afișează streamul',
         categoryPageNotice: 'Pe paginile de categorii Twitch, din cauza aspectului paginii, extensia doar ascunde streamurile blocate și nu apasă pe „Nu mă interesează”. Prin urmare, Twitch nu le înlocuiește cu recomandări noi. Îți mulțumim pentru înțelegere.',
         closeNotice: 'Închide',
-        unknownChannel: 'canal necunoscut'
+        unknownChannel: 'canal necunoscut',
+        cardMenuTitle: 'Acțiuni TTB',
+        cardMenuBanChannel: 'Blochează canalul',
+        cardMenuTags: 'Etichete',
+        cardMenuCategory: 'Categorie',
+        cardMenuAction: 'Acțiune',
+        cardMenuModeIgnore: 'Ignoră',
+        cardMenuModeBan: 'Blochează (local)',
+        cardMenuNotifications: 'Notificări',
+        cardMenuNotificationsOn: 'Activate',
+        cardMenuNotificationsOff: 'Dezactivate',
+        cardMenuMatch: 'Potrivire',
+        cardMenuMatchExact: 'Completă',
+        cardMenuMatchPartial: 'Parțială',
+        cardMenuSave: 'Salvează',
+        cardMenuCancel: 'Anulează',
+        cardMenuConflict: 'Acest nume este deja folosit de alt tip de regulă.',
+        cardMenuSaveFailed: 'Nu s-a putut salva regula.',
+        cardMenuSaved: 'Regulă salvată.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Setări',
@@ -102,7 +115,7 @@
         statusImportError: 'Fișier JSON de rezervă invalid.'
       },
       toast: {
-        tagNotFound: 'Eticheta nu a fost găsită — clic dreapta pe o etichetă sau selectează text.',
+        tagNotFound: 'Eticheta nu a fost găsită pe acest card de stream.',
         tagSaveFailed: 'Nu s-a putut salva eticheta în setări.',
         tagActionBan: 'blocată (ban local)',
         tagActionIgnore: 'adăugată la ignorări',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» blocat local din cauza categoriei „{category}”',
         autoBannedChannel: '«{channel}» blocat (blocare canal)',
         autoMore: 'Încă {count} blocări automate',
-        channelNotFound: 'Canalul nu a fost găsit — clic dreapta pe un card de stream sau link de canal.',
+        channelNotFound: 'Canalul nu a fost găsit pe acest card de stream.',
         channelSaveFailed: 'Nu s-a putut salva banul canalului.',
         channelAlreadyBanned: 'Canalul „{channel}” este deja banat local.',
         channelBanned: 'Canalul „{channel}” a fost banat local.'

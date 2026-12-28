@@ -73,6 +73,13 @@ function findStreamCards() {
   return [...cards];
 }
 
+function syncCardMenuButtons() {
+  for (const card of findStreamCards()) {
+    if (!extractChannelName(card)) continue;
+    globalThis.TTB_CARD_MENU?.attach(card);
+  }
+}
+
 const TAG_SELECTORS = [
   'button.tw-tag',
   'a.tw-tag',
@@ -115,8 +122,6 @@ const RESERVED_TWITCH_PATHS = new Set([
   'popout'
 ]);
 
-let lastContextTag = null;
-let lastContextChannel = null;
 let toastTimer = null;
 
 function extractChannelFromHref(href) {

@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['nl'] = {
       meta: { name: 'Nederlands', dateLocale: 'nl-NL' },
-      contextMenu: {
-        ignoreTag: 'Tag negeren',
-        banTag: 'Tag blokkeren',
-        banChannel: 'Kanaal verbannen'
-      },
       content: {
         hiddenNoticeMessage: 'De stream van kanaal “{channel}” is verborgen vanwege de tag “{tag}”.',
         hiddenChannelBanMessage: 'De stream van kanaal “{channel}” is verborgen omdat het kanaal lokaal is geblokkeerd.',
@@ -16,7 +11,25 @@
         restoreStream: 'Stream tonen',
         categoryPageNotice: 'Op Twitch-categoriepagina’s verbergt de extensie geblokkeerde streams vanwege de pagina-indeling in plaats van op “Niet interessant” te klikken. Twitch vervangt ze daarom niet door nieuwe aanbevelingen. Bedankt voor je begrip.',
         closeNotice: 'Sluiten',
-        unknownChannel: 'onbekend kanaal'
+        unknownChannel: 'onbekend kanaal',
+        cardMenuTitle: 'TTB-acties',
+        cardMenuBanChannel: 'Kanaal blokkeren',
+        cardMenuTags: 'Tags',
+        cardMenuCategory: 'Categorie',
+        cardMenuAction: 'Actie',
+        cardMenuModeIgnore: 'Negeren',
+        cardMenuModeBan: 'Lokale blokkering',
+        cardMenuNotifications: 'Meldingen',
+        cardMenuNotificationsOn: 'Aan',
+        cardMenuNotificationsOff: 'Uit',
+        cardMenuMatch: 'Overeenkomst',
+        cardMenuMatchExact: 'Volledig',
+        cardMenuMatchPartial: 'Gedeeltelijk',
+        cardMenuSave: 'Opslaan',
+        cardMenuCancel: 'Annuleren',
+        cardMenuConflict: 'Deze naam wordt al gebruikt door een andere regeltype.',
+        cardMenuSaveFailed: 'De regel kon niet worden opgeslagen.',
+        cardMenuSaved: 'Regel opgeslagen.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Instellingen',
@@ -102,7 +115,7 @@
         statusImportError: 'Ongeldig JSON-back-upbestand.'
       },
       toast: {
-        tagNotFound: 'Tag niet gevonden — klik met rechts op een tag of selecteer tekst.',
+        tagNotFound: 'Tag niet gevonden op deze streamkaart.',
         tagSaveFailed: 'Kan tag niet opslaan in instellingen.',
         tagActionBan: 'geblokkeerd (lokale ban)',
         tagActionIgnore: 'toegevoegd aan negeerlijst',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» lokaal geblokkeerd vanwege categorie “{category}”',
         autoBannedChannel: '«{channel}» geblokkeerd (kanaalblokkade)',
         autoMore: 'Nog {count} automatische blokkades',
-        channelNotFound: 'Kanaal niet gevonden — klik met rechts op een streamkaart of kanaallink.',
+        channelNotFound: 'Kanaal niet gevonden op deze streamkaart.',
         channelSaveFailed: 'Kan kanaalban niet opslaan.',
         channelAlreadyBanned: 'Kanaal "{channel}" is al lokaal verbannen.',
         channelBanned: 'Kanaal "{channel}" is lokaal verbannen.'

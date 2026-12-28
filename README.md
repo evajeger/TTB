@@ -24,9 +24,6 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 - **Unified rules (`Tag` or `Category`, each with `Ignore` or `Local Ban`):** add and manage both types in one settings list. Category matching is exact unless partial matching is enabled; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
 - **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tag/category rules with the bell icon.
 - **Optional automatic "Not interested":** when a recommended stream is hidden, the extension can click "Not interested" on Twitch so a new stream takes its place. Off by default; enable it in the settings and choose whether it applies to ignored streams, banned streams, or both.
-- **Right-click context menu on Twitch:**
-  - *Ignore tag* / *Block tag* — right-click a tag or selected text to add a rule immediately.
-  - *Ban channel* — right-click a stream card or channel link to ban the channel locally.
 - **Management & backup pages:**
   - Click the **TTB** toolbar icon to open settings, switch language, manage tag/category rules, switch modes, and view counts.
   - View all banned channels and ignore logs, unban or change channel modes, and **Export / Import JSON** backups.
@@ -47,7 +44,7 @@ To add a language, create `src/shared/locales/<code>.js`, then register it befor
 1. Click the **TTB** icon in your browser toolbar to open settings.
 2. Choose **Tag** or **Category** when adding a rule (e.g., `vtuber` or `Warframe`); choose **Ignore** or **Ban (local)** for each rule.
 3. Visit Twitch — matching stream cards are hidden automatically.
-4. Change a rule's type or action in the same list, or right-click a tag directly on Twitch.
+4. Change a rule's type or action in the same list or with the TTB button on a Twitch stream card.
 5. Use **Export JSON** / **Import JSON** on the bans page to back up or move your lists.
 
 ## Project Structure
@@ -58,9 +55,8 @@ TTB/
 ├── dist/                          # Generated store ZIP packages (created by build.py)
 ├── icons/                         # Extension icons (SVG source and PNG sizes 16–128)
 ├── src/
-│   ├── background/                # Service worker: startup, context menus, storage transactions
+│   ├── background/                # Service worker: startup and storage transactions
 │   │   ├── background.js          # Background entry point
-│   │   ├── context-menus.js       # Right-click menu on Twitch
 │   │   ├── transaction-rules.js   # Rule-related storage transactions
 │   │   └── transactions.js        # Shared storage transaction helpers
 │   ├── content/                   # Content scripts injected into Twitch pages

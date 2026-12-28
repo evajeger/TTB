@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['en'] = {
       meta: { name: 'English', dateLocale: 'en-US' },
-      contextMenu: {
-        ignoreTag: 'Ignore tag',
-        banTag: 'Block tag',
-        banChannel: 'Ban channel'
-      },
       content: {
         hiddenNoticeMessage: 'The stream from channel “{channel}” was hidden because of the “{tag}” tag.',
         hiddenChannelBanMessage: 'The stream from channel “{channel}” was hidden because the channel is locally banned.',
@@ -16,7 +11,25 @@
         restoreStream: 'Show stream',
         categoryPageNotice: 'On Twitch category pages, the extension only hides blocked streams instead of clicking “Not interested”, due to Twitch’s page layout. Twitch will not replace them with new recommendations. Thanks for understanding.',
         closeNotice: 'Close',
-        unknownChannel: 'unknown channel'
+        unknownChannel: 'unknown channel',
+        cardMenuTitle: 'TTB actions',
+        cardMenuBanChannel: 'Ban channel',
+        cardMenuTags: 'Tags',
+        cardMenuCategory: 'Category',
+        cardMenuAction: 'Action',
+        cardMenuModeIgnore: 'Ignore',
+        cardMenuModeBan: 'Ban (local)',
+        cardMenuNotifications: 'Notifications',
+        cardMenuNotificationsOn: 'On',
+        cardMenuNotificationsOff: 'Off',
+        cardMenuMatch: 'Match',
+        cardMenuMatchExact: 'Exact',
+        cardMenuMatchPartial: 'Partial',
+        cardMenuSave: 'Save',
+        cardMenuCancel: 'Cancel',
+        cardMenuConflict: 'This name is already used by another rule type.',
+        cardMenuSaveFailed: 'Could not save the rule.',
+        cardMenuSaved: 'Rule saved.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Settings',
@@ -102,7 +115,7 @@
         statusImportError: 'Invalid JSON backup file.'
       },
       toast: {
-        tagNotFound: 'Tag not found — right-click a tag or select text first.',
+        tagNotFound: 'Tag not found on this stream card.',
         tagSaveFailed: 'Failed to save tag in settings.',
         tagActionBan: 'blocked (local ban)',
         tagActionIgnore: 'added to ignore list',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» banned locally because of category “{category}”',
         autoBannedChannel: '«{channel}» banned (channel ban)',
         autoMore: '{count} more automatic blocks',
-        channelNotFound: 'Channel not found — right-click a stream card or channel link.',
+        channelNotFound: 'Channel not found on this stream card.',
         channelSaveFailed: 'Failed to save channel ban.',
         channelAlreadyBanned: 'Channel "{channel}" is already locally banned.',
         channelBanned: 'Channel "{channel}" has been locally banned.'

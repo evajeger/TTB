@@ -16,12 +16,12 @@ LOCALE_CODES = [
 COMMON_FILES = [f'src/shared/locales/{code}.js' for code in LOCALE_CODES] + [
     'src/shared/i18n.js',
     'src/background/background.js',
-    'src/background/context-menus.js',
     'src/background/transaction-rules.js',
     'src/background/transactions.js',
     'src/content/state.js',
     'src/content/twitch-dom.js',
     'src/content/context-actions.js',
+    'src/content/card-menu.js',
     'src/content/recommendations.js',
     'src/content/card-visibility.js',
     'src/content/rules-and-notifications.js',

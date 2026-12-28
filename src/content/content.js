@@ -26,55 +26,11 @@ async function loadInitial() {
 loadInitial();
 waitForPageReady();
 
-document.addEventListener(
-  'contextmenu',
-  (event) => {
-    lastContextTag = extractTagFromTarget(event.target);
-    lastContextChannel = extractChannelFromTarget(event.target);
-
-    if (!lastContextTag) {
-      const selected = String(window.getSelection?.()?.toString() || '')
-        .trim()
-        .replace(/\s+/g, ' ');
-      const key = normalizeTagKey(selected);
-      if (key) {
-        lastContextTag = { key, label: selected };
-      }
-    }
-  },
-  true
-);
-
-extApi?.runtime?.onMessage?.addListener((message) => {
-  if (message?.type === 'TTB_CONTEXT_TAG_ACTION') {
-    let targetTag = lastContextTag;
-    if (!targetTag && message.selectionText) {
-      const selected = String(message.selectionText).trim().replace(/\s+/g, ' ');
-      const key = normalizeTagKey(selected);
-      if (key) {
-        targetTag = { key, label: selected };
-      }
-    }
-
-    applyTagRuleFromContext(targetTag, message.action);
-    return;
-  }
-
-  if (message?.type === 'TTB_CONTEXT_BAN_CHANNEL') {
-    const channel =
-      lastContextChannel ||
-      extractChannelFromHref(message.linkUrl) ||
-      String(message.selectionText || '').trim().replace(/^@/, '') ||
-      extractChannelFromHref(location.href);
-
-    applyChannelBanFromContext(channel);
-  }
-});
-
 function scheduleFilter() {
   if (filterTimer) return;
   filterTimer = setTimeout(() => {
     filterTimer = null;
+    syncCardMenuButtons();
     filterStreams();
   }, 180);
 }

@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['pl'] = {
       meta: { name: 'Polski', dateLocale: 'pl-PL' },
-      contextMenu: {
-        ignoreTag: 'Ignoruj tag',
-        banTag: 'Zablokuj tag',
-        banChannel: 'Zbanuj kanał'
-      },
       content: {
         hiddenNoticeMessage: 'Stream kanału „{channel}” został ukryty z powodu tagu „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanału „{channel}” został ukryty z powodu lokalnej blokady kanału.',
@@ -16,7 +11,25 @@
         restoreStream: 'Pokaż stream',
         categoryPageNotice: 'Na stronach kategorii Twitcha, ze względu na układ strony, rozszerzenie tylko ukrywa zablokowane streamy i nie klika „Nie interesuje mnie”. Twitch nie zastąpi ich więc nowymi rekomendacjami. Dziękujemy za wyrozumiałość.',
         closeNotice: 'Zamknij',
-        unknownChannel: 'nieznany kanał'
+        unknownChannel: 'nieznany kanał',
+        cardMenuTitle: 'Działania TTB',
+        cardMenuBanChannel: 'Zbanuj kanał',
+        cardMenuTags: 'Tagi',
+        cardMenuCategory: 'Kategoria',
+        cardMenuAction: 'Działanie',
+        cardMenuModeIgnore: 'Ignoruj',
+        cardMenuModeBan: 'Ban (lokalnie)',
+        cardMenuNotifications: 'Powiadomienia',
+        cardMenuNotificationsOn: 'Włączone',
+        cardMenuNotificationsOff: 'Wyłączone',
+        cardMenuMatch: 'Dopasowanie',
+        cardMenuMatchExact: 'Dokładne',
+        cardMenuMatchPartial: 'Częściowe',
+        cardMenuSave: 'Zapisz',
+        cardMenuCancel: 'Anuluj',
+        cardMenuConflict: 'Ta nazwa jest już używana przez inną regułę.',
+        cardMenuSaveFailed: 'Nie udało się zapisać reguły.',
+        cardMenuSaved: 'Reguła zapisana.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Ustawienia',
@@ -102,7 +115,7 @@
         statusImportError: 'Nieprawidłowy plik kopii zapasowej JSON.'
       },
       toast: {
-        tagNotFound: 'Nie znaleziono tagu — kliknij PPM na tag lub zaznacz tekst.',
+        tagNotFound: 'Nie znaleziono tagu na tej karcie transmisji.',
         tagSaveFailed: 'Nie udało się zapisać tagu w ustawieniach.',
         tagActionBan: 'zablokowano (lokalny ban)',
         tagActionIgnore: 'dodano do ignorowanych',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» zablokowano lokalnie z powodu kategorii „{category}”',
         autoBannedChannel: '«{channel}» zablokowano (blokada kanału)',
         autoMore: 'Jeszcze {count} automatycznych blokad',
-        channelNotFound: 'Nie znaleziono kanału — kliknij PPM na kartę streamu lub link do kanału.',
+        channelNotFound: 'Nie znaleziono kanału na tej karcie transmisji.',
         channelSaveFailed: 'Nie udało się zapisać bana kanału.',
         channelAlreadyBanned: 'Kanał „{channel}” jest już lokalnie zbanowany.',
         channelBanned: 'Kanał „{channel}” został lokalnie zbanowany.'

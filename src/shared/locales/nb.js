@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['nb'] = {
       meta: { name: 'Norsk', dateLocale: 'nb-NO' },
-      contextMenu: {
-        ignoreTag: 'Ignorer tagg',
-        banTag: 'Blokker tagg',
-        banChannel: 'Utesteng kanal'
-      },
       content: {
         hiddenNoticeMessage: 'Strømmen fra kanalen «{channel}» ble skjult på grunn av taggen «{tag}».',
         hiddenChannelBanMessage: 'Strømmen fra kanalen «{channel}» ble skjult fordi kanalen er lokalt blokkert.',
@@ -16,7 +11,25 @@
         restoreStream: 'Vis strømmen',
         categoryPageNotice: 'På Twitch-kategorisider skjuler utvidelsen blokkerte strømmer i stedet for å klikke på «Ikke interessert», på grunn av sidens utforming. Twitch erstatter dem derfor ikke med nye anbefalinger. Takk for forståelsen.',
         closeNotice: 'Lukk',
-        unknownChannel: 'ukjent kanal'
+        unknownChannel: 'ukjent kanal',
+        cardMenuTitle: 'TTB-handlinger',
+        cardMenuBanChannel: 'Blokker kanal',
+        cardMenuTags: 'Etiketter',
+        cardMenuCategory: 'Kategori',
+        cardMenuAction: 'Handling',
+        cardMenuModeIgnore: 'Ignorer',
+        cardMenuModeBan: 'Blokker (lokalt)',
+        cardMenuNotifications: 'Varsler',
+        cardMenuNotificationsOn: 'På',
+        cardMenuNotificationsOff: 'Av',
+        cardMenuMatch: 'Treff',
+        cardMenuMatchExact: 'Eksakt',
+        cardMenuMatchPartial: 'Delvis',
+        cardMenuSave: 'Lagre',
+        cardMenuCancel: 'Avbryt',
+        cardMenuConflict: 'Dette navnet brukes allerede av en annen regeltype.',
+        cardMenuSaveFailed: 'Kunne ikke lagre regelen.',
+        cardMenuSaved: 'Regel lagret.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Innstillinger',
@@ -102,7 +115,7 @@
         statusImportError: 'Ugyldig JSON-sikkerhetskopifil.'
       },
       toast: {
-        tagNotFound: 'Fant ingen tagg — høyreklikk på en tagg eller merk tekst.',
+        tagNotFound: 'Fant ikke tagg på dette strømkortet.',
         tagSaveFailed: 'Kunne ikke lagre taggen i innstillingene.',
         tagActionBan: 'blokkert (lokal utestengelse)',
         tagActionIgnore: 'lagt til i ignoreringslisten',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» blokkert lokalt på grunn av kategorien «{category}»',
         autoBannedChannel: '«{channel}» blokkert (kanalblokkering)',
         autoMore: '{count} flere automatiske blokkeringer',
-        channelNotFound: 'Fant ingen kanal — høyreklikk på et strømmekort eller en kanallenke.',
+        channelNotFound: 'Fant ikke kanal på dette strømkortet.',
         channelSaveFailed: 'Kunne ikke lagre kanalblokkeringen.',
         channelAlreadyBanned: 'Kanalen «{channel}» er allerede lokalt blokkert.',
         channelBanned: 'Kanalen «{channel}» er lokalt blokkert.'

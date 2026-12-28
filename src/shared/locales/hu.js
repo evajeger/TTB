@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['hu'] = {
       meta: { name: 'Magyar', dateLocale: 'hu-HU' },
-      contextMenu: {
-        ignoreTag: 'Címke figyelmen kívül hagyása',
-        banTag: 'Címke tiltása',
-        banChannel: 'Csatorna kitiltása'
-      },
       content: {
         hiddenNoticeMessage: 'A(z) „{channel}” csatorna közvetítése a(z) „{tag}” címke miatt rejtve van.',
         hiddenChannelBanMessage: 'A(z) „{channel}” csatorna közvetítése helyi csatornatiltás miatt rejtve van.',
@@ -16,7 +11,25 @@
         restoreStream: 'Közvetítés megjelenítése',
         categoryPageNotice: 'A Twitch kategóriaoldalain az oldal elrendezése miatt a bővítmény csak elrejti a letiltott streameket, és nem kattint a „Nem érdekel” gombra. A Twitch ezért nem cseréli le őket új ajánlásokra. Köszönjük a megértést.',
         closeNotice: 'Bezárás',
-        unknownChannel: 'ismeretlen csatorna'
+        unknownChannel: 'ismeretlen csatorna',
+        cardMenuTitle: 'TTB műveletek',
+        cardMenuBanChannel: 'Csatorna tiltása',
+        cardMenuTags: 'Címkék',
+        cardMenuCategory: 'Kategória',
+        cardMenuAction: 'Művelet',
+        cardMenuModeIgnore: 'Figyelmen kívül hagyás',
+        cardMenuModeBan: 'Tiltás (helyi)',
+        cardMenuNotifications: 'Értesítések',
+        cardMenuNotificationsOn: 'Be',
+        cardMenuNotificationsOff: 'Ki',
+        cardMenuMatch: 'Egyezés',
+        cardMenuMatchExact: 'Teljes',
+        cardMenuMatchPartial: 'Részleges',
+        cardMenuSave: 'Mentés',
+        cardMenuCancel: 'Mégse',
+        cardMenuConflict: 'Ez a név már egy másik szabálytípushoz tartozik.',
+        cardMenuSaveFailed: 'A szabály mentése nem sikerült.',
+        cardMenuSaved: 'Szabály mentve.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Beállítások',
@@ -102,7 +115,7 @@
         statusImportError: 'Érvénytelen JSON biztonsági mentési fájl.'
       },
       toast: {
-        tagNotFound: 'Címke nem található — kattints jobb gombbal egy címkére vagy jelölj ki szöveget.',
+        tagNotFound: 'A címke nem található ezen a streamkártyán.',
         tagSaveFailed: 'Nem sikerült menteni a címkét a beállításokba.',
         tagActionBan: 'letiltva (helyi tiltás)',
         tagActionIgnore: 'hozzáadva a mellőzöttekhez',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» helyileg letiltva a(z) „{category}” kategória miatt',
         autoBannedChannel: '«{channel}» letiltva (csatornatiltás)',
         autoMore: 'Még {count} automatikus letiltás',
-        channelNotFound: 'Csatorna nem található — kattints jobb gombbal egy stream kártyára vagy csatornalinkre.',
+        channelNotFound: 'A csatorna nem található ezen a streamkártyán.',
         channelSaveFailed: 'Nem sikerült menteni a csatorna tiltását.',
         channelAlreadyBanned: 'A(z) „{channel}” csatorna már helyileg tiltva van.',
         channelBanned: 'A(z) „{channel}” csatorna helyileg tiltva lett.'

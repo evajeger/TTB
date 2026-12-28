@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['sr'] = {
       meta: { name: 'Српски', dateLocale: 'sr-RS' },
-      contextMenu: {
-        ignoreTag: 'Игнориши ознаку',
-        banTag: 'Блокирај ознаку',
-        banChannel: 'Бануј канал'
-      },
       content: {
         hiddenNoticeMessage: 'Стрим канала „{channel}” је сакривен због ознаке „{tag}”.',
         hiddenChannelBanMessage: 'Стрим канала „{channel}” је сакривен јер је канал локално блокиран.',
@@ -16,7 +11,25 @@
         restoreStream: 'Прикажи стрим',
         categoryPageNotice: 'На Twitch страницама категорија, због посебног распореда странице, проширење само сакрива блокиране стримове и не кликће на „Није ми занимљиво”. Зато их Twitch не замењује новим препорукама. Хвала на разумевању.',
         closeNotice: 'Затвори',
-        unknownChannel: 'непознат канал'
+        unknownChannel: 'непознат канал',
+        cardMenuTitle: 'TTB радње',
+        cardMenuBanChannel: 'Блокирај канал',
+        cardMenuTags: 'Ознаке',
+        cardMenuCategory: 'Категорија',
+        cardMenuAction: 'Радња',
+        cardMenuModeIgnore: 'Игнориши',
+        cardMenuModeBan: 'Блокирај (локално)',
+        cardMenuNotifications: 'Обавештења',
+        cardMenuNotificationsOn: 'Укључена',
+        cardMenuNotificationsOff: 'Искључена',
+        cardMenuMatch: 'Поклапање',
+        cardMenuMatchExact: 'Потпуно',
+        cardMenuMatchPartial: 'Делимично',
+        cardMenuSave: 'Сачувај',
+        cardMenuCancel: 'Откажи',
+        cardMenuConflict: 'Ово име се већ користи за други тип правила.',
+        cardMenuSaveFailed: 'Правило није могло да се сачува.',
+        cardMenuSaved: 'Правило је сачувано.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Подешавања',
@@ -102,7 +115,7 @@
         statusImportError: 'Неисправна JSON датотека резервне копије.'
       },
       toast: {
-        tagNotFound: 'Ознака није пронађена — десни клик на ознаку или означите текст.',
+        tagNotFound: 'Ознака није пронађена на картици стрима.',
         tagSaveFailed: 'Није успело чување ознаке у подешавањима.',
         tagActionBan: 'блокирана (локални бан)',
         tagActionIgnore: 'додата на листу игнорисаних',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» lokalno blokiran zbog kategorije „{category}“',
         autoBannedChannel: '«{channel}» blokiran (blokada kanala)',
         autoMore: 'Još {count} automatskih blokada',
-        channelNotFound: 'Канал није пронађен — десни клик на картицу стрима или линк канала.',
+        channelNotFound: 'Канал није пронађен на картици стрима.',
         channelSaveFailed: 'Није успело чување бана канала.',
         channelAlreadyBanned: 'Канал „{channel}“ је већ локално банован.',
         channelBanned: 'Канал „{channel}“ је локално банован.'

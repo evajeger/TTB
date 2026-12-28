@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['cs'] = {
       meta: { name: 'Čeština', dateLocale: 'cs-CZ' },
-      contextMenu: {
-        ignoreTag: 'Ignorovat štítek',
-        banTag: 'Zablokovat štítek',
-        banChannel: 'Zabanovat kanál'
-      },
       content: {
         hiddenNoticeMessage: 'Stream kanálu „{channel}” byl skryt kvůli štítku „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanálu „{channel}” byl skryt, protože je kanál lokálně zablokován.',
@@ -16,7 +11,25 @@
         restoreStream: 'Zobrazit stream',
         categoryPageNotice: 'Na stránkách kategorií Twitch rozšíření kvůli specifickému rozložení stránky pouze skryje blokované streamy a nekliká na „Nezajímá mě”. Twitch je proto nenahradí novými doporučeními. Děkujeme za pochopení.',
         closeNotice: 'Zavřít',
-        unknownChannel: 'neznámý kanál'
+        unknownChannel: 'neznámý kanál',
+        cardMenuTitle: 'Akce TTB',
+        cardMenuBanChannel: 'Zablokovat kanál',
+        cardMenuTags: 'Štítky',
+        cardMenuCategory: 'Kategorie',
+        cardMenuAction: 'Akce',
+        cardMenuModeIgnore: 'Ignorovat',
+        cardMenuModeBan: 'Blokovat (lokálně)',
+        cardMenuNotifications: 'Upozornění',
+        cardMenuNotificationsOn: 'Zapnutá',
+        cardMenuNotificationsOff: 'Vypnutá',
+        cardMenuMatch: 'Shoda',
+        cardMenuMatchExact: 'Úplná',
+        cardMenuMatchPartial: 'Částečná',
+        cardMenuSave: 'Uložit',
+        cardMenuCancel: 'Zrušit',
+        cardMenuConflict: 'Tento název už používá jiný typ pravidla.',
+        cardMenuSaveFailed: 'Pravidlo se nepodařilo uložit.',
+        cardMenuSaved: 'Pravidlo uložené.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Nastavení',
@@ -102,7 +115,7 @@
         statusImportError: 'Neplatný soubor zálohy JSON.'
       },
       toast: {
-        tagNotFound: 'Štítek nenalezen — klikněte pravým tlačítkem na štítek nebo označte text.',
+        tagNotFound: 'Na této kartě streamu nebyl štítek nalezen.',
         tagSaveFailed: 'Nepodařilo se uložit štítek do nastavení.',
         tagActionBan: 'zablokován (lokální ban)',
         tagActionIgnore: 'přidán mezi ignorované',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» lokálně zablokováno kvůli kategorii „{category}“',
         autoBannedChannel: '«{channel}» zablokováno (blokace kanálu)',
         autoMore: 'Ještě {count} automatických blokací',
-        channelNotFound: 'Kanál nenalezen — klikněte pravým tlačítkem na kartu streamu nebo odkaz na kanál.',
+        channelNotFound: 'Na této kartě streamu nebyl kanál nalezen.',
         channelSaveFailed: 'Nepodařilo se uložit ban kanálu.',
         channelAlreadyBanned: 'Kanál „{channel}“ je už lokálně zabanován.',
         channelBanned: 'Kanál „{channel}“ byl lokálně zabanován.'

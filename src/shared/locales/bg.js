@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['bg'] = {
       meta: { name: 'Български', dateLocale: 'bg-BG' },
-      contextMenu: {
-        ignoreTag: 'Игнорирай етикет',
-        banTag: 'Блокирай етикет',
-        banChannel: 'Блокирай канал'
-      },
       content: {
         hiddenNoticeMessage: 'Стриймът от канала „{channel}“ е скрит заради етикета „{tag}“.',
         hiddenChannelBanMessage: 'Стриймът от канала „{channel}“ е скрит, защото каналът е блокиран локално.',
@@ -16,7 +11,25 @@
         restoreStream: 'Покажи стрийма',
         categoryPageNotice: 'В страниците с категории на Twitch разширението само скрива блокираните стриймове заради особеностите на страницата и не натиска „Не ме интересува“. Затова Twitch не ги заменя с нови препоръки. Благодарим за разбирането.',
         closeNotice: 'Затвори',
-        unknownChannel: 'неизвестен канал'
+        unknownChannel: 'неизвестен канал',
+        cardMenuTitle: 'Действия на TTB',
+        cardMenuBanChannel: 'Блокирай канала',
+        cardMenuTags: 'Тагове',
+        cardMenuCategory: 'Категория',
+        cardMenuAction: 'Действие',
+        cardMenuModeIgnore: 'Игнорирай',
+        cardMenuModeBan: 'Блокирай (локално)',
+        cardMenuNotifications: 'Известия',
+        cardMenuNotificationsOn: 'Включени',
+        cardMenuNotificationsOff: 'Изключени',
+        cardMenuMatch: 'Съвпадение',
+        cardMenuMatchExact: 'Пълно',
+        cardMenuMatchPartial: 'Частично',
+        cardMenuSave: 'Запази',
+        cardMenuCancel: 'Отказ',
+        cardMenuConflict: 'Това име вече се използва от друг тип правило.',
+        cardMenuSaveFailed: 'Правилото не можа да бъде запазено.',
+        cardMenuSaved: 'Правилото е запазено.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Настройки',
@@ -102,7 +115,7 @@
         statusImportError: 'Невалиден JSON файл с резервно копие.'
       },
       toast: {
-        tagNotFound: 'Етикетът не е намерен — десен клик върху етикет или маркирайте текст.',
+        tagNotFound: 'Етикетът не е намерен на тази карта на стрийм.',
         tagSaveFailed: 'Неуспешно запазване на етикета в настройките.',
         tagActionBan: 'блокиран (локален бан)',
         tagActionIgnore: 'добавен към игнорираните',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» блокиран локално заради категория „{category}“',
         autoBannedChannel: '«{channel}» блокиран (блокиране на канал)',
         autoMore: 'Още {count} автоматични блокирания',
-        channelNotFound: 'Каналът не е намерен — десен клик върху карта на стрийм или връзка към канал.',
+        channelNotFound: 'Каналът не е намерен на тази карта на стрийм.',
         channelSaveFailed: 'Неуспешно запазване на бана за канала.',
         channelAlreadyBanned: 'Каналът „{channel}“ вече е локално блокиран.',
         channelBanned: 'Каналът „{channel}“ е локално блокиран.'

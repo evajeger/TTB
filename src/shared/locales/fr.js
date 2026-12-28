@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['fr'] = {
       meta: { name: 'Français', dateLocale: 'fr-FR' },
-      contextMenu: {
-        ignoreTag: 'Ignorer le tag',
-        banTag: 'Bloquer le tag',
-        banChannel: 'Bannir la chaîne'
-      },
       content: {
         hiddenNoticeMessage: 'Le stream de la chaîne « {channel} » a été masqué à cause du tag « {tag} ».',
         hiddenChannelBanMessage: 'Le stream de la chaîne « {channel} » a été masqué, car la chaîne est bannie localement.',
@@ -16,7 +11,25 @@
         restoreStream: 'Afficher le stream',
         categoryPageNotice: 'Sur les pages de catégorie Twitch, l’extension masque les streams bloqués au lieu de cliquer sur « Pas intéressé », en raison de la mise en page du site. Twitch ne les remplace donc pas par de nouvelles recommandations. Merci de votre compréhension.',
         closeNotice: 'Fermer',
-        unknownChannel: 'chaîne inconnue'
+        unknownChannel: 'chaîne inconnue',
+        cardMenuTitle: 'Actions TTB',
+        cardMenuBanChannel: 'Bloquer la chaîne',
+        cardMenuTags: 'Tags',
+        cardMenuCategory: 'Catégorie',
+        cardMenuAction: 'Action',
+        cardMenuModeIgnore: 'Ignorer',
+        cardMenuModeBan: 'Bloquer (localement)',
+        cardMenuNotifications: 'Notifications',
+        cardMenuNotificationsOn: 'Activées',
+        cardMenuNotificationsOff: 'Désactivées',
+        cardMenuMatch: 'Correspondance',
+        cardMenuMatchExact: 'Complète',
+        cardMenuMatchPartial: 'Partielle',
+        cardMenuSave: 'Enregistrer',
+        cardMenuCancel: 'Annuler',
+        cardMenuConflict: 'Ce nom est déjà utilisé par un autre type de règle.',
+        cardMenuSaveFailed: 'Impossible d’enregistrer la règle.',
+        cardMenuSaved: 'Règle enregistrée.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Paramètres',
@@ -102,7 +115,7 @@
         statusImportError: 'Fichier de sauvegarde JSON invalide.'
       },
       toast: {
-        tagNotFound: 'Tag introuvable — faites un clic droit sur un tag ou sélectionnez du texte.',
+        tagNotFound: 'Tag introuvable sur cette carte de stream.',
         tagSaveFailed: 'Impossible d’enregistrer le tag dans les paramètres.',
         tagActionBan: 'bloqué (bannissement local)',
         tagActionIgnore: 'ajouté à la liste des ignorés',
@@ -113,7 +126,7 @@
         autoBannedCategory: '« {channel} » bloqué localement à cause de la catégorie « {category} »',
         autoBannedChannel: '« {channel} » bloqué (blocage de la chaîne)',
         autoMore: '{count} autres blocages automatiques',
-        channelNotFound: 'Chaîne introuvable — faites un clic droit sur une carte de stream ou un lien de chaîne.',
+        channelNotFound: 'Chaîne introuvable sur cette carte de stream.',
         channelSaveFailed: 'Impossible d’enregistrer le bannissement de la chaîne.',
         channelAlreadyBanned: 'La chaîne « {channel} » est déjà bannie localement.',
         channelBanned: 'La chaîne « {channel} » a été bannie localement.'

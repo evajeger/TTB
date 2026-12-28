@@ -63,13 +63,13 @@ async function applyChannelBanFromContext(rawChannel) {
 
   if (!key) {
     showToast(t('toast.channelNotFound'), true);
-    return;
+    return false;
   }
 
   const res = await txCall('banChannel', { display });
   if (!res.ok) {
     showToast(t('toast.channelSaveFailed'), true);
-    return;
+    return false;
   }
   const alreadyBanned = res.result?.alreadyBanned === true;
   bannedChannels.add(key);
@@ -81,6 +81,7 @@ async function applyChannelBanFromContext(rawChannel) {
       ? t('toast.channelAlreadyBanned', { channel: display })
       : t('toast.channelBanned', { channel: display })
   );
+  return true;
 }
 
 function getCardContainer(card) {

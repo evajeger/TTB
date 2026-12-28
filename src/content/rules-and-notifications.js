@@ -203,6 +203,7 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
 }
 
 function filterStreams() {
+  syncCardMenuButtons();
   syncCategoryNotice();
   syncHiddenWrappers();
   const keys = Object.keys(tagMap);

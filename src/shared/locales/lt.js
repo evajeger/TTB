@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['lt'] = {
       meta: { name: 'Lietuvių', dateLocale: 'lt-LT' },
-      contextMenu: {
-        ignoreTag: 'Ignoruoti žymę',
-        banTag: 'Blokuoti žymę',
-        banChannel: 'Užblokuoti kanalą'
-      },
       content: {
         hiddenNoticeMessage: 'Kanalo „{channel}“ srautas paslėptas dėl žymos „{tag}“.',
         hiddenChannelBanMessage: 'Kanalo „{channel}“ srautas paslėptas, nes kanalas užblokuotas vietoje.',
@@ -16,7 +11,25 @@
         restoreStream: 'Rodyti srautą',
         categoryPageNotice: 'Twitch kategorijų puslapiuose dėl puslapio išdėstymo plėtinys tik paslepia užblokuotus srautus ir nespusteli „Nedomina“. Todėl Twitch nepakeičia jų naujomis rekomendacijomis. Ačiū už supratingumą.',
         closeNotice: 'Uždaryti',
-        unknownChannel: 'nežinomas kanalas'
+        unknownChannel: 'nežinomas kanalas',
+        cardMenuTitle: 'TTB veiksmai',
+        cardMenuBanChannel: 'Blokuoti kanalą',
+        cardMenuTags: 'Žymos',
+        cardMenuCategory: 'Kategorija',
+        cardMenuAction: 'Veiksmas',
+        cardMenuModeIgnore: 'Nepaisyti',
+        cardMenuModeBan: 'Blokavimas (vietinis)',
+        cardMenuNotifications: 'Pranešimai',
+        cardMenuNotificationsOn: 'Įjungta',
+        cardMenuNotificationsOff: 'Išjungta',
+        cardMenuMatch: 'Sutapimas',
+        cardMenuMatchExact: 'Tikslus',
+        cardMenuMatchPartial: 'Dalinis',
+        cardMenuSave: 'Išsaugoti',
+        cardMenuCancel: 'Atšaukti',
+        cardMenuConflict: 'Šis pavadinimas jau naudojamas kito tipo taisyklei.',
+        cardMenuSaveFailed: 'Nepavyko išsaugoti taisyklės.',
+        cardMenuSaved: 'Taisyklė išsaugota.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Nustatymai',
@@ -102,7 +115,7 @@
         statusImportError: 'Neteisingas JSON atsarginės kopijos failas.'
       },
       toast: {
-        tagNotFound: 'Žymė nerasta — dešiniuoju mygtuku spustelėkite žymę arba pažymėkite tekstą.',
+        tagNotFound: 'Šios transliacijos kortelėje žymė nerasta.',
         tagSaveFailed: 'Nepavyko išsaugoti žymės nustatymuose.',
         tagActionBan: 'užblokuota (lokalus blokas)',
         tagActionIgnore: 'pridėta prie ignoruojamų',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» vietoje užblokuotas dėl kategorijos „{category}”',
         autoBannedChannel: '«{channel}» užblokuotas (kanalo blokavimas)',
         autoMore: 'Dar {count} automatinių blokavimų',
-        channelNotFound: 'Kanalas nerastas — spustelėkite dešiniuoju mygtuku srauto kortelę arba kanalo nuorodą.',
+        channelNotFound: 'Šios transliacijos kortelėje kanalas nerastas.',
         channelSaveFailed: 'Nepavyko išsaugoti kanalo blokavimo.',
         channelAlreadyBanned: 'Kanalas „{channel}“ jau užblokuotas lokaliai.',
         channelBanned: 'Kanalas „{channel}“ užblokuotas lokaliai.'

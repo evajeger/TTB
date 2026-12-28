@@ -22,16 +22,11 @@ if (typeof globalThis.TTB_I18N === 'undefined' && typeof importScripts === 'func
     '../shared/i18n.js'
   );
 }
-if (typeof globalThis.TTB_CONTEXT_MENUS === 'undefined' && typeof importScripts === 'function') {
-  importScripts('context-menus.js');
-}
 if (typeof globalThis.TTB_BACKGROUND_TRANSACTIONS === 'undefined' && typeof importScripts === 'function') {
   importScripts('transactions.js');
 }
 
 const extApi = globalThis.browser ?? globalThis.chrome;
-
-globalThis.TTB_CONTEXT_MENUS.registerListeners();
 
 extApi.action.onClicked.addListener(() => {
   extApi.tabs.create({

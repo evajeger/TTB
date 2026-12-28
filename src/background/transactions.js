@@ -167,6 +167,96 @@
       return rules;
     },
 
+    async setRulePreferences({ type, key, label, mode, notify, partial }) {
+      const cleanType = type === 'category' ? 'category' : 'tag';
+      const cleanKey = txNormKey(key);
+      if (!cleanKey) return { ok: false, reason: 'invalid' };
+
+      const res = await storageArea.get([
+        'blockedTagStats',
+        'blockedTags',
+        'blockedCategories',
+        'bannedChannels',
+        'blockedLogs',
+        'partialTags',
+        'partialCategories',
+        'notifySettings'
+      ]);
+      const stats = txStatsFrom(res);
+      const categories = txCategoryRulesFrom(res?.blockedCategories);
+
+      if (cleanType === 'tag' && categories[cleanKey]) {
+        return { ok: false, reason: 'conflict' };
+      }
+      if (cleanType === 'category' && stats[cleanKey]) {
+        return { ok: false, reason: 'conflict' };
+      }
+
+      const nextMode = txNormMode(mode);
+      const payload = {};
+      if (cleanType === 'tag') {
+        const prev = stats[cleanKey];
+        stats[cleanKey] = {
+          label: prev?.label || String(label || cleanKey).trim().replace(/\s+/g, ' ') || cleanKey,
+          count: Number(prev?.count) || 0,
+          mode: nextMode
+        };
+        payload.blockedTagStats = stats;
+        payload.blockedTags = Object.keys(stats);
+        if (prev && prev.mode !== nextMode) {
+          const channelPayload = txApplyModeToTagChannels(res, cleanKey, nextMode);
+          if (channelPayload) {
+            const { count, ...rest } = channelPayload;
+            stats[cleanKey] = { ...stats[cleanKey], count };
+            payload.blockedTagStats = stats;
+            Object.assign(payload, rest);
+          }
+        }
+      } else {
+        const prev = categories[cleanKey];
+        categories[cleanKey] = {
+          label: prev?.label || String(label || cleanKey).trim().replace(/\s+/g, ' ') || cleanKey,
+          mode: nextMode,
+          count: Number(prev?.count) || 0
+        };
+        payload.blockedCategories = categories;
+        if (prev && prev.mode !== nextMode) {
+          const channelPayload = txApplyModeToCategoryChannels(res, cleanKey, nextMode);
+          if (channelPayload) Object.assign(payload, channelPayload);
+        }
+      }
+
+      const partialKey = cleanType === 'tag' ? 'partialTags' : 'partialCategories';
+      const otherPartialKey = cleanType === 'tag' ? 'partialCategories' : 'partialTags';
+      const partialSet = new Set(
+        (Array.isArray(res?.[partialKey]) ? res[partialKey] : [])
+          .map(txNormKey)
+          .filter(Boolean)
+      );
+      const otherPartial = (Array.isArray(res?.[otherPartialKey]) ? res[otherPartialKey] : [])
+        .filter((item) => txNormKey(item) !== cleanKey);
+      if (partial === true) partialSet.add(cleanKey);
+      else partialSet.delete(cleanKey);
+      payload[partialKey] = [...partialSet];
+      payload[otherPartialKey] = otherPartial;
+
+      const notifySettings = res?.notifySettings && typeof res.notifySettings === 'object'
+        ? res.notifySettings
+        : {};
+      const mutedKey = cleanType === 'tag' ? 'mutedTags' : 'mutedCategories';
+      const mutedSet = new Set(
+        (Array.isArray(notifySettings[mutedKey]) ? notifySettings[mutedKey] : [])
+          .map(txNormKey)
+          .filter(Boolean)
+      );
+      if (notify === false) mutedSet.add(cleanKey);
+      else mutedSet.delete(cleanKey);
+      payload.notifySettings = { ...notifySettings, [mutedKey]: [...mutedSet] };
+
+      await storageArea.set(payload);
+      return { ok: true, type: cleanType, key: cleanKey };
+    },
+
     async moveRuleType({ key, from, to }) {
       const cleanKey = txNormKey(key);
       if (!cleanKey || !['tag', 'category'].includes(from) || !['tag', 'category'].includes(to) || from === to) {
@@ -513,7 +603,6 @@
   });
 
   extApi.runtime.onStartup?.addListener(() => {
-    globalThis.TTB_CONTEXT_MENUS.setup();
     if (!storageArea) return;
     runTx('syncCategoryCounts')
       .then(() => runTx('pruneLogsOnStartup'))

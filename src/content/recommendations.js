@@ -185,6 +185,11 @@ function keepScrollPosition(saved, since, duration = 1500) {
 
 async function markNotInterested(card) {
   if (!autoNotInterestedEnabled || !card.isConnected || !card.dataset.tagBlockedKey) return;
+  if (card.dataset.ttbManualAction === '1') {
+    delete card.dataset.ttbNotInterested;
+    return 'done';
+  }
+  if (globalThis.TTB_CARD_MENU?.isOpen()) return 'interrupted';
   if (!isRecommendationPage()) {
     delete card.dataset.ttbNotInterested;
     return;
@@ -283,6 +288,10 @@ function enqueueNotInterested(card) {
 
 function queueNotInterested(card) {
   if (!autoNotInterestedEnabled || !isRecommendationPage()) return;
+  if (card.dataset.ttbManualAction === '1') {
+    delete card.dataset.ttbNotInterested;
+    return;
+  }
   if (card.dataset.ttbNotInterested) return;
   card.dataset.ttbNotInterested = '1';
   if (!notInterestedReady) {

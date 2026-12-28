@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['et'] = {
       meta: { name: 'Eesti', dateLocale: 'et-EE' },
-      contextMenu: {
-        ignoreTag: 'Eira silti',
-        banTag: 'Blokeeri silt',
-        banChannel: 'Blokeeri kanal'
-      },
       content: {
         hiddenNoticeMessage: 'Kanali „{channel}” voog peideti sildi „{tag}” tõttu.',
         hiddenChannelBanMessage: 'Kanali „{channel}” voog peideti, sest kanal on kohalikult blokeeritud.',
@@ -16,7 +11,25 @@
         restoreStream: 'Näita voogu',
         categoryPageNotice: 'Twitchi kategoorialehtedel peidab laiendus lehe kujunduse tõttu blokeeritud vood ega klõpsa „Ei huvita”. Seetõttu ei asenda Twitch neid uute soovitustega. Täname mõistva suhtumise eest.',
         closeNotice: 'Sulge',
-        unknownChannel: 'tundmatu kanal'
+        unknownChannel: 'tundmatu kanal',
+        cardMenuTitle: 'TTB toimingud',
+        cardMenuBanChannel: 'Blokeeri kanal',
+        cardMenuTags: 'Sildid',
+        cardMenuCategory: 'Kategooria',
+        cardMenuAction: 'Toiming',
+        cardMenuModeIgnore: 'Ignoreeri',
+        cardMenuModeBan: 'Keela (kohalik)',
+        cardMenuNotifications: 'Teavitused',
+        cardMenuNotificationsOn: 'Sees',
+        cardMenuNotificationsOff: 'Väljas',
+        cardMenuMatch: 'Sobivus',
+        cardMenuMatchExact: 'Täielik',
+        cardMenuMatchPartial: 'Osaline',
+        cardMenuSave: 'Salvesta',
+        cardMenuCancel: 'Tühista',
+        cardMenuConflict: 'See nimi on juba kasutusel teistsuguse reeglitüübi jaoks.',
+        cardMenuSaveFailed: 'Reegli salvestamine ebaõnnestus.',
+        cardMenuSaved: 'Reegel salvestatud.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Seaded',
@@ -102,7 +115,7 @@
         statusImportError: 'Vigane JSON-varukoopia fail.'
       },
       toast: {
-        tagNotFound: 'Silti ei leitud — tee sildil paremklõps või vali tekst.',
+        tagNotFound: 'Silt ei ole selle striimikaardi peal leitav.',
         tagSaveFailed: 'Sildi salvestamine seadetesse ebaõnnestus.',
         tagActionBan: 'blokeeritud (kohalik blokeering)',
         tagActionIgnore: 'lisatud eiramisloendisse',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» kohalikult blokeeritud kategooria „{category}” tõttu',
         autoBannedChannel: '«{channel}» blokeeritud (kanali blokeering)',
         autoMore: 'Veel {count} automaatset blokeeringut',
-        channelNotFound: 'Kanalit ei leitud — tee striimikaardil või kanalilingil paremklõps.',
+        channelNotFound: 'Kanalit ei leitud sellel striimikaardil.',
         channelSaveFailed: 'Kanali blokeeringu salvestamine ebaõnnestus.',
         channelAlreadyBanned: 'Kanal „{channel}“ on juba kohalikult blokeeritud.',
         channelBanned: 'Kanal „{channel}“ on kohalikult blokeeritud.'

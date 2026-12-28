@@ -2,11 +2,6 @@
   const messages = global.TTB_I18N_MESSAGES || (global.TTB_I18N_MESSAGES = {});
   messages['lv'] = {
       meta: { name: 'Latviešu', dateLocale: 'lv-LV' },
-      contextMenu: {
-        ignoreTag: 'Ignorēt birku',
-        banTag: 'Bloķēt birku',
-        banChannel: 'Bloķēt kanālu'
-      },
       content: {
         hiddenNoticeMessage: 'Kanāla „{channel}” straume ir paslēpta birkas „{tag}” dēļ.',
         hiddenChannelBanMessage: 'Kanāla „{channel}” straume ir paslēpta, jo kanāls ir lokāli bloķēts.',
@@ -16,7 +11,25 @@
         restoreStream: 'Rādīt straumi',
         categoryPageNotice: 'Twitch kategoriju lapās lapas izkārtojuma dēļ paplašinājums tikai paslēpj bloķētās straumes un nenospiež „Nav interesanti”. Tāpēc Twitch tās neaizstāj ar jauniem ieteikumiem. Paldies par sapratni.',
         closeNotice: 'Aizvērt',
-        unknownChannel: 'nezināms kanāls'
+        unknownChannel: 'nezināms kanāls',
+        cardMenuTitle: 'TTB darbības',
+        cardMenuBanChannel: 'Bloķēt kanālu',
+        cardMenuTags: 'Tagi',
+        cardMenuCategory: 'Kategorija',
+        cardMenuAction: 'Darbība',
+        cardMenuModeIgnore: 'Ignorēt',
+        cardMenuModeBan: 'Bloķēt (lokāli)',
+        cardMenuNotifications: 'Paziņojumi',
+        cardMenuNotificationsOn: 'Ieslēgti',
+        cardMenuNotificationsOff: 'Izslēgti',
+        cardMenuMatch: 'Atbilstība',
+        cardMenuMatchExact: 'Pilna',
+        cardMenuMatchPartial: 'Daļēja',
+        cardMenuSave: 'Saglabāt',
+        cardMenuCancel: 'Atcelt',
+        cardMenuConflict: 'Šis nosaukums jau tiek izmantots cita veida kārtulai.',
+        cardMenuSaveFailed: 'Neizdevās saglabāt kārtulu.',
+        cardMenuSaved: 'Kārtula saglabāta.'
       },
       options: {
         pageTitle: 'Twitch Tag Blocker — Iestatījumi',
@@ -102,7 +115,7 @@
         statusImportError: 'Nederīgs JSON dublējuma fails.'
       },
       toast: {
-        tagNotFound: 'Birka nav atrasta — ar peles labo pogu noklikšķiniet uz birkas vai iezīmējiet tekstu.',
+        tagNotFound: 'Šajā straumes kartītē birka nav atrasta.',
         tagSaveFailed: 'Neizdevās saglabāt birku iestatījumos.',
         tagActionBan: 'bloķēta (lokāls bloks)',
         tagActionIgnore: 'pievienota ignorējamo sarakstam',
@@ -113,7 +126,7 @@
         autoBannedCategory: '«{channel}» lokāli bloķēts kategorijas „{category}” dēļ',
         autoBannedChannel: '«{channel}» bloķēts (kanāla bloķējums)',
         autoMore: 'Vēl {count} automātiski bloķējumi',
-        channelNotFound: 'Kanāls nav atrasts — ar peles labo pogu noklikšķiniet uz straumes kartītes vai kanāla saites.',
+        channelNotFound: 'Šajā straumes kartītē kanāls nav atrasts.',
         channelSaveFailed: 'Neizdevās saglabāt kanāla bloķēšanu.',
         channelAlreadyBanned: 'Kanāls „{channel}“ jau ir lokāli bloķēts.',
         channelBanned: 'Kanāls „{channel}“ ir lokāli bloķēts.'
