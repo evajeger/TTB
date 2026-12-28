@@ -323,13 +323,13 @@ function enqueueNotInterested(card) {
       // але не обмежуємо кількість спроб і не зупиняємо решту черги.
       if (result === 'interrupted') {
         delete card.dataset.ttbNotInterested;
-        setTimeout(() => queueNotInterested(card), 4000);
+        setTimeout(() => queueNotInterested(card), 1000);
       }
     })
     .catch(() => {})
     .then(() => {
       notInterestedPending -= 1;
-      return sleep(1200);
+      return sleep(1000);
     });
 }
 
