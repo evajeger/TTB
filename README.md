@@ -54,20 +54,46 @@ To add a language, create `src/shared/locales/<code>.js`, then register it befor
 
 ```text
 TTB/
-├── manifest.json              # Firefox MV3 manifest
-├── manifest.chrome.json       # Chrome MV3 manifest
-├── build.py                   # Builds store ZIPs into dist/
-├── icons/                     # SVG and PNG icons
-├── assets/                    # README images (promo banner)
-└── src/
-    ├── background/            # Small startup/context-menu entrypoints and split storage transactions
-    ├── content/               # Twitch card DOM, filtering, notices, recommendations, and notifications
-    ├── pages/
-    │   ├── options/           # Settings page, styles, and tag/category controllers
-    │   └── tags/              # Ban management page, styles, table, and actions
-    └── shared/
-        ├── i18n.js            # Localization API
-        └── locales/           # One dictionary file per supported language
+├── assets/                        # README images (promo banner, version badge)
+├── dist/                          # Generated store ZIP packages (created by build.py)
+├── icons/                         # Extension icons (SVG source and PNG sizes 16–128)
+├── src/
+│   ├── background/                # Service worker: startup, context menus, storage transactions
+│   │   ├── background.js          # Background entry point
+│   │   ├── context-menus.js       # Right-click menu on Twitch
+│   │   ├── transaction-rules.js   # Rule-related storage transactions
+│   │   └── transactions.js        # Shared storage transaction helpers
+│   ├── content/                   # Content scripts injected into Twitch pages
+│   │   ├── content.js             # Content script entry point
+│   │   ├── state.js               # Content script state
+│   │   ├── twitch-dom.js          # Twitch card DOM access
+│   │   ├── card-visibility.js     # Hides or shows stream cards
+│   │   ├── context-actions.js     # Context-menu actions on the page
+│   │   ├── recommendations.js     # "Not interested" handling for recommendations
+│   │   └── rules-and-notifications.js # Rule matching and notification queue
+│   ├── pages/
+│   │   ├── options/               # Settings page
+│   │   │   ├── options.html
+│   │   │   ├── options.css
+│   │   │   ├── options.js         # Settings page controller
+│   │   │   ├── options-state.js   # Settings page state
+│   │   │   └── rules-list.js      # Tag/category rules list
+│   │   └── tags/                  # Ban management page
+│   │       ├── tag.html
+│   │       ├── tag.css
+│   │       ├── tag.js             # Ban management page controller
+│   │       ├── tag-state.js       # Ban management page state
+│   │       └── tag-table.js       # Banned channels and ignore logs table
+│   └── shared/                    # Code shared across the extension
+│       ├── i18n.js                # Localization API
+│       └── locales/               # One dictionary file per language (19 total)
+├── tests/
+│   └── transaction-rule-type.test.js  # Storage-transaction tests
+├── .gitignore
+├── build.py                       # Builds Firefox and Chrome ZIPs into dist/
+├── manifest.json                  # Firefox MV3 manifest
+├── manifest.chrome.json           # Chrome MV3 manifest
+└── README.md
 ```
 
 ## Development
