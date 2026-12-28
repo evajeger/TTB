@@ -61,9 +61,21 @@ function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card
   if (!restoredCards.has(card)) return false;
   const restoredValue = restoredCards.get(card);
   if (
-    restoredValue === '__category__' &&
+    String(restoredValue || '').startsWith('__category__::') &&
     (card.classList?.contains('game-card') || Boolean(card.closest?.('.game-card')))
-  ) return true;
+  ) {
+    const restoredCategory = String(restoredValue).slice('__category__::'.length);
+    const currentCategory = findMatchingCategoryKey(card);
+    if (currentCategory === restoredCategory) return true;
+    restoredCards.delete(card);
+    delete card.dataset.ttbCategoryHidden;
+    delete card.dataset.tagBlockedKey;
+    delete card.dataset.tagBlockedAction;
+    delete card.dataset.tagBlockedSource;
+    delete card.dataset.ttbManualAction;
+    delete card.dataset.ttbNotInterested;
+    return false;
+  }
   if (restoredValue === channel) return true;
   restoredCards.delete(card);
   delete card.dataset.ttbCategoryHidden;
@@ -187,7 +199,9 @@ function createHiddenNotice(wrapper, card) {
       Boolean(card.closest?.('.game-card'));
     restoredCards.set(
       card,
-      isCategoryCard ? '__category__' : normalizeChannel(extractChannelName(card))
+      isCategoryCard
+        ? `__category__::${normalizeTagKey(card.dataset.tagBlockedKey || extractCategoryTexts(card)[0])}`
+        : normalizeChannel(extractChannelName(card))
     );
     removeHiddenNotice(wrapper);
     delete wrapper.dataset.ttbHidden;
