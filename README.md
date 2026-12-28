@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee"><img src="https://img.shields.io/badge/Chrome_Web_Store-available-4285F4" alt="Chrome Web Store"></a>
-  <img src="assets/version-badge.svg" alt="Version 1.7">
+  <img src="https://img.shields.io/badge/version-1.8-9147ff" alt="Version 1.8">
   <img src="https://img.shields.io/badge/languages-19-brightgreen" alt="19 languages">
 </p>
 
@@ -24,7 +24,10 @@ Everything runs **100% locally** using `storage.local` — no accounts, no track
 - **Unified rules (`Tag` or `Category`, each with `Ignore` or `Local Ban`):** add and manage both types in one settings list. Category matching is exact unless partial matching is enabled; Ignore hides streams in that category, while Local Ban also adds their channels to the local ban list. Category links are excluded from tag matching.
 - **Notifications:** a small queue in the corner shows automatic blocks one at a time. Turn them off, choose which types to show, or silence individual tag/category rules with the bell icon.
 - **Optional automatic "Not interested":** when a recommended stream is hidden on the Twitch home page, the extension can click "Not interested" so a new stream takes its place. It is intentionally disabled on `/directory` and category pages to avoid layout jumps. Off by default; enable it in settings and choose whether it applies to ignored streams, banned streams, or both.
-- **Inline TTB card menu:** each Twitch stream card and category card has a TTB button in the upper-right corner. It opens channel/tag/category actions, including ignore or local ban, notifications, and exact or partial matching.
+- **Inline TTB card menu:** each Twitch stream card and category card has a TTB button in the upper-right corner. It opens channel/tag/category actions, including ignore or local ban, unblock existing rules/channels, notifications, and exact or partial matching.
+- **Category page controls:** category detail pages add a TTB button beside the Follow/Followed controls, so the current category can be ignored or locally banned directly.
+- **Category card overlays:** ignored or blocked category cards stay in their original position and are covered by a labeled TTB overlay. They do not increase category/ignore statistics and do not create fake channel history entries.
+- **One-time directory notice:** the Twitch layout notice on `/directory` and category pages is dismissed once per page in the current tab session, instead of reopening during navigation.
 - **Category card support:** category cards on the home and directory pages expose the same category rule controls and can be replaced through “Not interested” when automatic recommendations are enabled.
 - **Lightweight card handling:** menu positioning uses one-time checks instead of continuous animation loops, DOM filtering is debounced, and already attached cards are cached to avoid repeated injection.
 - **Management & backup pages:**
@@ -111,5 +114,5 @@ node --test tests/transaction-rule-type.test.js
 ```
 
 Outputs:
-- `dist/ttb-firefox-v1.7.zip`
-- `dist/ttb-chrome-v1.7.zip`
+- `dist/ttb-firefox-v1.8.zip`
+- `dist/ttb-chrome-v1.8.zip`
