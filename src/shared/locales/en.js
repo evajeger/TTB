@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Ban channel',
         cardMenuTags: 'Tags',
         cardMenuCategory: 'Category',
+        cardMenuUnblockChannel: 'Unblock channel',
+        cardMenuUnblockTag: 'Unblock tag “{tag}”',
+        cardMenuUnblockCategory: 'Unblock category “{category}”',
         cardMenuAction: 'Action',
         cardMenuModeIgnore: 'Ignore',
         cardMenuModeBan: 'Ban (local)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Channel not found on this stream card.',
         channelSaveFailed: 'Failed to save channel ban.',
         channelAlreadyBanned: 'Channel "{channel}" is already locally banned.',
-        channelBanned: 'Channel "{channel}" has been locally banned.'
+        channelBanned: 'Channel "{channel}" has been locally banned.',
+        channelUnbanned: 'Channel "{channel}" has been unblocked.',
+        ruleUnblocked: 'Rule "{rule}" has been removed.'
       }
     };
 })(globalThis);

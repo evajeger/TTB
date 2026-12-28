@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Blockera kanal',
         cardMenuTags: 'Taggar',
         cardMenuCategory: 'Kategori',
+        cardMenuUnblockChannel: 'Avblockera kanal',
+        cardMenuUnblockTag: 'Avblockera taggen ”{tag}”',
+        cardMenuUnblockCategory: 'Avblockera kategorin ”{category}”',
         cardMenuAction: 'Åtgärd',
         cardMenuModeIgnore: 'Ignorera',
         cardMenuModeBan: 'Blockera (lokalt)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Kanalen hittades inte på detta streamkort.',
         channelSaveFailed: 'Kunde inte spara kanalbannlysningen.',
         channelAlreadyBanned: 'Kanalen ”{channel}” är redan lokalt bannlyst.',
-        channelBanned: 'Kanalen ”{channel}” har bannlysts lokalt.'
+        channelBanned: 'Kanalen ”{channel}” har bannlysts lokalt.',
+        channelUnbanned: 'Kanalen ”{channel}” har avblockerats.',
+        ruleUnblocked: 'Regeln ”{rule}” har tagits bort.'
       }
     };
 })(globalThis);

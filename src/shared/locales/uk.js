@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Заблокувати канал',
         cardMenuTags: 'Теги',
         cardMenuCategory: 'Категорія',
+        cardMenuUnblockChannel: 'Розблокувати канал',
+        cardMenuUnblockTag: 'Розблокувати тег «{tag}»',
+        cardMenuUnblockCategory: 'Розблокувати категорію «{category}»',
         cardMenuAction: 'Дія',
         cardMenuModeIgnore: 'Ігнор',
         cardMenuModeBan: 'Бан (локально)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Канал не знайдено на цій картці стріму.',
         channelSaveFailed: 'Не вдалося зберегти бан каналу.',
         channelAlreadyBanned: 'Канал «{channel}» уже в локальному бані.',
-        channelBanned: 'Канал «{channel}» забанено локально.'
+        channelBanned: 'Канал «{channel}» забанено локально.',
+        channelUnbanned: 'Канал «{channel}» розблоковано.',
+        ruleUnblocked: 'Правило «{rule}» видалено.'
       }
     };
 })(globalThis);

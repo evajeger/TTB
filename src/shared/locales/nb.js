@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Blokker kanal',
         cardMenuTags: 'Etiketter',
         cardMenuCategory: 'Kategori',
+        cardMenuUnblockChannel: 'Fjern blokkering av kanal',
+        cardMenuUnblockTag: 'Fjern blokkering av taggen «{tag}»',
+        cardMenuUnblockCategory: 'Fjern blokkering av kategorien «{category}»',
         cardMenuAction: 'Handling',
         cardMenuModeIgnore: 'Ignorer',
         cardMenuModeBan: 'Blokker (lokalt)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Fant ikke kanal på dette strømkortet.',
         channelSaveFailed: 'Kunne ikke lagre kanalblokkeringen.',
         channelAlreadyBanned: 'Kanalen «{channel}» er allerede lokalt blokkert.',
-        channelBanned: 'Kanalen «{channel}» er lokalt blokkert.'
+        channelBanned: 'Kanalen «{channel}» er lokalt blokkert.',
+        channelUnbanned: 'Blokkeringen av kanalen «{channel}» er fjernet.',
+        ruleUnblocked: 'Regelen «{rule}» er fjernet.'
       }
     };
 })(globalThis);

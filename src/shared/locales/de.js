@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Kanal sperren',
         cardMenuTags: 'Tags',
         cardMenuCategory: 'Kategorie',
+        cardMenuUnblockChannel: 'Kanal entsperren',
+        cardMenuUnblockTag: 'Tag „{tag}“ entsperren',
+        cardMenuUnblockCategory: 'Kategorie „{category}“ entsperren',
         cardMenuAction: 'Aktion',
         cardMenuModeIgnore: 'Ignorieren',
         cardMenuModeBan: 'Sperren (lokal)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Kanal wurde auf dieser Stream-Karte nicht gefunden.',
         channelSaveFailed: 'Kanalsperre konnte nicht gespeichert werden.',
         channelAlreadyBanned: 'Kanal „{channel}“ ist bereits lokal gesperrt.',
-        channelBanned: 'Kanal „{channel}“ wurde lokal gesperrt.'
+        channelBanned: 'Kanal „{channel}“ wurde lokal gesperrt.',
+        channelUnbanned: 'Kanal „{channel}“ wurde entsperrt.',
+        ruleUnblocked: 'Regel „{rule}“ wurde entfernt.'
       }
     };
 })(globalThis);

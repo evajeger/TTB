@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Блокирај канал',
         cardMenuTags: 'Ознаке',
         cardMenuCategory: 'Категорија',
+        cardMenuUnblockChannel: 'Одблокирај канал',
+        cardMenuUnblockTag: 'Одблокирај ознаку „{tag}”',
+        cardMenuUnblockCategory: 'Одблокирај категорију „{category}”',
         cardMenuAction: 'Радња',
         cardMenuModeIgnore: 'Игнориши',
         cardMenuModeBan: 'Блокирај (локално)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Канал није пронађен на картици стрима.',
         channelSaveFailed: 'Није успело чување бана канала.',
         channelAlreadyBanned: 'Канал „{channel}“ је већ локално банован.',
-        channelBanned: 'Канал „{channel}“ је локално банован.'
+        channelBanned: 'Канал „{channel}“ је локално банован.',
+        channelUnbanned: 'Канал „{channel}“ је одблокирај.',
+        ruleUnblocked: 'Правило „{rule}“ је уклоњено.'
       }
     };
 })(globalThis);

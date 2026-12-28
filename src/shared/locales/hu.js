@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Csatorna tiltása',
         cardMenuTags: 'Címkék',
         cardMenuCategory: 'Kategória',
+        cardMenuUnblockChannel: 'Csatorna feloldása',
+        cardMenuUnblockTag: 'A(z) „{tag}” címke feloldása',
+        cardMenuUnblockCategory: 'A(z) „{category}” kategória feloldása',
         cardMenuAction: 'Művelet',
         cardMenuModeIgnore: 'Figyelmen kívül hagyás',
         cardMenuModeBan: 'Tiltás (helyi)',
@@ -130,7 +133,9 @@
         channelNotFound: 'A csatorna nem található ezen a streamkártyán.',
         channelSaveFailed: 'Nem sikerült menteni a csatorna tiltását.',
         channelAlreadyBanned: 'A(z) „{channel}” csatorna már helyileg tiltva van.',
-        channelBanned: 'A(z) „{channel}” csatorna helyileg tiltva lett.'
+        channelBanned: 'A(z) „{channel}” csatorna helyileg tiltva lett.',
+        channelUnbanned: 'A(z) „{channel}” csatorna feloldva lett.',
+        ruleUnblocked: 'A(z) „{rule}” szabály eltávolítva.'
       }
     };
 })(globalThis);

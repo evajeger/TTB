@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Blokeeri kanal',
         cardMenuTags: 'Sildid',
         cardMenuCategory: 'Kategooria',
+        cardMenuUnblockChannel: 'Eemalda kanali blokeering',
+        cardMenuUnblockTag: 'Eemalda sildi „{tag}” blokeering',
+        cardMenuUnblockCategory: 'Eemalda kategooria „{category}” blokeering',
         cardMenuAction: 'Toiming',
         cardMenuModeIgnore: 'Ignoreeri',
         cardMenuModeBan: 'Keela (kohalik)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Kanalit ei leitud sellel striimikaardil.',
         channelSaveFailed: 'Kanali blokeeringu salvestamine ebaõnnestus.',
         channelAlreadyBanned: 'Kanal „{channel}“ on juba kohalikult blokeeritud.',
-        channelBanned: 'Kanal „{channel}“ on kohalikult blokeeritud.'
+        channelBanned: 'Kanal „{channel}“ on kohalikult blokeeritud.',
+        channelUnbanned: 'Kanali „{channel}“ blokeering on eemaldatud.',
+        ruleUnblocked: 'Reegel „{rule}“ on eemaldatud.'
       }
     };
 })(globalThis);

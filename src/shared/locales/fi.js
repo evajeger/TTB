@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Estä kanava',
         cardMenuTags: 'Tunnisteet',
         cardMenuCategory: 'Kategoria',
+        cardMenuUnblockChannel: 'Poista kanavan esto',
+        cardMenuUnblockTag: 'Poista tunnisteen ”{tag}” esto',
+        cardMenuUnblockCategory: 'Poista kategorian ”{category}” esto',
         cardMenuAction: 'Toiminto',
         cardMenuModeIgnore: 'Ohita',
         cardMenuModeBan: 'Esto (paikallinen)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Kanavaa ei löytynyt tältä lähetyskortilta.',
         channelSaveFailed: 'Kanavan eston tallentaminen epäonnistui.',
         channelAlreadyBanned: 'Kanava ”{channel}” on jo estetty paikallisesti.',
-        channelBanned: 'Kanava ”{channel}” on estetty paikallisesti.'
+        channelBanned: 'Kanava ”{channel}” on estetty paikallisesti.',
+        channelUnbanned: 'Kanavan ”{channel}” esto on poistettu.',
+        ruleUnblocked: 'Sääntö ”{rule}” on poistettu.'
       }
     };
 })(globalThis);

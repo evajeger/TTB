@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Blochează canalul',
         cardMenuTags: 'Etichete',
         cardMenuCategory: 'Categorie',
+        cardMenuUnblockChannel: 'Deblochează canalul',
+        cardMenuUnblockTag: 'Deblochează eticheta „{tag}”',
+        cardMenuUnblockCategory: 'Deblochează categoria „{category}”',
         cardMenuAction: 'Acțiune',
         cardMenuModeIgnore: 'Ignoră',
         cardMenuModeBan: 'Blochează (local)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Canalul nu a fost găsit pe acest card de stream.',
         channelSaveFailed: 'Nu s-a putut salva banul canalului.',
         channelAlreadyBanned: 'Canalul „{channel}” este deja banat local.',
-        channelBanned: 'Canalul „{channel}” a fost banat local.'
+        channelBanned: 'Canalul „{channel}” a fost banat local.',
+        channelUnbanned: 'Canalul „{channel}” a fost deblocat.',
+        ruleUnblocked: 'Regula „{rule}” a fost eliminată.'
       }
     };
 })(globalThis);

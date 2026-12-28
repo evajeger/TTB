@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Blokuoti kanalą',
         cardMenuTags: 'Žymos',
         cardMenuCategory: 'Kategorija',
+        cardMenuUnblockChannel: 'Atblokuoti kanalą',
+        cardMenuUnblockTag: 'Atblokuoti žymę „{tag}”',
+        cardMenuUnblockCategory: 'Atblokuoti kategoriją „{category}”',
         cardMenuAction: 'Veiksmas',
         cardMenuModeIgnore: 'Nepaisyti',
         cardMenuModeBan: 'Blokavimas (vietinis)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Šios transliacijos kortelėje kanalas nerastas.',
         channelSaveFailed: 'Nepavyko išsaugoti kanalo blokavimo.',
         channelAlreadyBanned: 'Kanalas „{channel}“ jau užblokuotas lokaliai.',
-        channelBanned: 'Kanalas „{channel}“ užblokuotas lokaliai.'
+        channelBanned: 'Kanalas „{channel}“ užblokuotas lokaliai.',
+        channelUnbanned: 'Kanalas „{channel}“ atblokuotas.',
+        ruleUnblocked: 'Taisyklė „{rule}“ pašalinta.'
       }
     };
 })(globalThis);

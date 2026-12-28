@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Bloquer la chaîne',
         cardMenuTags: 'Tags',
         cardMenuCategory: 'Catégorie',
+        cardMenuUnblockChannel: 'Débloquer la chaîne',
+        cardMenuUnblockTag: 'Débloquer le tag « {tag} »',
+        cardMenuUnblockCategory: 'Débloquer la catégorie « {category} »',
         cardMenuAction: 'Action',
         cardMenuModeIgnore: 'Ignorer',
         cardMenuModeBan: 'Bloquer (localement)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Chaîne introuvable sur cette carte de stream.',
         channelSaveFailed: 'Impossible d’enregistrer le bannissement de la chaîne.',
         channelAlreadyBanned: 'La chaîne « {channel} » est déjà bannie localement.',
-        channelBanned: 'La chaîne « {channel} » a été bannie localement.'
+        channelBanned: 'La chaîne « {channel} » a été bannie localement.',
+        channelUnbanned: 'La chaîne « {channel} » a été débloquée.',
+        ruleUnblocked: 'La règle « {rule} » a été supprimée.'
       }
     };
 })(globalThis);

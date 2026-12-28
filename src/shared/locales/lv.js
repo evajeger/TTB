@@ -17,6 +17,9 @@
         cardMenuBanChannel: 'Bloķēt kanālu',
         cardMenuTags: 'Tagi',
         cardMenuCategory: 'Kategorija',
+        cardMenuUnblockChannel: 'Atbloķēt kanālu',
+        cardMenuUnblockTag: 'Atbloķēt birku „{tag}”',
+        cardMenuUnblockCategory: 'Atbloķēt kategoriju „{category}”',
         cardMenuAction: 'Darbība',
         cardMenuModeIgnore: 'Ignorēt',
         cardMenuModeBan: 'Bloķēt (lokāli)',
@@ -130,7 +133,9 @@
         channelNotFound: 'Šajā straumes kartītē kanāls nav atrasts.',
         channelSaveFailed: 'Neizdevās saglabāt kanāla bloķēšanu.',
         channelAlreadyBanned: 'Kanāls „{channel}“ jau ir lokāli bloķēts.',
-        channelBanned: 'Kanāls „{channel}“ ir lokāli bloķēts.'
+        channelBanned: 'Kanāls „{channel}“ ir lokāli bloķēts.',
+        channelUnbanned: 'Kanāls „{channel}“ ir atbloķēts.',
+        ruleUnblocked: 'Kārtula „{rule}“ ir noņemta.'
       }
     };
 })(globalThis);

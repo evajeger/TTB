@@ -248,7 +248,25 @@
     const isCategoryCard = Boolean(card.classList?.contains('game-card')) ||
       Boolean(card.matches?.('[data-a-target^="card-"]')) ||
       Boolean(card.dataset?.ttbCategoryPage === '1');
-    if (channel && !isCategoryCard) {
+    const cleanChannel = normalizeChannel(channel);
+    if (cleanChannel && bannedChannels.has(cleanChannel)) {
+      const unblockChannel = document.createElement('button');
+      unblockChannel.type = 'button';
+      unblockChannel.dataset.ttbMenuItem = '1';
+      unblockChannel.textContent = t('content.cardMenuUnblockChannel');
+      unblockChannel.addEventListener('click', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const res = await txCall('unbanChannel', { channel });
+        if (res.ok) {
+          showToast(t('toast.channelUnbanned', { channel }));
+          filterStreams();
+          close();
+        }
+      });
+      menu.appendChild(unblockChannel);
+    }
+    if (channel && !isCategoryCard && !bannedChannels.has(cleanChannel)) {
       const ban = document.createElement('button');
       ban.type = 'button';
       ban.dataset.ttbMenuItem = '1';
@@ -271,6 +289,25 @@
       section.textContent = t('content.cardMenuTags');
       menu.appendChild(section);
       for (const key of tags) {
+        if (tagMap[key]) {
+          const unblockTag = document.createElement('button');
+          unblockTag.type = 'button';
+          unblockTag.dataset.ttbMenuItem = '1';
+          unblockTag.textContent = t('content.cardMenuUnblockTag', {
+            tag: tagMap[key]?.label || key
+          });
+          unblockTag.addEventListener('click', async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const res = await txCall('removeTag', { key });
+            if (res.ok) {
+              showToast(t('toast.ruleUnblocked', { rule: tagMap[key]?.label || key }));
+              filterStreams();
+              close();
+            }
+          });
+          menu.appendChild(unblockTag);
+        }
         const item = document.createElement('button');
         item.type = 'button';
         item.dataset.ttbMenuItem = '1';
@@ -294,6 +331,25 @@
       section.textContent = t('content.cardMenuCategory');
       menu.appendChild(section);
       for (const key of categories) {
+        if (categoryMap[key]) {
+          const unblockCategory = document.createElement('button');
+          unblockCategory.type = 'button';
+          unblockCategory.dataset.ttbMenuItem = '1';
+          unblockCategory.textContent = t('content.cardMenuUnblockCategory', {
+            category: categoryMap[key]?.label || key
+          });
+          unblockCategory.addEventListener('click', async (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            const res = await txCall('removeCategoryRule', { key });
+            if (res.ok) {
+              showToast(t('toast.ruleUnblocked', { rule: categoryMap[key]?.label || key }));
+              filterStreams();
+              close();
+            }
+          });
+          menu.appendChild(unblockCategory);
+        }
         const item = document.createElement('button');
         item.type = 'button';
         item.dataset.ttbMenuItem = '1';
