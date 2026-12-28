@@ -226,15 +226,6 @@ function restoreScrollPosition(saved, since) {
   }
 }
 
-function keepScrollPosition(saved, since, duration = 1500) {
-  [50, 200, 500, duration].forEach((delay) => {
-    setTimeout(() => {
-      if (location.href !== saved.href || lastUserScrollAt > since) return;
-      restoreScrollPosition(saved, since);
-    }, delay);
-  });
-}
-
 async function markNotInterested(card) {
   if (!autoNotInterestedEnabled || !card.isConnected || !card.dataset.tagBlockedKey) return;
   if (card.dataset.ttbManualAction === '1') {
@@ -260,18 +251,21 @@ async function markNotInterested(card) {
     return;
   }
   // Якщо вже відкрито чуже меню, не чіпаємо його: не знаємо, чия це картка.
-  if (findReportButtons().length) return;
+  if (findReportButtons().length) return 'interrupted';
   if (performance.now() - lastUserScrollAt < 500) return 'interrupted';
 
   const savedScroll = captureScrollPosition(card);
   const since = performance.now();
   let interrupted = false;
-  keepScrollPosition(savedScroll, since);
   trigger.click();
   restoreScrollPosition(savedScroll, since);
 
   for (let i = 0; i < 10; i++) {
     await sleep(150);
+    if (globalThis.TTB_CARD_MENU?.isOpen()) {
+      interrupted = true;
+      break;
+    }
     if (location.href !== savedScroll.href) {
       interrupted = true;
       break;
@@ -325,12 +319,11 @@ function enqueueNotInterested(card) {
   notInterestedQueue = notInterestedQueue
     .then(() => markNotInterested(card))
     .then((result) => {
-      // Якщо користувач заважав, спробуємо картку ще кілька разів, коли він перестане взаємодіяти.
-      const tries = Number(card.dataset.ttbNiTries) || 0;
-      if (result === 'interrupted' && tries < 3) {
-        card.dataset.ttbNiTries = String(tries + 1);
+      // Коли користувач відкрив TTB або інше меню Twitch, чекаємо закриття,
+      // але не обмежуємо кількість спроб і не зупиняємо решту черги.
+      if (result === 'interrupted') {
         delete card.dataset.ttbNotInterested;
-        setTimeout(() => queueNotInterested(card), 2500);
+        setTimeout(() => queueNotInterested(card), 4000);
       }
     })
     .catch(() => {})
