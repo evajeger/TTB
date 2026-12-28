@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatyczne klikanie „Nie interesuje mnie” jest wyłączone dla tego typu, więc Twitch nie zastąpi ukrytego streamu nową rekomendacją. Aby otrzymywać nowe rekomendacje, włącz automatyczne klikanie i odpowiedni typ („ignorowanie” lub „ban”) w ustawieniach.',
         hiddenNoticeHelpActive: 'Automatyczne klikanie „Nie interesuje mnie” jest włączone dla tego typu — rozszerzenie prosi Twitcha o zastąpienie karty nową rekomendacją. Jeśli chcesz obejrzeć ten stream, kliknij przycisk poniżej.',
         restoreStream: 'Pokaż stream',
+        restoreCategory: 'Pokaż kategorię',
         categoryPageNotice: 'Na stronach katalogu i kategorii Twitch TTB ukrywa zablokowane streamy i kategorie ze względu na układ strony. Nie klika automatycznie „Nie interesuje mnie”, aby uniknąć skoków interfejsu i dodatkowego obciążenia Twitcha oraz komputera.',
         closeNotice: 'Zamknij',
         unknownChannel: 'nieznany kanał',

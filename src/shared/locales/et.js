@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul välja lülitatud, seega Twitch ei asenda peidetud voogu uue soovitusega. Uute soovituste saamiseks lülita seadetes sisse automaatne klõpsamine ja vastav tüüp („ignoreeri” või „blokeeri”).',
         hiddenNoticeHelpActive: 'Automaatne „Ei huvita” klõpsamine on selle tüübi puhul sisse lülitatud — laiendus palub Twitchil asendada kaardi uue soovitusega. Kui soovid seda voogu vaadata, klõpsa allolevat nuppu.',
         restoreStream: 'Näita voogu',
+        restoreCategory: 'Näita kategooriat',
         categoryPageNotice: 'Twitchi kataloogis ja kategoorialehtedel peidab TTB lehe kujunduse tõttu blokeeritud vood ja kategooriad. „Ei huvita” ei klõpsata automaatselt, et vältida paigutuse hüppeid ja lisakoormust Twitchile ning arvutile.',
         closeNotice: 'Sulge',
         unknownChannel: 'tundmatu kanal',

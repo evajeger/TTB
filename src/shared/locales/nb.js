@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatisk klikking på «Ikke interessert» er slått av for denne typen, så Twitch erstatter ikke den skjulte strømmen med en ny anbefaling. For å få nye anbefalinger kan du slå på automatisk klikking og den aktuelle typen («ignorer» eller «blokker») i innstillingene.',
         hiddenNoticeHelpActive: 'Automatisk klikking på «Ikke interessert» er slått på for denne typen — utvidelsen ber Twitch erstatte kortet med en ny anbefaling. Klikk på knappen nedenfor hvis du vil se denne strømmen.',
         restoreStream: 'Vis strømmen',
+        restoreCategory: 'Vis kategori',
         categoryPageNotice: 'På Twitchs katalog- og kategorisider skjuler TTB blokkerte strømmer og kategorier på grunn av sidens utforming. «Ikke interessert» klikkes ikke automatisk, slik at vi unngår layout-hopp og ekstra belastning på Twitch og datamaskinen.',
         closeNotice: 'Lukk',
         unknownChannel: 'ukjent kanal',

@@ -57,6 +57,16 @@ function normalizeCategoryMap(raw) {
 
 function findMatchingCategoryKey(card) {
   const categories = extractCategoryTexts(card);
+  if (card.classList?.contains('game-card') || card.closest?.('.game-card')) {
+    card.querySelectorAll('a[href*="/directory/category/"]').forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      const match = href.match(/\/directory\/category\/([^/?#]+)/i);
+      if (!match) return;
+      const slug = decodeURIComponent(match[1]).toLowerCase();
+      categories.push(normalizeTagKey(slug));
+      categories.push(normalizeTagKey(slug.replace(/-/g, ' ')));
+    });
+  }
   const exactMatch = categories.find((category) => categoryMap[category]);
   if (exactMatch) return exactMatch;
   for (const category of categories) {

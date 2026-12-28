@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatically clicking “Not interested” is disabled for this type, so Twitch will not replace the hidden stream with a new recommendation. To get new recommendations, enable automatic clicking and the matching type (“ignore” or “ban”) in settings.',
         hiddenNoticeHelpActive: 'Automatically clicking “Not interested” is enabled for this type, so the extension is asking Twitch to replace the card with a new recommendation. Click the button below if you want to view this stream.',
         restoreStream: 'Show stream',
+        restoreCategory: 'Show category',
         categoryPageNotice: 'On Twitch directory and category pages, TTB hides blocked streams and categories because of Twitch’s page layout. It does not click “Not interested” automatically, avoiding layout jumps and extra load on Twitch and your device.',
         closeNotice: 'Close',
         unknownChannel: 'unknown channel',

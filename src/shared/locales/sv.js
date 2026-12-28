@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatiskt klick på ”Inte intresserad” är avstängt för den här typen, så Twitch ersätter inte den dolda streamen med en ny rekommendation. Aktivera automatiskt klick och motsvarande typ (”ignorera” eller ”blockera”) i inställningarna för att få nya rekommendationer.',
         hiddenNoticeHelpActive: 'Automatiskt klick på ”Inte intresserad” är aktiverat för den här typen — tillägget ber Twitch att ersätta kortet med en ny rekommendation. Klicka på knappen nedan om du vill se den här streamen.',
         restoreStream: 'Visa streamen',
+        restoreCategory: 'Visa kategori',
         categoryPageNotice: 'På Twitchs katalog- och kategorisidor döljer TTB blockerade streamar och kategorier på grund av sidans layout. ”Inte intresserad” klickas inte automatiskt, vilket undviker layoutskiften och extra belastning på Twitch och datorn.',
         closeNotice: 'Stäng',
         unknownChannel: 'okänd kanal',

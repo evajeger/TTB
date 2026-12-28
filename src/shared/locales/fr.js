@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Le clic automatique sur « Pas intéressé » est désactivé pour ce type : Twitch ne remplacera donc pas le stream masqué par une nouvelle recommandation. Pour recevoir de nouvelles recommandations, activez le clic automatique et le type correspondant (« ignorer » ou « bannir ») dans les paramètres.',
         hiddenNoticeHelpActive: 'Le clic automatique sur « Pas intéressé » est activé pour ce type — l’extension demande à Twitch de remplacer la carte par une nouvelle recommandation. Cliquez sur le bouton ci-dessous pour regarder ce stream.',
         restoreStream: 'Afficher le stream',
+        restoreCategory: 'Afficher la catégorie',
         categoryPageNotice: 'Sur les pages du répertoire et des catégories Twitch, TTB masque les streams et catégories bloqués à cause de la mise en page. « Pas intéressé » n’est pas cliqué automatiquement afin d’éviter les sauts de mise en page et la charge supplémentaire sur Twitch et votre appareil.',
         closeNotice: 'Fermer',
         unknownChannel: 'chaîne inconnue',

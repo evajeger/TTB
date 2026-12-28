@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál ki van kapcsolva, ezért a Twitch nem cseréli le a rejtett közvetítést új ajánlásra. Új ajánlásokhoz kapcsold be a beállításokban az automatikus kattintást és a megfelelő típust („figyelmen kívül hagyás” vagy „tiltás”).',
         hiddenNoticeHelpActive: 'Az automatikus „Nem érdekel” kattintás ennél a típusnál be van kapcsolva — a bővítmény arra kéri a Twitchet, hogy cserélje le a kártyát egy új ajánlásra. Kattints az alábbi gombra, ha meg szeretnéd nézni ezt a közvetítést.',
         restoreStream: 'Közvetítés megjelenítése',
+        restoreCategory: 'Kategória megjelenítése',
         categoryPageNotice: 'A Twitch könyvtár- és kategóriaoldalain a TTB az oldal elrendezése miatt elrejti a tiltott streameket és kategóriákat. A „Nem érdekel” gombra nem kattint automatikusan, így elkerülhetők az elrendezési ugrások és a Twitch, valamint a számítógép plusz terhelése.',
         closeNotice: 'Bezárás',
         unknownChannel: 'ismeretlen csatorna',

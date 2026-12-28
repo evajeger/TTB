@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'El clic automático en «No me interesa» está desactivado para este tipo, así que Twitch no sustituirá el stream oculto por una nueva recomendación. Para recibir nuevas recomendaciones, activa el clic automático y el tipo correspondiente («ignorar» o «bloquear») en los ajustes.',
         hiddenNoticeHelpActive: 'El clic automático en «No me interesa» está activado para este tipo: la extensión pide a Twitch que sustituya la tarjeta por una nueva recomendación. Haz clic en el botón de abajo si quieres ver este stream.',
         restoreStream: 'Mostrar stream',
+        restoreCategory: 'Mostrar categoría',
         categoryPageNotice: 'En las páginas de directorio y categorías de Twitch, TTB oculta los streams y categorías bloqueados por el diseño de la página. «No me interesa» no se pulsa automáticamente para evitar saltos de diseño y carga adicional en Twitch y el equipo.',
         closeNotice: 'Cerrar',
         unknownChannel: 'canal desconocido',

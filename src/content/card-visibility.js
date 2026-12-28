@@ -1,4 +1,17 @@
+function isCategoryCard(card) {
+  return Boolean(card?.classList?.contains('game-card')) ||
+    Boolean(card?.closest?.('.game-card'));
+}
+
 function hideCard(card) {
+  if (isCategoryCard(card)) {
+    card.style.visibility = '';
+    card.style.pointerEvents = '';
+    card.dataset.ttbCategoryHidden = '1';
+    if (!card._ttbNotice) createHiddenNotice(card, card);
+    updateHiddenCard(card, card);
+    return;
+  }
   const gridItem = getCardContainer(card);
   if (gridItem && gridItem.dataset.ttbHidden !== '1') {
     // Не прибираємо елемент з верстки (display: none), інакше решта карток
@@ -15,6 +28,18 @@ function hideCard(card) {
 }
 
 function showCard(card) {
+  if (isCategoryCard(card)) {
+    removeHiddenNotice(card);
+    restoredCards.delete(card);
+    delete card.dataset.ttbCategoryHidden;
+    delete card.dataset.tagBlockedKey;
+    delete card.dataset.tagBlockedAction;
+    delete card.dataset.tagBlockedSource;
+    delete card.dataset.ttbCategoryHidden;
+    delete card.dataset.ttbManualAction;
+    delete card.dataset.ttbNotInterested;
+    return;
+  }
   const gridItem = getCardContainer(card);
   if (gridItem && gridItem.dataset.ttbHidden === '1') {
     removeHiddenNotice(gridItem);
@@ -34,8 +59,14 @@ function showCard(card) {
 
 function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card))) {
   if (!restoredCards.has(card)) return false;
-  if (restoredCards.get(card) === channel) return true;
+  const restoredValue = restoredCards.get(card);
+  if (
+    restoredValue === '__category__' &&
+    (card.classList?.contains('game-card') || Boolean(card.closest?.('.game-card')))
+  ) return true;
+  if (restoredValue === channel) return true;
   restoredCards.delete(card);
+  delete card.dataset.ttbCategoryHidden;
   delete card.dataset.tagBlockedKey;
   delete card.dataset.tagBlockedAction;
   delete card.dataset.tagBlockedSource;
@@ -59,6 +90,13 @@ function removeHiddenNotice(wrapper) {
   if (!wrapper) return;
   wrapper._ttbNotice?.remove();
   wrapper._ttbNotice = null;
+  if (wrapper._ttbCategoryChildren) {
+    for (const childState of wrapper._ttbCategoryChildren) {
+      childState.child.style.visibility = childState.visibility;
+      childState.child.style.pointerEvents = childState.pointerEvents;
+    }
+    wrapper._ttbCategoryChildren = null;
+  }
   if (wrapper._ttbOriginalPosition !== undefined) {
     wrapper.style.position = wrapper._ttbOriginalPosition;
     wrapper._ttbOriginalPosition = undefined;
@@ -131,6 +169,8 @@ function createHiddenNotice(wrapper, card) {
   restore.type = 'button';
   restore.dataset.ttbRestore = '1';
   Object.assign(restore.style, {
+    minWidth: 'max-content',
+    maxWidth: 'calc(100% - 32px)',
     padding: '7px 12px',
     border: '1px solid #9147ff',
     borderRadius: '4px',
@@ -142,16 +182,37 @@ function createHiddenNotice(wrapper, card) {
   restore.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
-    restoredCards.set(card, normalizeChannel(extractChannelName(card)));
+    const isCategoryCard =
+      card.classList?.contains('game-card') ||
+      Boolean(card.closest?.('.game-card'));
+    restoredCards.set(
+      card,
+      isCategoryCard ? '__category__' : normalizeChannel(extractChannelName(card))
+    );
     removeHiddenNotice(wrapper);
     delete wrapper.dataset.ttbHidden;
+    delete card.dataset.ttbCategoryHidden;
     wrapper.style.order = '';
     wrapper.style.visibility = '';
     wrapper.style.pointerEvents = '';
-    wrapper._ttbCard = null;
-    wrapper._ttbChannel = null;
+    if (!isCategoryCard) {
+      wrapper._ttbCard = null;
+      wrapper._ttbChannel = null;
+    }
   });
   notice.appendChild(restore);
+
+  if (isCategoryCard(wrapper)) {
+    const categoryKey = card.dataset.tagBlockedKey || '';
+    const categoryLabel = categoryMap[categoryKey]?.label || categoryKey;
+    message.textContent = categoryLabel
+      ? t('content.hiddenCategoryPreferenceMessage', { category: categoryLabel })
+      : t('content.hiddenCategoryPreferenceMessage', { category: t('content.unknownChannel') });
+    restore.textContent = t('content.restoreCategory');
+    const pageHelp = t('content.categoryPageNotice');
+    help.setAttribute('aria-label', pageHelp);
+    help.title = pageHelp;
+  }
 
   wrapper._ttbOriginalPosition = wrapper.style.position;
   if (getComputedStyle(wrapper).position === 'static') wrapper.style.position = 'relative';
@@ -161,6 +222,19 @@ function createHiddenNotice(wrapper, card) {
     card.style.visibility = 'hidden';
     card.style.pointerEvents = 'none';
   }
+  if (isCategoryCard(wrapper)) {
+    wrapper._ttbCategoryChildren = [];
+    for (const child of [...wrapper.children]) {
+      if (child === notice || child.dataset?.ttbCardAction === '1') continue;
+      wrapper._ttbCategoryChildren.push({
+        child,
+        visibility: child.style.visibility,
+        pointerEvents: child.style.pointerEvents
+      });
+      child.style.visibility = 'hidden';
+      child.style.pointerEvents = 'none';
+    }
+  }
   wrapper.style.visibility = '';
   wrapper.style.pointerEvents = '';
   wrapper.appendChild(notice);
@@ -168,7 +242,11 @@ function createHiddenNotice(wrapper, card) {
 }
 
 function updateHiddenCard(wrapper, card) {
-  if (!wrapper || wrapper.dataset.ttbHidden !== '1') return;
+  if (!wrapper) return;
+  if (
+    wrapper.dataset.ttbHidden !== '1' &&
+    !isCategoryCard(wrapper)
+  ) return;
   if (!shouldShowHiddenNotice(card)) {
     removeHiddenNotice(wrapper);
     wrapper.style.visibility = 'hidden';
@@ -191,7 +269,10 @@ function updateHiddenCard(wrapper, card) {
       });
   wrapper._ttbNotice.querySelector('[data-ttb-notice-message]').textContent = message;
   const restore = wrapper._ttbNotice.querySelector('[data-ttb-restore]');
-  restore.textContent = t('content.restoreStream');
+  const isCategoryCard =
+    card.classList?.contains('game-card') ||
+    Boolean(card.closest?.('.game-card'));
+  restore.textContent = t(isCategoryCard ? 'content.restoreCategory' : 'content.restoreStream');
   const action = card.dataset.tagBlockedAction;
   const isAutoClickEnabled =
     isRecommendationPage() && autoNotInterestedEnabled && autoNotInterestedFor[action];

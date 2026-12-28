@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir izslēgta, tāpēc Twitch neaizstās paslēpto straumi ar jaunu ieteikumu. Lai saņemtu jaunus ieteikumus, iestatījumos ieslēdziet automātisko nospiešanu un atbilstošo veidu („ignorēt” vai „bloķēt”).',
         hiddenNoticeHelpActive: 'Automātiskā „Nav interesanti” nospiešana šim veidam ir ieslēgta — paplašinājums lūdz Twitch aizstāt kartīti ar jaunu ieteikumu. Ja vēlaties skatīties šo straumi, nospiediet tālāk redzamo pogu.',
         restoreStream: 'Rādīt straumi',
+        restoreCategory: 'Rādīt kategoriju',
         categoryPageNotice: 'Twitch kataloga un kategoriju lapās TTB lapas izkārtojuma dēļ paslēpj bloķētās straumes un kategorijas. “Nav interesanti” netiek nospiests automātiski, lai izvairītos no izkārtojuma lēcieniem un papildu slodzes Twitch un datoram.',
         closeNotice: 'Aizvērt',
         unknownChannel: 'nezināms kanāls',

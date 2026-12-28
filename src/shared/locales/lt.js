@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatinis „Nedomina“ spustelėjimas šiam tipui išjungtas, todėl Twitch nepakeis paslėpto srauto nauja rekomendacija. Norėdami gauti naujų rekomendacijų, nustatymuose įjunkite automatinį spustelėjimą ir atitinkamą tipą („ignoruoti“ arba „blokuoti“).',
         hiddenNoticeHelpActive: 'Automatinis „Nedomina“ spustelėjimas šiam tipui įjungtas — plėtinys prašo Twitch pakeisti kortelę nauja rekomendacija. Jei norite žiūrėti šį srautą, spustelėkite žemiau esantį mygtuką.',
         restoreStream: 'Rodyti srautą',
+        restoreCategory: 'Rodyti kategoriją',
         categoryPageNotice: 'Twitch katalogo ir kategorijų puslapiuose TTB dėl puslapio išdėstymo paslepia užblokuotus srautus ir kategorijas. „Nedomina“ nepaspaudžiama automatiškai, kad išvengta išdėstymo šuolių ir papildomos Twitch bei kompiuterio apkrovos.',
         closeNotice: 'Uždaryti',
         unknownChannel: 'nežinomas kanalas',

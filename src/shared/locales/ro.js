@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Apăsarea automată pe „Nu mă interesează” este dezactivată pentru acest tip, așa că Twitch nu va înlocui streamul ascuns cu o recomandare nouă. Pentru recomandări noi, activează apăsarea automată și tipul corespunzător („ignoră” sau „blochează”) din setări.',
         hiddenNoticeHelpActive: 'Apăsarea automată pe „Nu mă interesează” este activată pentru acest tip — extensia îi cere Twitch să înlocuiască cardul cu o recomandare nouă. Apasă butonul de mai jos dacă vrei să urmărești acest stream.',
         restoreStream: 'Afișează streamul',
+        restoreCategory: 'Afișează categoria',
         categoryPageNotice: 'Pe paginile de director și de categorii Twitch, TTB ascunde streamurile și categoria blocate din cauza aspectului paginii. „Nu mă interesează” nu se apasă automat, pentru a evita salturile de aspect și încărcarea suplimentară pentru Twitch și calculator.',
         closeNotice: 'Închide',
         unknownChannel: 'canal necunoscut',

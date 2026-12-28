@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatisch klikken op “Niet interessant” is uitgeschakeld voor dit type, dus Twitch vervangt de verborgen stream niet door een nieuwe aanbeveling. Schakel automatisch klikken en het bijbehorende type (“negeren” of “blokkeren”) in de instellingen in om nieuwe aanbevelingen te krijgen.',
         hiddenNoticeHelpActive: 'Automatisch klikken op “Niet interessant” is ingeschakeld voor dit type — de extensie vraagt Twitch om de kaart te vervangen door een nieuwe aanbeveling. Klik op de knop hieronder als je deze stream wilt bekijken.',
         restoreStream: 'Stream tonen',
+        restoreCategory: 'Categorie tonen',
         categoryPageNotice: 'Op Twitch-directory- en categoriepagina’s verbergt TTB geblokkeerde streams en categorieën vanwege de pagina-indeling. “Niet interessant” wordt niet automatisch aangeklikt, zodat layoutverspringingen en extra belasting voor Twitch en je pc worden vermeden.',
         closeNotice: 'Sluiten',
         unknownChannel: 'onbekend kanaal',

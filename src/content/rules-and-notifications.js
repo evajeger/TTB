@@ -182,13 +182,18 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
     }
   } else {
     pendingCategoryIncrements[categoryKey] = (pendingCategoryIncrements[categoryKey] || 0) + 1;
-    pendingLogs.push({
-      channel: channel || t('content.unknownChannel'),
-      tag: categoryKey,
-      action: 'ignore',
-      blockedAt: Date.now(),
-      source: 'category'
-    });
+    const isCategoryCard =
+      card?.classList?.contains('game-card') ||
+      Boolean(card?.closest?.('.game-card'));
+    if (!isCategoryCard) {
+      pendingLogs.push({
+        channel: channel || t('content.unknownChannel'),
+        tag: categoryKey,
+        action: 'ignore',
+        blockedAt: Date.now(),
+        source: 'category'
+      });
+    }
     notifyAutoBlock(
       'ignore',
       categoryKey,

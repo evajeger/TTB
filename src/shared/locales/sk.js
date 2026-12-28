@@ -9,6 +9,7 @@
         hiddenNoticeHelp: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ vypnuté, takže Twitch nenahradí skrytý stream novým odporúčaním. Ak chcete nové odporúčania, v nastaveniach zapnite automatické kliknutie a príslušný typ („ignorovať” alebo „zablokovať”).',
         hiddenNoticeHelpActive: 'Automatické kliknutie na „Nezaujíma ma” je pre tento typ zapnuté — rozšírenie žiada Twitch, aby kartu nahradil novým odporúčaním. Ak chcete tento stream sledovať, kliknite na tlačidlo nižšie.',
         restoreStream: 'Zobraziť stream',
+        restoreCategory: 'Zobraziť kategóriu',
         categoryPageNotice: 'Na stránkach katalógu a kategórií Twitch rozšírenie TTB kvôli rozloženiu stránky skryje blokované streamy a kategórie. „Nezaujíma ma” sa nekliká automaticky, aby sa zabránilo skokom rozloženia a zvýšenému zaťaženiu Twitchu a počítača.',
         closeNotice: 'Zavrieť',
         unknownChannel: 'neznámy kanál',
