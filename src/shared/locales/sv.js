@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Streamen från kanalen ”{channel}” doldes på grund av taggen ”{tag}”.',
         hiddenChannelBanMessage: 'Streamen från kanalen ”{channel}” doldes eftersom kanalen är lokalt blockerad.',
-        hiddenCategoryMessage: 'Streamen från kanalen ”{channel}” doldes eftersom den sänder i kategorin ”{category}”.',
+        hiddenCategoryPreferenceMessage: 'Kategorien ”{category}” är dold enligt dina inställningar.',
         hiddenNoticeHelp: 'Automatiskt klick på ”Inte intresserad” är avstängt för den här typen, så Twitch ersätter inte den dolda streamen med en ny rekommendation. Aktivera automatiskt klick och motsvarande typ (”ignorera” eller ”blockera”) i inställningarna för att få nya rekommendationer.',
         hiddenNoticeHelpActive: 'Automatiskt klick på ”Inte intresserad” är aktiverat för den här typen — tillägget ber Twitch att ersätta kortet med en ny rekommendation. Klicka på knappen nedan om du vill se den här streamen.',
         restoreStream: 'Visa streamen',
-        categoryPageNotice: 'På Twitchs kategorisidor döljer tillägget blockerade streamar i stället för att klicka på ”Inte intresserad”, på grund av sidans layout. Twitch ersätter därför inte korten med nya rekommendationer. Tack för förståelsen.',
+        categoryPageNotice: 'På Twitchs katalog- och kategorisidor döljer TTB blockerade streamar och kategorier på grund av sidans layout. ”Inte intresserad” klickas inte automatiskt, vilket undviker layoutskiften och extra belastning på Twitch och datorn.',
         closeNotice: 'Stäng',
         unknownChannel: 'okänd kanal',
         cardMenuTitle: 'TTB-åtgärder',

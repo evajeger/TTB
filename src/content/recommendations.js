@@ -14,11 +14,17 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function isRecommendationPage() {
   return !isCategoryPage() &&
-    (location.pathname === '/' || location.pathname.startsWith('/directory'));
+    !isDirectoryPage() &&
+    location.pathname === '/';
 }
 
 function isCategoryPage() {
   return location.pathname.startsWith('/directory/category/');
+}
+
+function isDirectoryPage() {
+  return location.pathname === '/directory' ||
+    location.pathname.startsWith('/directory/');
 }
 
 let categoryNoticePath = location.pathname;
@@ -38,7 +44,7 @@ function syncCategoryNotice() {
     }
   }
 
-  if (!isCategoryPage()) {
+  if (!isCategoryPage() && !isDirectoryPage()) {
     categoryNoticeElement?.remove();
     categoryNoticeElement = null;
     return;

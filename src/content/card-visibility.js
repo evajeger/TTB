@@ -45,7 +45,14 @@ function isRestoredCard(card, channel = normalizeChannel(extractChannelName(card
 }
 
 function shouldShowHiddenNotice(card) {
-  return (isRecommendationPage() || isCategoryPage()) && Boolean(card.dataset.tagBlockedKey);
+  const isCategoryCard =
+    card.classList?.contains('game-card') ||
+    Boolean(card.closest?.('.game-card'));
+  return (
+    isRecommendationPage() ||
+    isCategoryPage() ||
+    isCategoryCard
+  ) && Boolean(card.dataset.tagBlockedKey);
 }
 
 function removeHiddenNotice(wrapper) {
@@ -175,8 +182,7 @@ function updateHiddenCard(wrapper, card) {
   const message = isChannelBan
     ? t('content.hiddenChannelBanMessage', { channel })
     : card.dataset.tagBlockedSource === 'category'
-      ? t('content.hiddenCategoryMessage', {
-          channel,
+      ? t('content.hiddenCategoryPreferenceMessage', {
           category: categoryMap[card.dataset.tagBlockedKey]?.label || card.dataset.tagBlockedKey
         })
     : t('content.hiddenNoticeMessage', {
@@ -190,7 +196,7 @@ function updateHiddenCard(wrapper, card) {
   const isAutoClickEnabled =
     isRecommendationPage() && autoNotInterestedEnabled && autoNotInterestedFor[action];
   const help = wrapper._ttbNotice.querySelector('button[aria-label]');
-  const helpText = isCategoryPage()
+  const helpText = isCategoryPage() || isDirectoryPage()
     ? t('content.categoryPageNotice')
     : t(isAutoClickEnabled ? 'content.hiddenNoticeHelpActive' : 'content.hiddenNoticeHelp');
   help.setAttribute('aria-label', helpText);

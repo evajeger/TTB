@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'El stream del canal «{channel}» se ocultó por la etiqueta «{tag}».',
         hiddenChannelBanMessage: 'El stream del canal «{channel}» se ocultó porque el canal está bloqueado localmente.',
-        hiddenCategoryMessage: 'El stream del canal «{channel}» se ocultó porque transmite en la categoría «{category}».',
+        hiddenCategoryPreferenceMessage: 'La categoría «{category}» está oculta según tus preferencias.',
         hiddenNoticeHelp: 'El clic automático en «No me interesa» está desactivado para este tipo, así que Twitch no sustituirá el stream oculto por una nueva recomendación. Para recibir nuevas recomendaciones, activa el clic automático y el tipo correspondiente («ignorar» o «bloquear») en los ajustes.',
         hiddenNoticeHelpActive: 'El clic automático en «No me interesa» está activado para este tipo: la extensión pide a Twitch que sustituya la tarjeta por una nueva recomendación. Haz clic en el botón de abajo si quieres ver este stream.',
         restoreStream: 'Mostrar stream',
-        categoryPageNotice: 'En las páginas de categorías de Twitch, debido al diseño de la página, la extensión solo oculta los streams bloqueados y no pulsa «No me interesa». Por eso Twitch no los sustituye por nuevas recomendaciones. Gracias por tu comprensión.',
+        categoryPageNotice: 'En las páginas de directorio y categorías de Twitch, TTB oculta los streams y categorías bloqueados por el diseño de la página. «No me interesa» no se pulsa automáticamente para evitar saltos de diseño y carga adicional en Twitch y el equipo.',
         closeNotice: 'Cerrar',
         unknownChannel: 'canal desconocido',
         cardMenuTitle: 'Acciones TTB',

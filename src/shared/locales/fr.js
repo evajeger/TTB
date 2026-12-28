@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Le stream de la chaîne « {channel} » a été masqué à cause du tag « {tag} ».',
         hiddenChannelBanMessage: 'Le stream de la chaîne « {channel} » a été masqué, car la chaîne est bannie localement.',
-        hiddenCategoryMessage: 'Le stream de la chaîne « {channel} » a été masqué, car il diffuse dans la catégorie « {category} ».',
+        hiddenCategoryPreferenceMessage: 'La catégorie « {category} » est masquée selon vos préférences.',
         hiddenNoticeHelp: 'Le clic automatique sur « Pas intéressé » est désactivé pour ce type : Twitch ne remplacera donc pas le stream masqué par une nouvelle recommandation. Pour recevoir de nouvelles recommandations, activez le clic automatique et le type correspondant (« ignorer » ou « bannir ») dans les paramètres.',
         hiddenNoticeHelpActive: 'Le clic automatique sur « Pas intéressé » est activé pour ce type — l’extension demande à Twitch de remplacer la carte par une nouvelle recommandation. Cliquez sur le bouton ci-dessous pour regarder ce stream.',
         restoreStream: 'Afficher le stream',
-        categoryPageNotice: 'Sur les pages de catégorie Twitch, l’extension masque les streams bloqués au lieu de cliquer sur « Pas intéressé », en raison de la mise en page du site. Twitch ne les remplace donc pas par de nouvelles recommandations. Merci de votre compréhension.',
+        categoryPageNotice: 'Sur les pages du répertoire et des catégories Twitch, TTB masque les streams et catégories bloqués à cause de la mise en page. « Pas intéressé » n’est pas cliqué automatiquement afin d’éviter les sauts de mise en page et la charge supplémentaire sur Twitch et votre appareil.',
         closeNotice: 'Fermer',
         unknownChannel: 'chaîne inconnue',
         cardMenuTitle: 'Actions TTB',

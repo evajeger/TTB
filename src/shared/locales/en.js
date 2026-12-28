@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'The stream from channel “{channel}” was hidden because of the “{tag}” tag.',
         hiddenChannelBanMessage: 'The stream from channel “{channel}” was hidden because the channel is locally banned.',
-        hiddenCategoryMessage: 'The stream from channel “{channel}” was hidden because it is in the “{category}” category.',
+        hiddenCategoryPreferenceMessage: 'The category “{category}” is hidden according to your preferences.',
         hiddenNoticeHelp: 'Automatically clicking “Not interested” is disabled for this type, so Twitch will not replace the hidden stream with a new recommendation. To get new recommendations, enable automatic clicking and the matching type (“ignore” or “ban”) in settings.',
         hiddenNoticeHelpActive: 'Automatically clicking “Not interested” is enabled for this type, so the extension is asking Twitch to replace the card with a new recommendation. Click the button below if you want to view this stream.',
         restoreStream: 'Show stream',
-        categoryPageNotice: 'On Twitch category pages, the extension only hides blocked streams instead of clicking “Not interested”, due to Twitch’s page layout. Twitch will not replace them with new recommendations. Thanks for understanding.',
+        categoryPageNotice: 'On Twitch directory and category pages, TTB hides blocked streams and categories because of Twitch’s page layout. It does not click “Not interested” automatically, avoiding layout jumps and extra load on Twitch and your device.',
         closeNotice: 'Close',
         unknownChannel: 'unknown channel',
         cardMenuTitle: 'TTB actions',

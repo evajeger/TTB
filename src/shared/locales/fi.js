@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Kanavan ”{channel}” striimi piilotettiin tagin ”{tag}” vuoksi.',
         hiddenChannelBanMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska kanava on estetty paikallisesti.',
-        hiddenCategoryMessage: 'Kanavan ”{channel}” striimi piilotettiin, koska se lähettää kategoriassa ”{category}”.',
+        hiddenCategoryPreferenceMessage: 'Kategoria ”{category}” on piilotettu asetustesi mukaan.',
         hiddenNoticeHelp: 'Automaattinen ”Ei kiinnosta” -klikkaus ei ole käytössä tälle tyypille, joten Twitch ei korvaa piilotettua striimiä uudella suosituksella. Ota asetuksista käyttöön automaattinen klikkaus ja vastaava tyyppi (”ohita” tai ”estä”), jos haluat uusia suosituksia.',
         hiddenNoticeHelpActive: 'Automaattinen ”Ei kiinnosta” -klikkaus on käytössä tälle tyypille — laajennus pyytää Twitchiä korvaamaan kortin uudella suosituksella. Napsauta alla olevaa painiketta, jos haluat katsoa tämän striimin.',
         restoreStream: 'Näytä striimi',
-        categoryPageNotice: 'Twitchin kategoriasivuilla laajennus piilottaa estetyt striimit sivun asettelun vuoksi eikä klikkaa ”Ei kiinnosta” -painiketta. Siksi Twitch ei korvaa niitä uusilla suosituksilla. Kiitos ymmärryksestä.',
+        categoryPageNotice: 'Twitchin hakemisto- ja kategoriasivuilla TTB piilottaa estetyt striimit ja kategoriat sivun asettelun vuoksi. ”Ei kiinnosta” -painiketta ei napsauta automaattisesti, joten vältytään asettelun hyppäyksiltä sekä ylimääräiseltä kuormitukselta Twitchille ja tietokoneelle.',
         closeNotice: 'Sulje',
         unknownChannel: 'tuntematon kanava',
         cardMenuTitle: 'TTB-toiminnot',

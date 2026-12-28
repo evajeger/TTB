@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Stream kanálu „{channel}” byl skryt kvůli štítku „{tag}”.',
         hiddenChannelBanMessage: 'Stream kanálu „{channel}” byl skryt, protože je kanál lokálně zablokován.',
-        hiddenCategoryMessage: 'Stream kanálu „{channel}” byl skryt, protože vysílá v kategorii „{category}”.',
+        hiddenCategoryPreferenceMessage: 'Kategorie „{category}” je skrytá podle vašich nastavení.',
         hiddenNoticeHelp: 'Automatické klikání na „Nezajímá mě” je pro tento typ vypnuté, takže Twitch skrytý stream nenahradí novým doporučením. Pokud chcete nová doporučení, zapněte v nastavení automatické klikání a příslušný typ („ignorovat” nebo „blokovat”).',
         hiddenNoticeHelpActive: 'Automatické klikání na „Nezajímá mě” je pro tento typ zapnuté — rozšíření žádá Twitch, aby kartu nahradil novým doporučením. Pokud chcete tento stream sledovat, klikněte na tlačítko níže.',
         restoreStream: 'Zobrazit stream',
-        categoryPageNotice: 'Na stránkách kategorií Twitch rozšíření kvůli specifickému rozložení stránky pouze skryje blokované streamy a nekliká na „Nezajímá mě”. Twitch je proto nenahradí novými doporučeními. Děkujeme za pochopení.',
+        categoryPageNotice: 'Na stránkách adresáře a kategorií Twitch rozšíření TTB kvůli rozložení stránky skryje blokované streamy a kategorie. „Nezajímá mě” se automaticky nekliká, aby se zabránilo poskakování rozložení a zvýšenému zatížení Twitchu i počítače.',
         closeNotice: 'Zavřít',
         unknownChannel: 'neznámý kanál',
         cardMenuTitle: 'Akce TTB',

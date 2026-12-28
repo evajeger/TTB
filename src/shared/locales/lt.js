@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Kanalo „{channel}“ srautas paslėptas dėl žymos „{tag}“.',
         hiddenChannelBanMessage: 'Kanalo „{channel}“ srautas paslėptas, nes kanalas užblokuotas vietoje.',
-        hiddenCategoryMessage: 'Kanalo „{channel}“ srautas paslėptas, nes jis transliuoja kategoriją „{category}“.',
+        hiddenCategoryPreferenceMessage: 'Kategorija „{category}” paslėpta pagal jūsų nustatymus.',
         hiddenNoticeHelp: 'Automatinis „Nedomina“ spustelėjimas šiam tipui išjungtas, todėl Twitch nepakeis paslėpto srauto nauja rekomendacija. Norėdami gauti naujų rekomendacijų, nustatymuose įjunkite automatinį spustelėjimą ir atitinkamą tipą („ignoruoti“ arba „blokuoti“).',
         hiddenNoticeHelpActive: 'Automatinis „Nedomina“ spustelėjimas šiam tipui įjungtas — plėtinys prašo Twitch pakeisti kortelę nauja rekomendacija. Jei norite žiūrėti šį srautą, spustelėkite žemiau esantį mygtuką.',
         restoreStream: 'Rodyti srautą',
-        categoryPageNotice: 'Twitch kategorijų puslapiuose dėl puslapio išdėstymo plėtinys tik paslepia užblokuotus srautus ir nespusteli „Nedomina“. Todėl Twitch nepakeičia jų naujomis rekomendacijomis. Ačiū už supratingumą.',
+        categoryPageNotice: 'Twitch katalogo ir kategorijų puslapiuose TTB dėl puslapio išdėstymo paslepia užblokuotus srautus ir kategorijas. „Nedomina“ nepaspaudžiama automatiškai, kad išvengta išdėstymo šuolių ir papildomos Twitch bei kompiuterio apkrovos.',
         closeNotice: 'Uždaryti',
         unknownChannel: 'nežinomas kanalas',
         cardMenuTitle: 'TTB veiksmai',

@@ -5,11 +5,11 @@
       content: {
         hiddenNoticeMessage: 'Der Stream des Kanals „{channel}“ wurde wegen des Tags „{tag}“ ausgeblendet.',
         hiddenChannelBanMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil der Kanal lokal gesperrt ist.',
-        hiddenCategoryMessage: 'Der Stream des Kanals „{channel}“ wurde ausgeblendet, weil er in der Kategorie „{category}“ läuft.',
+        hiddenCategoryPreferenceMessage: 'Die Kategorie „{category}“ ist gemäß deinen Einstellungen ausgeblendet.',
         hiddenNoticeHelp: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ deaktiviert, daher ersetzt Twitch den ausgeblendeten Stream nicht durch eine neue Empfehlung. Um neue Empfehlungen zu erhalten, aktivieren Sie in den Einstellungen das automatische Klicken und den entsprechenden Typ („Ignorieren“ oder „Sperren“).',
         hiddenNoticeHelpActive: 'Automatisches Klicken auf „Nicht interessiert“ ist für diesen Typ aktiviert – die Erweiterung bittet Twitch, die Karte durch eine neue Empfehlung zu ersetzen. Wenn Sie diesen Stream ansehen möchten, klicken Sie auf die Schaltfläche unten.',
         restoreStream: 'Stream anzeigen',
-        categoryPageNotice: 'Auf Twitch-Kategorieseiten blendet die Erweiterung aufgrund des Seitenlayouts blockierte Streams nur aus und klickt nicht auf „Nicht interessiert“. Twitch ersetzt sie daher nicht durch neue Empfehlungen. Vielen Dank für Ihr Verständnis.',
+        categoryPageNotice: 'Auf Twitch-Verzeichnis- und Kategorieseiten blendet TTB blockierte Streams und Kategorien wegen des Seitenlayouts aus. „Nicht interessiert“ wird nicht automatisch angeklickt, um Layoutsprünge sowie zusätzliche Last für Twitch und deinen PC zu vermeiden.',
         closeNotice: 'Schließen',
         unknownChannel: 'unbekannter Kanal',
         cardMenuTitle: 'TTB-Aktionen',
