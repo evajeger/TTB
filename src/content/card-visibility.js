@@ -163,7 +163,7 @@ function createHiddenNotice(wrapper, card) {
   Object.assign(help.style, {
     position: 'absolute',
     top: '8px',
-    right: '8px',
+    left: '8px',
     width: '24px',
     height: '24px',
     padding: '0',
