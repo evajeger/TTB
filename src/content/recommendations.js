@@ -14,15 +14,43 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function isRecommendationPage() {
   return !isCategoryPage() &&
-    (location.pathname === '/' || location.pathname.startsWith('/directory'));
+    !isDirectoryPage() &&
+    location.pathname === '/';
 }
 
 function isCategoryPage() {
   return location.pathname.startsWith('/directory/category/');
 }
 
+function isDirectoryPage() {
+  return location.pathname === '/directory' ||
+    location.pathname.startsWith('/directory/');
+}
+
 let categoryNoticePath = location.pathname;
-let categoryNoticeDismissedPath = null;
+const CATEGORY_NOTICE_DISMISSED_KEY = 'ttb_directory_notice_dismissed_paths';
+let categoryNoticeDismissedPaths = new Set();
+try {
+  const saved = JSON.parse(sessionStorage.getItem(CATEGORY_NOTICE_DISMISSED_KEY) || '[]');
+  if (Array.isArray(saved)) {
+    categoryNoticeDismissedPaths = new Set(
+      saved.filter((path) => typeof path === 'string')
+    );
+  }
+} catch {
+  categoryNoticeDismissedPaths = new Set();
+}
+
+function saveDismissedCategoryNoticePaths() {
+  try {
+    sessionStorage.setItem(
+      CATEGORY_NOTICE_DISMISSED_KEY,
+      JSON.stringify([...categoryNoticeDismissedPaths])
+    );
+  } catch {
+    // SessionStorage may be unavailable in restricted browsing contexts.
+  }
+}
 let categoryNoticeElement = null;
 
 function syncCategoryNotice() {
@@ -30,7 +58,6 @@ function syncCategoryNotice() {
   if (path !== categoryNoticePath) {
     const wasCategoryPage = categoryNoticePath.startsWith('/directory/category/');
     categoryNoticePath = path;
-    categoryNoticeDismissedPath = null;
     categoryNoticeElement?.remove();
     categoryNoticeElement = null;
     if (wasCategoryPage && !isCategoryPage() && isRecommendationPage() && autoNotInterestedEnabled) {
@@ -38,12 +65,12 @@ function syncCategoryNotice() {
     }
   }
 
-  if (!isCategoryPage()) {
+  if (!isCategoryPage() && !isDirectoryPage()) {
     categoryNoticeElement?.remove();
     categoryNoticeElement = null;
     return;
   }
-  if (categoryNoticeDismissedPath === path) return;
+  if (categoryNoticeDismissedPaths.has(path)) return;
 
   const host = document.body || document.documentElement;
   if (!host) return;
@@ -93,7 +120,8 @@ function syncCategoryNotice() {
     close.addEventListener('click', (event) => {
       event.preventDefault();
       event.stopPropagation();
-      categoryNoticeDismissedPath = location.pathname;
+      categoryNoticeDismissedPaths.add(location.pathname);
+      saveDismissedCategoryNoticePaths();
       notice.remove();
       categoryNoticeElement = null;
     });

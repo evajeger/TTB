@@ -246,7 +246,8 @@
 
     const channel = extractChannelName(card);
     const isCategoryCard = Boolean(card.classList?.contains('game-card')) ||
-      Boolean(card.matches?.('[data-a-target^="card-"]'));
+      Boolean(card.matches?.('[data-a-target^="card-"]')) ||
+      Boolean(card.dataset?.ttbCategoryPage === '1');
     if (channel && !isCategoryCard) {
       const ban = document.createElement('button');
       ban.type = 'button';
@@ -311,7 +312,7 @@
     placeMenu(menu, anchor);
   }
 
-  function attach(card) {
+  function attach(card, options = {}) {
     ensureStyles();
     let button = card.querySelector(':scope > [data-ttb-card-action]');
     if (!button) {
@@ -322,9 +323,46 @@
       button.setAttribute('aria-label', t('content.cardMenuTitle'));
       button.setAttribute('aria-haspopup', 'dialog');
       button.setAttribute('aria-expanded', 'false');
+      if (options.inline) {
+        button.style.position = 'static';
+        button.style.width = '46px';
+        button.style.height = '34px';
+        button.style.margin = '0';
+        button.style.border = '0';
+        button.style.boxShadow = 'none';
+        button.style.outline = 'none';
+        button.style.borderRadius = '10px';
+        button.style.overflow = 'hidden';
+        button.style.isolation = 'isolate';
+        button.style.flex = '0 0 auto';
+        button.style.boxSizing = 'border-box';
+        button.style.zIndex = '1';
+      }
       const position = getComputedStyle(card).position;
-      if (position === 'static') card.style.position = 'relative';
-      card.appendChild(button);
+      if (!options.inline && position === 'static') card.style.position = 'relative';
+      if (options.inline) {
+        let wrapper = card.querySelector(':scope > [data-ttb-inline-wrapper]');
+        if (!wrapper) {
+          wrapper = document.createElement('span');
+          wrapper.dataset.ttbInlineWrapper = '1';
+          Object.assign(wrapper.style, {
+            display: 'inline-flex',
+            width: '42px',
+            height: '34px',
+            marginLeft: '12px',
+            flex: '0 0 auto',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: '17px',
+            overflow: 'hidden',
+            zIndex: '1'
+          });
+          card.appendChild(wrapper);
+        }
+        wrapper.appendChild(button);
+      } else {
+        card.appendChild(button);
+      }
     }
     button.onclick = (event) => {
       event.preventDefault();

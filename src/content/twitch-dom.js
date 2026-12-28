@@ -79,6 +79,26 @@ function syncCardMenuButtons() {
     globalThis.__TTB_ATTACHED_CARD_MENU_CARDS = new WeakSet();
   }
   const attached = globalThis.__TTB_ATTACHED_CARD_MENU_CARDS;
+  if (location.pathname.startsWith('/directory/category/')) {
+    const h1 = document.querySelector('h1.tw-title, h1[class*="tw-title"]');
+    const titleHost = h1?.parentElement;
+    if (titleHost) {
+      titleHost.querySelector(':scope > [data-ttb-card-action]')?.remove();
+      delete titleHost.dataset.ttbCategoryPage;
+      attached.delete(titleHost);
+    }
+    const actionHost = document.querySelector('.hZDKVL');
+    if (actionHost) {
+      actionHost.dataset.ttbCategoryPage = '1';
+      if (attached.has(actionHost)) {
+        if (!actionHost.querySelector('[data-ttb-card-action]')) attached.delete(actionHost);
+      }
+      if (!attached.has(actionHost)) {
+        attached.add(actionHost);
+        globalThis.TTB_CARD_MENU?.attach(actionHost, { inline: true });
+      }
+    }
+  }
   for (const card of findStreamCards()) {
     if (!extractChannelName(card)) continue;
     if (attached.has(card)) {
@@ -197,6 +217,16 @@ function extractTagTexts(card) {
 
 function extractCategoryTexts(card) {
   const texts = new Set();
+  if (
+    card?.dataset?.ttbCategoryPage === '1' ||
+    card?.closest?.('[data-ttb-category-page="1"]')
+  ) {
+    const h1 = card.querySelector?.('h1') || document.querySelector('h1.tw-title, h1[class*="tw-title"]');
+    const title = h1?.getAttribute?.('title') || h1?.innerText || h1?.textContent || '';
+    const text = normalizeTagKey(title);
+    if (text) texts.add(text);
+    return [...texts];
+  }
   const gameCard = card.classList?.contains('game-card')
     ? card
     : card.closest('.game-card');
