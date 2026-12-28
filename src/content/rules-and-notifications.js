@@ -148,6 +148,15 @@ function applyCategoryRuleAction(card, channel, categoryKey) {
   card.dataset.tagBlockedKey = categoryKey;
   card.dataset.tagBlockedAction = mode;
   card.dataset.tagBlockedSource = 'category';
+
+  const isCategoryCard =
+    card?.classList?.contains('game-card') ||
+    Boolean(card?.closest?.('.game-card'));
+  if (isCategoryCard) {
+    hideCard(card);
+    return;
+  }
+
   hideCard(card);
 
   const displayCategory = rule?.label || categoryKey;
