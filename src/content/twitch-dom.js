@@ -62,6 +62,7 @@ function scheduleFlush() {
 function findStreamCards() {
   const cards = new Set();
   document.querySelectorAll('article').forEach((el) => cards.add(el));
+  document.querySelectorAll('.game-card').forEach((el) => cards.add(el));
   document
     .querySelectorAll(
       '[data-target="directory-first-line"] > div, [class*="shelf-card"], [data-a-target*="preview-card"]'
@@ -78,6 +79,11 @@ function syncCardMenuButtons() {
     if (!extractChannelName(card)) continue;
     globalThis.TTB_CARD_MENU?.attach(card);
   }
+  document.querySelectorAll('.game-card').forEach((card) => {
+    if (extractCategoryTexts(card).length) {
+      globalThis.TTB_CARD_MENU?.attach(card);
+    }
+  });
 }
 
 const TAG_SELECTORS = [
@@ -177,6 +183,27 @@ function extractTagTexts(card) {
 
 function extractCategoryTexts(card) {
   const texts = new Set();
+  const gameCard = card.classList?.contains('game-card')
+    ? card
+    : card.closest('.game-card');
+  if (gameCard) {
+    const title =
+      gameCard.querySelector('[data-test-selector="tw-card-title"] h2') ||
+      gameCard.querySelector('h2[title]') ||
+      gameCard.querySelector('[data-a-target="tw-box-art-card-link"] img');
+    if (title) {
+      const raw =
+        title.getAttribute?.('title') ||
+        title.getAttribute?.('alt') ||
+        title.innerText ||
+        title.textContent ||
+        '';
+      const text = normalizeTagKey(raw);
+      if (text) texts.add(text);
+    }
+    return [...texts];
+  }
+
   for (const selector of CATEGORY_SELECTORS) {
     card.querySelectorAll(selector).forEach((el) => {
       const text = normalizeTagKey(el.innerText || el.textContent);

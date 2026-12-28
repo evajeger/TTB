@@ -135,6 +135,31 @@ function findNotInterestedInOpenMenu() {
   return first;
 }
 
+// На картках категорій Twitch може не показувати channel report-button.
+// У цьому menu-контейнері пункт «Не цікавить» стоїть перед роздільником.
+function findNotInterestedInCategoryOpenMenu() {
+  const roots = [
+    ...document.querySelectorAll(
+      '[role="menu"], [role="dialog"], [data-a-target*="popover"], [data-a-target*="menu"]'
+    )
+  ];
+  for (const root of roots) {
+    const buttons = [...root.querySelectorAll('button')].filter((button) =>
+      button.offsetParent !== null
+    );
+    if (!buttons.length) continue;
+    const separator = root.querySelector('[role="separator"]');
+    if (separator) {
+      const beforeSeparator = buttons.find((button) =>
+        button.compareDocumentPosition(separator) & Node.DOCUMENT_POSITION_FOLLOWING
+      );
+      if (beforeSeparator) return beforeSeparator;
+    }
+    if (buttons.length === 1) return buttons[0];
+  }
+  return null;
+}
+
 // Найближчий контейнер із власним прокручуванням (якщо сторінка прокручується не через window).
 function getScrollParent(el) {
   let node = el.parentElement;
@@ -239,7 +264,9 @@ async function markNotInterested(card) {
       debugLog('Відкрито кілька меню, пропускаємо');
       break;
     }
-    const item = findNotInterestedInOpenMenu();
+    const item = card.classList?.contains('game-card')
+      ? findNotInterestedInCategoryOpenMenu()
+      : findNotInterestedInOpenMenu();
     if (item) {
       item.click();
       restoreScrollPosition(savedScroll, since);

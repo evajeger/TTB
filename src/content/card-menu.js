@@ -235,19 +235,23 @@
     head(menu, t('content.cardMenuTitle'));
 
     const channel = extractChannelName(card);
-    const ban = document.createElement('button');
-    ban.type = 'button';
-    ban.dataset.ttbMenuItem = '1';
-    ban.textContent = t('content.cardMenuBanChannel');
-    ban.addEventListener('click', async (event) => {
-      event.preventDefault();
-      event.stopPropagation();
-      card.dataset.ttbManualAction = '1';
-      const saved = await applyChannelBanFromContext(channel);
-      if (!saved) delete card.dataset.ttbManualAction;
-      close();
-    });
-    menu.appendChild(ban);
+    const isCategoryCard = Boolean(card.classList?.contains('game-card')) ||
+      Boolean(card.matches?.('[data-a-target^="card-"]'));
+    if (channel && !isCategoryCard) {
+      const ban = document.createElement('button');
+      ban.type = 'button';
+      ban.dataset.ttbMenuItem = '1';
+      ban.textContent = t('content.cardMenuBanChannel');
+      ban.addEventListener('click', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        card.dataset.ttbManualAction = '1';
+        const saved = await applyChannelBanFromContext(channel);
+        if (!saved) delete card.dataset.ttbManualAction;
+        close();
+      });
+      menu.appendChild(ban);
+    }
 
     const tags = extractTagTexts(card);
     if (tags.length) {
