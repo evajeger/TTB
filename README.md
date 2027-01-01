@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/twitch-tag-blocker/nhdglfkpaffbpbogjfoahpbncccemeee"><img src="https://img.shields.io/badge/Chrome_Web_Store-available-4285F4" alt="Chrome Web Store"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/twitch-tag-blocker/"><img src="https://img.shields.io/badge/Firefox_Add--ons-available-FF7139" alt="Firefox Add-ons"></a>
   <img src="https://img.shields.io/badge/version-1.8-9147ff" alt="Version 1.8">
   <img src="https://img.shields.io/badge/languages-19-brightgreen" alt="19 languages">
 </p>
